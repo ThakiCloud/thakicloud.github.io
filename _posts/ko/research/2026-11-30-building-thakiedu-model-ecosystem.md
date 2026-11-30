@@ -21,6 +21,7 @@ reading_time: true
 lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/building-thakiedu-model-ecosystem/"
 ---
+
 *이 글은 "Building AI for Korean Education and Public Services" 시리즈 5편 중 마지막 5편입니다. 1~4편이 공개 모델을 하나씩 소개했다면, 이번 글에서는 프로그램 전체를 정리합니다. 무엇을 만들려 했는지, 무엇을 공개하고 무엇을 공개하지 않았는지, 그 이유를 함께 적습니다.*
 
 ## 요약
@@ -29,6 +30,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/building-thakiedu-m
 - 공개한 모델은 저마다의 평가에서 각자의 기준선을 넘었습니다. 207,591조 법령 코퍼스에서 Recall@10 은 0.277(bge-m3)에서 0.804 로 올랐습니다. 새 확증 세트에서는 정상 발화 오탐이 0.117 에서 0.0067 로 줄었습니다. 1.7B 학생 모델의 사내 검증기 세트 점수는 0.453(베이스)에서 0.817 이 됐습니다.
 - PII·Law Selector·Assessment·English·Classifier·Document·Admin·Finance·Math 는 가중치를 공개하지 않았습니다. 실행 전에 고정한 게이트를 넘지 못했거나, 연동 검증이 끝나지 않았거나, 새 가중치가 필요하지 않았기 때문입니다. 트랙별 이유와 수치는 본문에 적었습니다.
 - 아래 아키텍처 그림(Safety → Retrieval → 1.7B → Paxis/Metis)은 **목표 통합 아키텍처**입니다. 모델은 하나씩 따로 평가했습니다. **전체 연동 성능은 아직 측정하지 않았으며 별도 검증 대상입니다.**
+
+![building-thakiedu-model-ecosystem 슬라이드 1](/assets/images/building-thakiedu-model-ecosystem-slide-01.webp)
 
 ## 1. 문제: 학교와 교육청에 실제로 필요한 것
 
@@ -53,9 +56,9 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/building-thakiedu-m
 
 | 원천 | 용도 | 조건 |
 |---|---|---|
-| AI 허브(AI-Hub) — 금융 법률 문서 기계독해 (71610) | 임베딩·리랭커 학습 질의 | 신청자 본인·국내, 출처 표기 시 가중치 공개 가능 |
-| AI 허브(AI-Hub) — 행정 문서 대상 기계독해 (569) | 누수 점검, 행정 QA 평가 | 같음 |
-| AI 허브(AI-Hub) — 국어 교과 지문형 문제 (71857) | 1.7B 일부 tutor·exam 프롬프트 안 지문 | 같음 |
+| AI 허브(AI-Hub)의 금융 법률 문서 기계독해 (71610) | 임베딩·리랭커 학습 질의 | 신청자 본인·국내, 출처 표기 시 가중치 공개 가능 |
+| AI 허브(AI-Hub)의 행정 문서 대상 기계독해 (569) | 누수 점검, 행정 QA 평가 | 같음 |
+| AI 허브(AI-Hub)의 국어 교과 지문형 문제 (71857) | 1.7B 일부 tutor·exam 프롬프트 안 지문 | 같음 |
 | AI 허브 71818·71819 (서술형·논술형) | Assessment 연구(미공개) | 같음 |
 | 국가법령정보센터 법령(Legalize-KR 경유) | 법령 코퍼스(스냅샷 v2, 207,591조) | 공공저작물 |
 | 자체 운영 Qwen3.8-27B (Apache-2.0) | 안전 합성 데이터, 증류 타깃 | 사내 |
@@ -63,6 +66,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/building-thakiedu-m
 **데이터 재배포 불가, 신청자 본인 내부 이용.** 공개한 HF 저장소 4개에는 AI 허브 원본·재가공물·샘플·평가 문항이 하나도 없습니다. Safety 모델은 AI 허브 데이터를 아예 쓰지 않았으며 학습·평가 텍스트가 전부 합성 데이터입니다.
 
 작업량은 모델 학습보다 데이터 쪽이 더 컸습니다. 수집 원장에서 몇 가지 예를 들겠습니다. 한 데이터셋은 JSON 전체에 UTF-8 BOM 이 있어 `utf-8-sig` 로 읽어야 했습니다. 서술형·논술형 두 데이터셋은 물리 레코드가 약 21만 6천 건이었습니다. 그런데 CSV 행이 채점된 답안이 아니라 쓰기 지시문 뱅크였습니다. 이를 확인한 뒤 독립 샘플((문항, 답안, 채점자) 단위)을 세어 보니 36,006 건과 18,010 건이었습니다. 분할은 평가셋을 만들기 전에 seed 로 고정했습니다. 모든 평가셋은 학습 텍스트와 겹치는지 검사합니다.
+
+![building-thakiedu-model-ecosystem 슬라이드 2](/assets/images/building-thakiedu-model-ecosystem-slide-02.webp)
 
 ## 4. 학습 방법 (공개 모델별 한 단락)
 
@@ -130,6 +135,8 @@ train LoRA(r=16, alpha=32, all linear) on D  # 3,275행, 600 스텝
 
 경량화는 일부러 보수적으로 진행했습니다. 배포 형식은 **ONNX FP32 만** 씁니다. INT8 변환본이 순위를 바꿨기 때문입니다. 임베딩 INT8 의 FP32 대비 overlap@10 은 평균 0.904, 최소 0.80 이었으며 이전 리랭커 INT8 은 top-1 일치가 0.833 이었습니다. 검색 모델에서 이 정도 차이가 나면 사실상 다른 모델이므로 INT8 은 제공하지 않습니다.
 
+![building-thakiedu-model-ecosystem 슬라이드 3](/assets/images/building-thakiedu-model-ecosystem-slide-03.webp)
+
 ## 7. 공개한 4종의 결과
 
 ![공개 모델과 기준선](/assets/images/thakiedu-05-released-vs-baseline.webp)
@@ -195,6 +202,8 @@ train LoRA(r=16, alpha=32, all linear) on D  # 3,275행, 600 스텝
 - Safety 데이터는 **합성이고 생성기를 공유**하며 사람 검수를 거치지 않았습니다.
 - **영역이 좁습니다.** 임베딩·리랭커는 법령에서만 측정했습니다.
 - **법률·금융·공공 RAG 로 넓히는 것은 아직 가설입니다.** 법령 검색기, CPU 안전 필터, 증류 레시피는 교육에만 묶인 기술이 아니므로 같은 구성을 다른 공공기관에서도 쓸 *수* 있습니다. 하지만 교육·법령 세트 밖에서는 아무것도 측정하지 않았습니다. 행정 QA 에서 모든 모델의 결과가 같았다는 사실을 보면 개선이 다른 영역으로 저절로 옮겨 가지는 않습니다.
+
+![building-thakiedu-model-ecosystem 슬라이드 4](/assets/images/building-thakiedu-model-ecosystem-slide-04.webp)
 
 ## 12. 추론 코드 (합성 예문만)
 
@@ -276,11 +285,11 @@ else:
 
 ## 14. 시리즈와 모델
 
-- 1편 — [한국 법령 207,591조 검색](/tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/)
-- 2편 — [리랭커는 항상 검색을 개선하는가](/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/)
-- 3편 — [교육 대화용 568M 안전 분류기](/tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/)
-- 4편 — [27B 를 1.7B 로 증류하기](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/)
-- 5편 — 이 글
+- 1편: [한국 법령 207,591조 검색](/tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/)
+- 2편: [리랭커는 항상 검색을 개선하는가](/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/)
+- 3편: [교육 대화용 568M 안전 분류기](/tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/)
+- 4편: [27B 를 1.7B 로 증류하기](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/)
+- 5편: 이 글
 
 컬렉션: https://huggingface.co/collections/ThakiCloud/thakiedu-korean-education-and-statute-search-6b0d09302cbcb3cea9d70fc5
 
@@ -293,19 +302,19 @@ else:
 
 이 글의 수치는 프로젝트 저장소의 다음 원장 파일에서 가져왔습니다.
 
-- `RELEASE_STATUS.md` — 공개 상태, 제외 모델, 체크포인트 선택 규칙, ONNX·CPU 점검, 무결성 대조
-- `data/ledgers/STATUS-models-1128.md` — 15개 트랙 상태표
-- `docs/EXECUTION_DIRECTIVE.md`, `docs/EXECUTION_PLAN.md`, `docs/DATA_INVENTORY.md` — 범위, 방법, 데이터 수집 사실
-- `data/ledgers/release/result-embed-full-corpus-1130.md` — 임베딩 전수 코퍼스 검색
-- `data/ledgers/release/result-law-combined-1130.md` — 임베딩+리랭커 파이프라인
-- `data/ledgers/release/result-thakiedu-1p7b-check-1130.md` — 1.7B 재측정, 베이스·27B 참고선
-- `data/ledgers/distill/result-distill-s4c-1128.md`, `result-distill-s4c-4b-1128.md` — 증류 레시피, 4B ablation
-- `data/ledgers/safety/result-safety-r14-1129.md`, `release/cards_en/ThakiEdu-Safety-KO-568M-v0.1.md` — Safety v7·v8
-- `data/ledgers/assess/result-assess-as9b-1129.md`, `result-assess-as10-1129.md` — Assessment
-- `data/ledgers/law-diag/result-law-selector-r3-1130.md`, `result-law-selector-r3-marm27b-1129.md` — Law Selector
-- `data/ledgers/english/result-english-e4e-1129.md` — English
-- `data/ledgers/pii-indep/result-pii-r19-1130.md`, `data/ledgers/STATUS-models-1128.md`(PII r17·r18) — PII
-- `data/ledgers/sft-classifier/result-a7b-holdout-1128.md` — Classifier
-- `release/cards_en/*.md` — 모델 카드
+- `RELEASE_STATUS.md`: 공개 상태, 제외 모델, 체크포인트 선택 규칙, ONNX·CPU 점검, 무결성 대조
+- `data/ledgers/STATUS-models-1128.md`: 15개 트랙 상태표
+- `docs/EXECUTION_DIRECTIVE.md`, `docs/EXECUTION_PLAN.md`, `docs/DATA_INVENTORY.md`: 범위, 방법, 데이터 수집 사실
+- `data/ledgers/release/result-embed-full-corpus-1130.md`: 임베딩 전수 코퍼스 검색
+- `data/ledgers/release/result-law-combined-1130.md`: 임베딩+리랭커 파이프라인
+- `data/ledgers/release/result-thakiedu-1p7b-check-1130.md`: 1.7B 재측정, 베이스·27B 참고선
+- `data/ledgers/distill/result-distill-s4c-1128.md`, `result-distill-s4c-4b-1128.md`: 증류 레시피, 4B ablation
+- `data/ledgers/safety/result-safety-r14-1129.md`, `release/cards_en/ThakiEdu-Safety-KO-568M-v0.1.md`: Safety v7·v8
+- `data/ledgers/assess/result-assess-as9b-1129.md`, `result-assess-as10-1129.md`: Assessment
+- `data/ledgers/law-diag/result-law-selector-r3-1130.md`, `result-law-selector-r3-marm27b-1129.md`: Law Selector
+- `data/ledgers/english/result-english-e4e-1129.md`: English
+- `data/ledgers/pii-indep/result-pii-r19-1130.md`, `data/ledgers/STATUS-models-1128.md`(PII r17·r18): PII
+- `data/ledgers/sft-classifier/result-a7b-holdout-1128.md`: Classifier
+- `release/cards_en/*.md`: 모델 카드
 
-출처: AI 허브(AI-Hub) — 금융 법률 문서 기계독해 (71610), 행정 문서 대상 기계독해 (569), 국어 교과 지문형 문제 (71857). 데이터 재배포 불가, 신청자 본인 내부 이용.
+출처: AI 허브(AI-Hub)의 금융 법률 문서 기계독해 (71610), 행정 문서 대상 기계독해 (569), 국어 교과 지문형 문제 (71857). 데이터 재배포 불가, 신청자 본인 내부 이용.

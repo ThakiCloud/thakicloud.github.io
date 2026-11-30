@@ -21,11 +21,12 @@ reading_time: true
 lang: en
 canonical_url: "https://thakicloud.com/tech-blog/en/research/thakiedu-reranker-korean-legal-rag/"
 ---
+
 *Part 2 of **Building AI for Korean Education and Public Services**. Part 1 covered the embedding model (/tech-blog/en/research/thakiedu-embedding-korean-statute-retrieval/).*
 
 **Summary.** We fine-tuned a Korean cross-encoder, `ThakiEdu-Reranker-KO-v0.1` (internal name r5), to reorder candidate statute articles. In a BM25 + dense → reranker pipeline it raises recall@8 over our previous reranker (r4) by **+0.15 to +0.20**, and the paired bootstrap 95% CI excludes zero on both evaluation slices and with both embeddings we tried. That is the good news.
 
-The less comfortable result is about top-1. When the dense stage uses our newer embedding (r3, released as `ThakiEdu-Embedding-KO-v0.1`), **dense retrieval alone puts the right article first 0.49–0.51 of the time, and adding the reranker drops that to 0.38–0.43.** Our working explanation is a mismatch between the candidates the reranker was trained on and the candidates the new embedding produces. That explanation is a hypothesis. We have not run the experiment that would confirm or reject it, and this post says where it could be wrong.
+The less comfortable result is about top-1. When the dense stage uses our newer embedding (r3, released as `ThakiEdu-Embedding-KO-v0.1`), **dense retrieval alone puts the right article first 0.49-0.51 of the time, and adding the reranker drops that to 0.38-0.43.** Our working explanation is a mismatch between the candidates the reranker was trained on and the candidates the new embedding produces. That explanation is a hypothesis. We have not run the experiment that would confirm or reject it, and this post says where it could be wrong.
 
 We also report two follow-ups that failed: adjacent-article hard negatives (r6b), and a data refresh (r6a) that looked like a clear win on one seed and fell apart on a second seed.
 
@@ -56,10 +57,10 @@ We only cite work we have actually read and relied on.
 
 ## 3. Data
 
-- **Training source.** AI 허브(AI-Hub) — 금융 법률 문서 기계독해(71610), the law-MRC subset, built with sealed documents excluded. Data redistribution is not allowed: the data is for the applicant's own internal use only. No raw or reprocessed AI Hub data, and no evaluation item text, appears in this post or in the model repository. All examples below are synthetic.
+- **Training source.** 금융 법률 문서 기계독해(71610) on AI 허브(AI-Hub), the law-MRC subset, built with sealed documents excluded. Data redistribution is not allowed: the data is for the applicant's own internal use only. No raw or reprocessed AI Hub data, and no evaluation item text, appears in this post or in the model repository. All examples below are synthetic.
 - **Statute text.** Legalize-KR (current statutes, from the National Law Information Center public works).
 - **Training groups.** The r5 recipe starts from 742 rows. 309 groups survive gold-key resolution and the corpus-existence check (281 train, 28 internal validation). The other 433 rows have no key in the corpus, including 294 where the passage names no statute and 79 that are ambiguous. Training passages that matched dev passages by hash were removed. The leak check found **0** overlaps with evaluation slices A and C.
-- **Evaluation.** Dev queries from our law-basis dev pool. Slice A is the first 200 and slice C is items 400–599. Each slice has 175 "resolvable" queries, meaning the gold article can be keyed to the corpus. **These are dev queries we reused across several internal diagnostics. They are not a sealed holdout.** Slice C was used less than slice A.
+- **Evaluation.** Dev queries from our law-basis dev pool. Slice A is the first 200 and slice C is items 400-599. Each slice has 175 "resolvable" queries, meaning the gold article can be keyed to the corpus. **These are dev queries we reused across several internal diagnostics. They are not a sealed holdout.** Slice C was used less than slice A.
 
 A note on how we got here. Our first two law retrieval rounds (v2, v3) looked catastrophic: R3 recall@8 was 0.055 in v3. The cause was mostly our scoring key, not retrieval. Most gold answers are written as "법 제N조" ("the Act, Article N") with no statute name, because the passage defines the statute. Once we resolved the statute from the passage (key v4), the same retrieval code scored 0.718. Every number in this post uses the strict v4/v5 keys.
 
@@ -196,7 +197,7 @@ Paired differences in R3 recall@8:
 
 Look at the recall@1 columns:
 
-- With embedding **r2**, dense alone is weak at top-1 (0.08 / 0.12), and reranking lifts it to 0.43–0.44. The reranker does what you expect.
+- With embedding **r2**, dense alone is weak at top-1 (0.08 / 0.12), and reranking lifts it to 0.43-0.44. The reranker does what you expect.
 - With embedding **r3**, dense alone is already at **0.491 / 0.514**. After RRF and r5 it falls to **0.429 / 0.383**. Reranking costs 6 to 13 points of top-1.
 
 The same pattern shows up, more weakly, at recall@8: r3 dense alone reaches 0.846 / 0.851, and the r3 + r5 pipeline reaches 0.823 / 0.823. The ledger has no paired CI for this dense-vs-pipeline contrast, so we do not claim a difference at @8. We only note that the point estimates do not favour the reranker.
@@ -208,7 +209,7 @@ Notice also that r5's top-1 is roughly the same whichever embedding feeds it (0.
 **What would refute it.** We have not run either of these yet:
 
 1. Re-mine r5's negatives with r3 (same recipe, same seed policy) and check whether R3 recall@1 recovers to at least the r3 dense level.
-2. Fuse scores instead of replacing them (for example, interpolate the dense and reranker scores, or use the reranker only to reorder ranks 2–8) and check whether the top-1 loss disappears. If simple fusion closes the gap, the issue is ordering policy rather than training distribution.
+2. Fuse scores instead of replacing them (for example, interpolate the dense and reranker scores, or use the reranker only to reorder ranks 2-8) and check whether the top-1 loss disappears. If simple fusion closes the gap, the issue is ordering policy rather than training distribution.
 
 **Competing explanations we cannot rule out:**
 
@@ -235,7 +236,7 @@ Hypothesis: the top-1 errors are mostly confusions between neighbouring articles
 | | r6a | 0.539 | 0.743 | 0.862 | 0.662 |
 | | r6b | 0.311 | 0.731 | 0.838 | 0.538 |
 
-r6b − r5 at top-1 was −0.131 [−0.211, −0.051] on A and −0.072 [−0.150, 0.000] on B. Primary gate failed. Adding adjacent articles as negatives **lowered** top-1 by 0.19–0.23 relative to r6a and left @8 roughly unchanged. Two explanations remain untested. Adjacent articles may be false negatives, since content moves between "Article N" and "Article N-2" during amendments (the false-negative problem RocketQA describes). Or packing 1:7 groups with near-identical surfaces may collapse the score scale.
+r6b − r5 at top-1 was −0.131 [−0.211, −0.051] on A and −0.072 [−0.150, 0.000] on B. Primary gate failed. Adding adjacent articles as negatives **lowered** top-1 by 0.19-0.23 relative to r6a and left @8 roughly unchanged. Two explanations remain untested. Adjacent articles may be false negatives, since content moves between "Article N" and "Article N-2" during amendments (the false-negative problem RocketQA describes). Or packing 1:7 groups with near-identical surfaces may collapse the score scale.
 
 ### 9.2 Data refresh (r6a): a one-seed win that did not replicate
 
@@ -260,7 +261,7 @@ This changes how r5 itself should be read. **r5 is also a single seed.** It migh
 
 ### 9.3 Beyond the reranker: full-text cross-encoder selector
 
-To fix top-1 directly, we also trained a separate cross-encoder "selector" that reads full article text (1,500 characters, max_len 1024) over r5's top-8, testing pointwise, pairwise and listwise losses with 3 seeds each. **All 6 gates failed for all three losses (REJECT).** With about 6,000 synthetic question groups added, listwise improved over r5's first place in all 3 seeds (+0.11 to +0.15, CI above 0) but stayed below the product gates (end-to-end 0.55–0.59 vs 0.65). Doubling the synthetic groups again made results *worse* (−0.061 [−0.097, −0.027]). For reference, a 27B model used as the selector (non-thinking mode) reached end-to-end 0.663 on slice A but also failed the oracle and fresh-slice gates. None of this ships. We mention it because it shows that top-1 within one statute is hard for every model we tried, not only for r5.
+To fix top-1 directly, we also trained a separate cross-encoder "selector" that reads full article text (1,500 characters, max_len 1024) over r5's top-8, testing pointwise, pairwise and listwise losses with 3 seeds each. **All 6 gates failed for all three losses (REJECT).** With about 6,000 synthetic question groups added, listwise improved over r5's first place in all 3 seeds (+0.11 to +0.15, CI above 0) but stayed below the product gates (end-to-end 0.55-0.59 vs 0.65). Doubling the synthetic groups again made results *worse* (−0.061 [−0.097, −0.027]). For reference, a 27B model used as the selector (non-thinking mode) reached end-to-end 0.663 on slice A but also failed the oracle and fresh-slice gates. None of this ships. We mention it because it shows that top-1 within one statute is hard for every model we tried, not only for r5.
 
 ## 10. Reproducibility
 
@@ -344,21 +345,21 @@ Verified before release:
 
 ## 14. Takeaways
 
-1. **Mining negatives from your own pipeline works, on two separate tasks.** On the general document cascade, r3 with easy negatives did not beat the untrained base (r@1 0.853 vs 0.866), while r4 with retriever-mined negatives reached 0.900. Separately, on the statute-pool task, r5 adds +0.15–0.20 recall@8 over r4, with CIs clear of zero. The two comparisons use different tasks and metrics, so the numbers should not be chained.
+1. **Mining negatives from your own pipeline works, on two separate tasks.** On the general document cascade, r3 with easy negatives did not beat the untrained base (r@1 0.853 vs 0.866), while r4 with retriever-mined negatives reached 0.900. Separately, on the statute-pool task, r5 adds +0.15-0.20 recall@8 over r4, with CIs clear of zero. The two comparisons use different tasks and metrics, so the numbers should not be chained.
 2. **A reranker trained against one first stage is not automatically good after another.** With the stronger embedding, top-1 went down. We think the cause is candidate distribution, but we have not tested it yet.
 3. **One seed is not evidence of a top-1 gain.** r6a's +0.156 looked conclusive and did not survive a second seed.
 
 ## Series and links
 
-- Part 1 — Embedding: /tech-blog/en/research/thakiedu-embedding-korean-statute-retrieval/
-- Part 2 — Reranker (this post): /tech-blog/en/research/thakiedu-reranker-korean-legal-rag/
-- Part 3 — Safety classifier: /tech-blog/en/research/thakiedu-safety-568m-education-guardrail/
-- Part 4 — 27B → 1.7B distillation: /tech-blog/en/research/thakiedu-1p7b-structured-distillation/
-- Part 5 — Ecosystem: /tech-blog/en/research/building-thakiedu-model-ecosystem/
+- Part 1 · Embedding: /tech-blog/en/research/thakiedu-embedding-korean-statute-retrieval/
+- Part 2 · Reranker (this post): /tech-blog/en/research/thakiedu-reranker-korean-legal-rag/
+- Part 3 · Safety classifier: /tech-blog/en/research/thakiedu-safety-568m-education-guardrail/
+- Part 4 · 27B → 1.7B distillation: /tech-blog/en/research/thakiedu-1p7b-structured-distillation/
+- Part 5 · Ecosystem: /tech-blog/en/research/building-thakiedu-model-ecosystem/
 - Model: https://huggingface.co/ThakiCloud/ThakiEdu-Reranker-KO-v0.1
 - Collection: https://huggingface.co/collections/ThakiCloud/thakiedu-korean-education-and-statute-search-6b0d09302cbcb3cea9d70fc5
 
-**Data attribution.** AI 허브(AI-Hub) — 금융 법률 문서 기계독해(71610). 데이터 재배포 불가, 신청자 본인 내부 이용. Statute text: National Law Information Center / Legalize-KR.
+**Data attribution.** 금융 법률 문서 기계독해(71610), AI 허브(AI-Hub). 데이터 재배포 불가, 신청자 본인 내부 이용. Statute text: National Law Information Center / Legalize-KR.
 
 ## Evidence
 
@@ -372,6 +373,6 @@ Every number in this post comes from these files in the project repository:
 - `data/ledgers/law-diag/result-law-v2-1128.md`, `result-law-v3-retrieve-1128.md`, `result-law-v4-retrieve-1128.md`: key fix and r4 baseline
 - `data/ledgers/law-diag/result-law-v4-select-1128.md`, `result-law-v5-select-1128.md`, `result-law-v6-select-1128.md`: downstream selection context
 - `data/ledgers/law-diag/result-law-selector-1129.md`, `result-law-selector-r2-1129.md`, `result-law-selector-r3-1130.md`: full-text selector
-- `data/ledgers/train-v1b/train-v1b-1127.md`: r1–r4 history
+- `data/ledgers/train-v1b/train-v1b-1127.md`: r1-r4 history
 - `data/ledgers/sdk/result-sdk-onnx-1128.md`: r4 INT8 0.833
 - `RELEASE_STATUS.md`: FP32 ONNX checks, hub sha256 verification

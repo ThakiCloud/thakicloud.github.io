@@ -21,6 +21,7 @@ reading_time: true
 lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/"
 ---
+
 *ThakiEdu 시리즈 1편입니다. 영어판은 /tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/ (en)에서 읽을 수 있습니다.*
 
 **요약**
@@ -46,6 +47,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-embedding-
 - **정답**: 질의마다 조문 정확히 하나.
 - **지표**: Recall@k(정답 조문이 상위 k 안에 있는가), nDCG@10, MRR.
 
+![thakiedu-embedding-korean-statute-retrieval 슬라이드 1](/assets/images/thakiedu-embedding-korean-statute-retrieval-slide-01.webp)
+
 ## 2. 관련 연구
 
 널리 알려진 요소를 조합했으며 방법론 자체로 새로운 것은 없습니다.
@@ -58,7 +61,7 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-embedding-
 
 ## 3. 데이터
 
-학습과 평가 질문은 모두 **AI 허브(AI-Hub) — 금융 법률 문서 기계독해(71610)** 에서 나왔습니다. 보존 점검에는 **AI 허브(AI-Hub) — 행정 문서 대상 기계독해(569)** 를 썼습니다. 두 데이터 모두 신청자 본인이 국내 환경 안에서만 이용했습니다. **데이터 재배포 불가, 신청자 본인 내부 이용.** AI 허브 원본·재가공 데이터, 평가 문항, 코퍼스 샘플은 모델과 함께 공개하지 않습니다. 이 글의 예문은 모두 직접 지어낸 합성 문장입니다.
+학습과 평가 질문은 모두 **AI 허브(AI-Hub)의 금융 법률 문서 기계독해(71610)** 에서 나왔습니다. 보존 점검에는 **AI 허브(AI-Hub)의 행정 문서 대상 기계독해(569)** 를 썼습니다. 두 데이터 모두 신청자 본인이 국내 환경 안에서만 이용했습니다. **데이터 재배포 불가, 신청자 본인 내부 이용.** AI 허브 원본·재가공 데이터, 평가 문항, 코퍼스 샘플은 모델과 함께 공개하지 않습니다. 이 글의 예문은 모두 직접 지어낸 합성 문장입니다.
 
 법령 본문은 국가법령정보센터(공공저작물)의 현행(HEAD) 판본을 Legalize-KR 저장소에서 가져왔습니다.
 
@@ -135,6 +138,8 @@ for epoch in 1..3:
 
 하이퍼파라미터는 사전등록에 고정했습니다. AdamW, lr 1e-5, 3 epoch, 배치 32, 질의당 hard negative 2개, warmup 10%, weight decay 0.01, bf16 autocast + fp32 master, 질의 길이 512, 문서 길이 384, gradient clip 1.0 입니다. seed 는 20261128·20261129·20261130(이하 s28·s29·s30)입니다. seed 는 학습·배치 순서·negative 샘플링에만 작용하며 평가 샘플링 seed 는 따로 고정했습니다.
 
+![thakiedu-embedding-korean-statute-retrieval 슬라이드 2](/assets/images/thakiedu-embedding-korean-statute-retrieval-slide-02.webp)
+
 ## 5. 아키텍처
 
 구조는 bge-m3 와 같습니다. XLM-RoBERTa 24층, 1024차원 CLS 출력, L2 정규화, 지시 접두어 없음, 최대 길이 512입니다. 공개 저장소에 Sentence Transformers 설정(CLS Pooling + Normalize 모듈)이 들어 있으므로 `SentenceTransformer(...)` 로 바로 불러올 수 있습니다.
@@ -200,6 +205,8 @@ R@10 은 s28·s29·s30 순으로 0.804·0.804·0.799 입니다(주: 원장 19행
 
 검색 범위 행은 별도의 결합 파이프라인 잡(1회 실행, Legalize-KR v2, 지문 법령 풀)에서 나왔으므로 458개 질의 표와 비교할 수 없습니다. 그 파이프라인은 2편(/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/)에서 다룹니다. 요점만 적으면 r5 리랭커 아래에 r3 를 넣어도 최종 @8 은 +0.01~+0.02 오를 뿐이고 CI 가 0 을 포함합니다. 또 법령 풀 안에서는 r3 dense 단독 @1(0.49~0.51)이 r3 + 리랭커 @1(0.38~0.43)보다 *높습니다*.
 
+![thakiedu-embedding-korean-statute-retrieval 슬라이드 3](/assets/images/thakiedu-embedding-korean-statute-retrieval-slide-03.webp)
+
 ## 9. 실패했거나 우리를 오도한 실험
 
 1. **포화된 dev 풀(r1, r2).** r1 은 사내 풀에서 MRR 0.978, r2 는 r@1 0.810 을 냈습니다. 하지만 둘 다 조문 검색 능력은 보여 주지 못했습니다. r2 는 전수 코퍼스에서 R@10 0.304 로 학습하지 않은 bge-m3 와 비슷합니다. 풀의 negative 가 쉬웠기 때문입니다.
@@ -225,6 +232,8 @@ R@10 은 s28·s29·s30 순으로 0.804·0.804·0.799 입니다(주: 원장 19행
 - **길이 불일치.** 학습 때는 조문을 384 토큰에서, 추론 때는 512 토큰에서 자릅니다.
 - **법령 밖 도메인** 의 검색 성능은 측정하지 않았습니다.
 - **R@1 의 seed 편차**(0.373~0.465)가 큽니다.
+
+![thakiedu-embedding-korean-statute-retrieval 슬라이드 4](/assets/images/thakiedu-embedding-korean-statute-retrieval-slide-04.webp)
 
 ## 12. 추론 코드
 
@@ -304,7 +313,7 @@ print(float(q @ d.T))
 - 4편, 27B→1.7B 구조화 증류: /tech-blog/ko/research/thakiedu-1p7b-structured-distillation/
 - 5편, ThakiEdu 전체 아키텍처: /tech-blog/ko/research/building-thakiedu-model-ecosystem/
 
-**출처.** 학습·평가 질문: AI 허브(AI-Hub) — 금융 법률 문서 기계독해(71610). 보존 점검: AI 허브(AI-Hub) — 행정 문서 대상 기계독해(569). 데이터 재배포 불가, 신청자 본인 내부 이용. 법령 본문: 국가법령정보센터(공공저작물), Legalize-KR. 베이스 모델: BAAI/bge-m3(MIT).
+**출처.** 학습·평가 질문: AI 허브(AI-Hub)의 금융 법률 문서 기계독해(71610). 보존 점검: AI 허브(AI-Hub)의 행정 문서 대상 기계독해(569). 데이터 재배포 불가, 신청자 본인 내부 이용. 법령 본문: 국가법령정보센터(공공저작물), Legalize-KR. 베이스 모델: BAAI/bge-m3(MIT).
 
 ## Evidence
 

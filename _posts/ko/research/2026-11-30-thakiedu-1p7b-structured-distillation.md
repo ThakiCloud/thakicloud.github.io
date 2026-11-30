@@ -20,7 +20,11 @@ toc_sticky: true
 reading_time: true
 lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/"
+audiobook: "https://drive.google.com/file/d/1QwxM9ZASX_ed_jc0sT25aiBTPorM5BZ_/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
+
 *이 글은 '한국 교육·공공 서비스를 위한 AI 만들기' 시리즈 5편 중 4편입니다.*
 
 **요약.** 사내에서 서빙하는 27B 모델을 Qwen3-1.7B 로 증류해 한국어 교육 과제 세 가지(문항 출제, 루브릭 점수 추론, 단계별 튜터 힌트)를 학습시켰습니다. 교사의 최종 답만 학습시키면 held-out 점수가 전혀 오르지 않았습니다(0.453 → 0.453). 학생이 객관식 형식을 지나치게 잘 배운 나머지 단답형 문항에도 그 형식을 써서 120문항을 전부 틀렸기 때문입니다. 학습 타깃을 `[풀이 요약] … [최종 답변]` 구조로 고정하자 이 문제가 풀렸습니다. 다만 첫 결과 0.867 은 운이 좋았던 seed 하나의 값이었고 3 seed 평균은 0.743 이었습니다. 사전등록한 두 라운드(S4b, S4c)에서 형식 전용 행을 소량 추가하자 3 seed 평균은 0.841, seed 표준편차는 0.040 이 됐습니다. 같은 레시피로 4B 학생을 학습해도 의미 있는 추가 개선은 없었습니다(+0.008). 공개 체크포인트(seed 28)를 병합 가중치로 다시 측정한 값은 **0.817** 입니다. 같은 평가에서 Base 는 0.453, 같은 프롬프트로 부른 27B 는 0.803 을 기록했습니다. 다만 27B 수치를 상한으로 읽으면 안 됩니다. 학생은 검증기가 보는 출력 형식을 그대로 학습했기 때문입니다. 이 모델은 **채점기가 아니며**, 튜터 힌트의 약 12% 에서 정답을 말합니다. 튜터 용도로 쓰려면 서빙 단계 가드가 필요합니다.
@@ -43,11 +47,17 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-1p7b-struc
 
 검증은 모두 정규식과 산술로 합니다. 주 지표를 LLM 이 채점하지 않습니다.
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/thakiedu-1p7b-structured-distillation/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 2. 관련 연구
 
 전통적인 지식 증류는 큰 모델의 출력 분포로 작은 모델을 학습시킵니다(Hinton et al., 2015). 시퀀스 모델에는 교사가 생성한 시퀀스로 학생을 학습시키는 시퀀스 단위 증류가 있고(Kim and Rush, 2016), 이 글의 방식도 여기에 속합니다. 최종 답과 함께 풀이 근거를 학습하면 작은 학생에게 도움이 된다는 연구도 여럿 있습니다. STaR 는 정답에 도달한 자기 생성 근거만 남겨 학습하고(Zelikman et al., 2022), Distilling Step-by-Step 은 레이블과 근거를 함께 학습합니다(Hsieh et al., 2023). Ho et al.(2023)은 큰 모델을 작은 모델의 추론 교사로 씁니다. 미세조정에는 LoRA(Hu et al., 2021)를 썼습니다.
 
 우리 결과도 이 흐름과 가깝지만 강조점이 다릅니다. 이 실험에서 요약+답 구조가 준 이득은 대부분 더 나은 추론 내용이 아니라 학습하지 않은 과제 유형에서도 **출력 형식을 일반화**한 데서 나왔습니다. 둘을 어떻게 나눴는지는 7절에서 설명합니다.
+
+![thakiedu-1p7b-structured-distillation 슬라이드 1](/assets/images/thakiedu-1p7b-structured-distillation-slide-01.webp)
 
 ## 3. 데이터
 
@@ -110,6 +120,8 @@ S4b/S4c 에서 추가한 **형식 family** 는 합성 "가상 과제"입니다. 
 
 **튜터 가드**(9절)는 서빙 단계의 래퍼이며 가중치에는 들어 있지 않습니다.
 
+![thakiedu-1p7b-structured-distillation 슬라이드 2](/assets/images/thakiedu-1p7b-structured-distillation-slide-02.webp)
+
 ## 6. 실험 설계
 
 모든 단계는 사전등록했습니다. 가설, 팔, 게이트, 결과별 해석을 적은 JSON 을 학습 잡 제출 전에 커밋했고 결과를 본 뒤에는 게이트를 바꾸지 않았습니다.
@@ -139,7 +151,7 @@ S4b/S4c 에서 추가한 **형식 family** 는 합성 "가상 과제"입니다. 
 
 | 팔 | held-out (n=360) | Wilson 95% | − base |
 |---|---|---|---|
-| Base Qwen3-1.7B | 163 = 0.453 | [0.402, 0.504] | — |
+| Base Qwen3-1.7B | 163 = 0.453 | [0.402, 0.504] | - |
 | S0 최종 답만·필터 없음 | 163 = 0.453 | [0.402, 0.504] | +0.000 |
 | S1 검증 통과 답만 | 204 = 0.567 | [0.515, 0.617] | +0.114 |
 | S2 풀이 요약 + 최종 답변 | 312 = 0.867 | [0.828, 0.898] | +0.414 |
@@ -196,7 +208,7 @@ S4c 의 tutor 여유는 얇습니다(99.3 대 99.0). 남은 tutor 실패는 거�
 | Tutor T2: 누설 없는 hard 힌트 300행 추가 | 누설 없는 힌트를 더 보면 누설이 준다 | 독립 판정 누설률 0.118 → 0.228(악화). T2_FAIL |
 | Tutor T3: 요약에서 계산 결과 숫자 제거 | 요약이 정답을 가르친다 | 누설 0.167, 여전히 0.118 초과. T3_FAIL, 가설 기각 |
 | Tutor T4: 최종 힌트에서 정답 문장 삭제 | 최종 힌트가 정답을 담는다 | 해당 문장 0건, 데이터 변화 없음. 학습 안 함 |
-| Tutor T5: 새 오답 교정 힌트 family | — | 후보 810 중 118 통과(필요 360). 프롬프트와 필터 불일치. 학습 안 함 |
+| Tutor T5: 새 오답 교정 힌트 family | 없음 | 후보 810 중 118 통과(필요 360). 프롬프트와 필터 불일치. 학습 안 함 |
 | Tutor T5b: T5 프롬프트 수정, 400행 | 오답 교정 시연이 누설을 줄인다 | 누설 0.041·L1/L2 통과, 그러나 assessment 82.67 < 83.3. G4 실패, 채택 안 함 |
 | Assessment AS10: 27B 근거를 1.7B 로 증류 | 근거가 채점 능력을 옮긴다 | Pearson 0.349~0.356 < 0.40. TRANSFER_FAILED |
 
@@ -221,6 +233,8 @@ return mask_answer_numbers(h)                # 정답을 □ 로 치환
 가드를 쓰면 독립 판정 누설률은 **0.002** 로 내려갑니다. 폴백(마스킹) 비율은 0.056 입니다. 전체 샘플링 방식 기준 비용은 토큰 4.5~5.3배, 지연 1.56~1.75배입니다. greedy 결과가 이미 통과하면 그대로 쓰는 `guard_gf` 는 같은 누설 0 을 유지하면서 샘플링이 필요한 문항을 14~33개로 줄였습니다. 가드를 적용하면 tutor 점수는 120/120 이지만, 가드가 같은 검증기로 후보를 고르므로 이 점수는 근거로 쓰지 않습니다. 힌트가 실제 학습에 얼마나 도움이 되는지는 측정하지 않았습니다.
 
 **가드는 공개 가중치에 들어 있지 않습니다.** 튜터 용도로 서빙하려면 가드를 직접 붙여야 합니다.
+
+![thakiedu-1p7b-structured-distillation 슬라이드 3](/assets/images/thakiedu-1p7b-structured-distillation-slide-03.webp)
 
 ## 10. 정량 결과: 공개 체크포인트
 
@@ -258,6 +272,8 @@ return mask_answer_numbers(h)                # 정답을 □ 로 치환
 - 데이터 생성은 이미 떠 있는 교사 엔드포인트를 부르는 CPU 잡입니다(GPU 0시간). 1.7B 학습+평가 잡 하나는 GPU 1장에서 912~1,106초(약 15~19분)가 걸렸습니다. 4B 는 seed 당 약 1.0 GPU-시간이 들었습니다.
 - 모든 사전등록·결과·게이트 기록은 `data/ledgers/distill/` 에 있고 파일명은 아래 Evidence 에 적었습니다.
 - 외부에서 재현할 수 없는 부분도 있습니다. 학습 데이터에 AI 허브 유래 지문이 있어 공유할 수 없고, 교사 엔드포인트는 사내 전용입니다. AI 허브 지문을 뺀 학습은 사전등록만 하고 실행하지 않았습니다.
+
+![thakiedu-1p7b-structured-distillation 슬라이드 4](/assets/images/thakiedu-1p7b-structured-distillation-slide-04.webp)
 
 ## 13. 한계
 
@@ -323,7 +339,7 @@ print(tutor_hint("2x + 3 = 11 일 때 x 의 값은?", 4))
 
 이 모델의 ONNX·양자화 버전은 만들거나 측정하지 않았고 CPU·NPU 지연도 측정하지 않았습니다.
 
-**새 환경 확인과 발견한 문제.** 공개 뒤 인증정보와 로컬 캐시가 없는 환경에서 공개 저장소를 내려받아, 직접 쓴 방정식에 대한 튜터 힌트를 생성했습니다. 생성은 되고 `[풀이 요약]` 부분은 영어 추론문으로 시작했습니다. 스모크 테스트만의 우연이 아닙니다. 학습 행 3,102개를 세어 보면 2,769개(89%)가 요약 부분이 대체로 영어이고, 최종 답변(`[최종 답변]`) 3,102개는 모두 대체로 한국어입니다. 모델은 배운 대로 출력합니다. 요약을 학생에게 보여 준다면 요약을 제거하거나 최종 답변만 쓰세요. 이 내용은 모델 카드의 한계에도 적었습니다.
+**새 환경 확인과 발견한 문제.** 공개 뒤 인증정보와 로컬 캐시가 없는 환경에서 공개 저장소를 내려받아, 직접 쓴 방정식에 대한 튜터 힌트를 생성했습니다. 생성은 되고 `[풀이 요약]` 부분은 영어 추론문으로 시작했습니다. 스모크 테스트만의 우연이 아닙니다. 학습 행 3,102개를 세어 보면 2,769개(89%)가 요약 부분이 대체로 영어이고, 최종 답변(`[최종 답변]`) 3,102개는 모두 대체로 한국어입니다. 모델은 배운 대로 출력합니다. 요약을 학생에게 보여 준다면 요약을 제거하거나 최종 답변만 쓰시기 바랍니다. 이 내용은 모델 카드의 한계에도 적었습니다.
 
 ## 16. 시리즈와 링크
 
@@ -335,7 +351,7 @@ print(tutor_hint("2x + 3 = 11 일 때 x 의 값은?", 4))
 
 모델: https://huggingface.co/ThakiCloud/ThakiEdu-1.7B-v0.1 · 컬렉션: https://huggingface.co/collections/ThakiCloud/thakiedu-korean-education-and-statute-search-6b0d09302cbcb3cea9d70fc5
 
-**데이터 출처.** AI 허브(AI-Hub) — 국어 교과 지문형 문제(71857). 데이터 재배포 불가, 신청자 본인 내부 이용입니다. 모델 저장소와 이 글에는 AI 허브 원본·재가공물·샘플·평가 문항이 없습니다.
+**데이터 출처.** AI 허브(AI-Hub)의 국어 교과 지문형 문제(71857) 데이터셋. 데이터 재배포 불가, 신청자 본인 내부 이용입니다. 모델 저장소와 이 글에는 AI 허브 원본·재가공물·샘플·평가 문항이 없습니다.
 
 ## 참고문헌
 
@@ -361,3 +377,7 @@ print(tutor_hint("2x + 3 = 11 일 때 x 의 값은?", 4))
 - `data/ledgers/assess/result-assess-as10-1129.md`, `result-assess-as9b-1129.md`, `result-assess-as7-qmap-1128.md`
 - `data/ledgers/release/result-thakiedu-1p7b-check-1130.md`, `data/ledgers/distill/prereg-distill-s4clean-1130.json`(미실행)
 - `release/cards/ThakiEdu-1.7B-v0.1.md`, `release/cards_en/ThakiEdu-1.7B-v0.1.md`, `RELEASE_STATUS.md`
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/thakiedu-1p7b-structured-distillation/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*

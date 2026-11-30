@@ -21,6 +21,7 @@ reading_time: true
 lang: en
 canonical_url: "https://thakicloud.com/tech-blog/en/research/thakiedu-embedding-korean-statute-retrieval/"
 ---
+
 *Part 1 of the ThakiEdu series. Korean version: /tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/ (ko).*
 
 **TL;DR**
@@ -58,7 +59,7 @@ We did not compare against other Korean legal retrievers, and we make no claim a
 
 ## 3. Data
 
-All training and evaluation questions come from **AI 허브(AI-Hub) — 금융 법률 문서 기계독해 (71610)**. A preservation check uses **AI 허브(AI-Hub) — 행정 문서 대상 기계독해 (569)**. Both are used only inside our domestic environment by the applicant. **데이터 재배포 불가, 신청자 본인 내부 이용.** No raw or reprocessed AI Hub data, no evaluation items and no corpus samples are published with the model. Every example in this post is a sentence we wrote ourselves.
+All training and evaluation questions come from the **금융 법률 문서 기계독해 (71610)** dataset on AI 허브(AI-Hub). A preservation check uses the **행정 문서 대상 기계독해 (569)** dataset on AI 허브(AI-Hub). Both are used only inside our domestic environment by the applicant. **데이터 재배포 불가, 신청자 본인 내부 이용.** No raw or reprocessed AI Hub data, no evaluation items and no corpus samples are published with the model. Every example in this post is a sentence we wrote ourselves.
 
 Statute text comes from the National Law Information Center (a public work) through the Legalize-KR repository, current (HEAD) versions.
 
@@ -304,7 +305,7 @@ What has been verified so far:
 - Part 4, structured distillation from 27B to 1.7B: /tech-blog/en/research/thakiedu-1p7b-structured-distillation/
 - Part 5, the ThakiEdu architecture: /tech-blog/en/research/building-thakiedu-model-ecosystem/
 
-**Attribution.** Training and evaluation questions: AI 허브(AI-Hub) — 금융 법률 문서 기계독해 (71610); preservation check: AI 허브(AI-Hub) — 행정 문서 대상 기계독해 (569). 데이터 재배포 불가, 신청자 본인 내부 이용. Statute text: National Law Information Center (public work) via Legalize-KR. Base model: BAAI/bge-m3 (MIT).
+**Attribution.** Training and evaluation questions: 금융 법률 문서 기계독해 (71610), AI 허브(AI-Hub); preservation check: 행정 문서 대상 기계독해 (569), AI 허브(AI-Hub). 데이터 재배포 불가, 신청자 본인 내부 이용. Statute text: National Law Information Center (public work) via Legalize-KR. Base model: BAAI/bge-m3 (MIT).
 
 ## Evidence
 

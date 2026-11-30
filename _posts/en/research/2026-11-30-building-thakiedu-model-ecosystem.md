@@ -21,7 +21,8 @@ reading_time: true
 lang: en
 canonical_url: "https://thakicloud.com/tech-blog/en/research/building-thakiedu-model-ecosystem/"
 ---
-*Part 5 of 5 in the series "Building AI for Korean Education and Public Services". Parts 1–4 each cover one released model. This one covers the whole program: what we tried to build, what we released, what we did not release, and why.*
+
+*Part 5 of 5 in the series "Building AI for Korean Education and Public Services". Parts 1-4 each cover one released model. This one covers the whole program: what we tried to build, what we released, what we did not release, and why.*
 
 ## TL;DR
 
@@ -53,9 +54,9 @@ We did not invent the components. The released models are fine-tunes of public m
 
 | Source | Used for | Terms |
 |---|---|---|
-| AI 허브(AI-Hub) — 금융 법률 문서 기계독해 (71610) | Embedding and reranker training queries | applicant-only, domestic; weights publishable with attribution |
-| AI 허브(AI-Hub) — 행정 문서 대상 기계독해 (569) | Leakage check, admin QA evaluation | same |
-| AI 허브(AI-Hub) — 국어 교과 지문형 문제 (71857) | Passages inside some 1.7B tutor and exam prompts | same |
+| AI 허브(AI-Hub) · 금융 법률 문서 기계독해 (71610) | Embedding and reranker training queries | applicant-only, domestic; weights publishable with attribution |
+| AI 허브(AI-Hub) · 행정 문서 대상 기계독해 (569) | Leakage check, admin QA evaluation | same |
+| AI 허브(AI-Hub) · 국어 교과 지문형 문제 (71857) | Passages inside some 1.7B tutor and exam prompts | same |
 | AI Hub 71818, 71819 (essay scoring) | Assessment research (not released) | same |
 | National Law Information Center texts via Legalize-KR | Statute corpus (207,591 articles in snapshot v2) | public works |
 | Self-hosted Qwen3.8-27B (Apache-2.0) | Synthetic safety data, distillation targets | in-house |
@@ -139,15 +140,15 @@ Compression was deliberately conservative. We shipped **ONNX FP32 only**. Our IN
 | Model | Headline (released checkpoint) | Baseline | Evaluation type |
 |---|---|---|---|
 | Embedding-KO (seed 29) | R@10 **0.804**, R@1 0.373 on 207,591 articles, 458 queries | bge-m3 0.277; our r2 0.304 | dev-pool queries, not sealed |
-| Reranker-KO (r5) | pipeline recall@8 **0.806–0.823** | previous reranker r4: +0.15 to +0.20 (CI excludes 0) | single seed, reused dev slices |
+| Reranker-KO (r5) | pipeline recall@8 **0.806-0.823** | previous reranker r4: +0.15 to +0.20 (CI excludes 0) | single seed, reused dev slices |
 | Safety-KO-568M | v8: benign FP **0.0067**, benign-hard FP 0.0067, harm recall 0.980 [0.943, 0.993] | previous r13b: 0.117, 0.240 | fresh single-use confirmation set, synthetic |
 | ThakiEdu-1.7B (seed 28) | **0.817** (294/360) | base 0.453; 27B teacher reference 0.803 | in-house verifier held-out, not sealed |
 
 Things that a single headline number hides:
 
-- **Embedding.** On a 12,000-article subsample the same model scores R@10 0.887. That number is about 8 points optimistic, which is why we report the full-corpus 0.804. Across three seeds R@10 is stable (0.799–0.804) but R@1 is not (0.373–0.465). On administrative-document QA every model ties around R@10 0.98, so this is a statute-retrieval model, not a general upgrade.
+- **Embedding.** On a 12,000-article subsample the same model scores R@10 0.887. That number is about 8 points optimistic, which is why we report the full-corpus 0.804. Across three seeds R@10 is stable (0.799-0.804) but R@1 is not (0.373-0.465). On administrative-document QA every model ties around R@10 0.98, so this is a statute-retrieval model, not a general upgrade.
 - **Safety.** The reduction in benign false positives is 95.7% on v7 (0.115 → 0.005), where the arm was selected, and 94.3% on v8 (0.117 → 0.0067), where it was confirmed. Harm recall on v8 sits exactly on its 0.98 gate. One training seed, synthetic data, and a generator shared between training and test.
-- **1.7B.** Three seeds re-measured from merged weights give 0.817 / 0.881 / 0.792 (mean 0.830). The training-time ledger mean was 0.841, and seed 28 dropped from 0.850 at training time to 0.817 after re-merging; we have not pinned down why. The 27B reference scores below the student because the student learned the output format these verifiers check. This is not a claim that 1.7B beats 27B. It is also **not a grader**: in separate studies, agreement with human scores (QWK) was 0.21–0.34 overall (AS7 0.320, AS8 0.257–0.297, AS9b 0.339 as the best teacher, AS10 students 0.206–0.272; human–human 0.638). Without a guard the tutor states the answer in 11.8% of cases (independent judge). With the serving guard this drops to 0.2%, at the cost of 5.6% fallback, 4.5–5.3× tokens and 1.56–1.75× latency.
+- **1.7B.** The three seeds, measured from the merged weights, give 0.817 / 0.881 / 0.792 (mean 0.830). The training-time ledger mean was 0.841, and seed 28 dropped from 0.850 at training time to 0.817 after re-merging; we have not pinned down why. The 27B reference scores below the student because the student learned the output format these verifiers check. This is not a claim that 1.7B beats 27B. It is also **not a grader**: in separate studies, agreement with human scores (QWK) was 0.21-0.34 overall (AS7 0.320, AS8 0.257-0.297, AS9b 0.339 as the best teacher, AS10 students 0.206-0.272; human-human 0.638). Without a guard the tutor states the answer in 11.8% of cases (independent judge). With the serving guard this drops to 0.2%, at the cost of 5.6% fallback, 4.5-5.3× tokens and 1.56-1.75× latency.
 
 ## 8. Ablations that changed decisions
 
@@ -155,7 +156,7 @@ Things that a single headline number hides:
 |---|---|---|
 | Does a 4B student beat 1.7B with the same recipe? | 0.849 vs 0.841, +0.008 < pre-set +0.03 | keep 1.7B |
 | Does the new embedding improve the reranked pipeline? | recall@8 +0.01 to +0.02, CI includes 0 | reranker is optional |
-| Does reranking help top-1 on the new embedding? | dense-only @1 0.49–0.51 vs reranked 0.38–0.43 | do not rerank when citing one article |
+| Does reranking help top-1 on the new embedding? | dense-only @1 0.49-0.51 vs reranked 0.38-0.43 | do not rerank when citing one article |
 | Does doubling synthetic Law Selector data help? | end-to-end −0.061 [−0.097, −0.027] | bottleneck is not quantity |
 | INT8 vs FP32 for retrieval | overlap@10 mean 0.904, min 0.80 | ship FP32 only |
 | Tutor serving guard on/off | leak 0.118 → 0.002 | guard required for tutoring |
@@ -168,11 +169,11 @@ Things that a single headline number hides:
 
 | Track | Status | Key numbers |
 |---|---|---|
-| **Assessment** (essay scoring) | not adopted | Even the 27B teacher with 16K-token reasoning reached QWK 0.339 against a 0.588 gate (human–human 0.638). Distilling its rationales into 1.7B gave raw Pearson 0.349–0.356 below the 0.40 transfer bar, so we recorded TRANSFER_FAILED. The ceiling looks like the teacher signal, not student capacity. |
+| **Assessment** (essay scoring) | not adopted | Even the 27B teacher with 16K-token reasoning reached QWK 0.339 against a 0.588 gate (human-human 0.638). Distilling its rationales into 1.7B gave raw Pearson 0.349-0.356 below the 0.40 transfer bar, so we recorded TRANSFER_FAILED. The ceiling looks like the teacher signal, not student capacity. |
 | **Law Selector** (pick the one article) | below product gate | listwise r3: end-to-end 0.611 vs 0.65, oracle 0.748 vs 0.85. Doubling synthetic groups lowered the score. A 27B selector without training reached e2e 0.663 on one slice but oracle 0.755, so it also fails. |
 | **English** (conversation feedback) | NOT_YET | 6 of 7 gates pass (reading 0.988, grammar 0.813, vocab 0.922). Conversation rubric is 3.07 vs 4.11. Cleaning the data removed invented errors (hallucination 0.605 → 0.268) but halved the error-hit rate (0.334 vs teacher 0.690). Our data-cleaning hypothesis was rejected. |
 | **PII** | blocked | A rule-augmented model passed every gate on its own template family (F1 0.9993). On an independently generated set the same model fell to F1 0.919 with leak 0.087, which looks like template overfitting. The latest round fails four gates (document leak 0.065), and its harness could not reproduce an earlier baseline, so it is recorded as incomplete. |
-| **Classifier** (department routing) | gate failed, top-3 usable | sealed holdout, 3 seeds: exact 0.873 vs 0.90, macro F1 0.670 vs 0.85. Minority departments collapse (one has recall 0.0–0.2). Top-3 accuracy is ≥ 0.98, so a top-3 suggestion feature is plausible. It has not been independently evaluated. |
+| **Classifier** (department routing) | gate failed, top-3 usable | sealed holdout, 3 seeds: exact 0.873 vs 0.90, macro F1 0.670 vs 0.85. Minority departments collapse (one has recall 0.0-0.2). Top-3 accuracy is ≥ 0.98, so a top-3 suggestion feature is plausible. It has not been independently evaluated. |
 | **Document** (HWPX forms) | not verified | Field facts 0.982 and numbers 1.000 on the dev set. Package round-trip structure 5/5 on synthetic forms. Not yet opened in Hancom Office itself. |
 | **Admin** (27B tool-calling LoRA) | not confirmed | tool-call 0.9125 for the 27B baseline (0.77 on unseen families). Adapter location and serving check are not confirmed. |
 | **Finance, Math** | no new weights | The base 27B already scores 0.994 and 0.966. Finance amounts are checked by a deterministic Decimal engine, not by a model. |
@@ -276,11 +277,11 @@ Only facts already recorded in the release ledgers:
 
 ## 14. Series and models
 
-- Part 1 — [Searching 207,591 Korean statute articles](/tech-blog/en/research/thakiedu-embedding-korean-statute-retrieval/)
-- Part 2 — [Does a reranker always improve retrieval?](/tech-blog/en/research/thakiedu-reranker-korean-legal-rag/)
-- Part 3 — [A 568M safety classifier for Korean education chat](/tech-blog/en/research/thakiedu-safety-568m-education-guardrail/)
-- Part 4 — [Distilling 27B into 1.7B for education tasks](/tech-blog/en/research/thakiedu-1p7b-structured-distillation/)
-- Part 5 — this post
+- Part 1: [Searching 207,591 Korean statute articles](/tech-blog/en/research/thakiedu-embedding-korean-statute-retrieval/)
+- Part 2: [Does a reranker always improve retrieval?](/tech-blog/en/research/thakiedu-reranker-korean-legal-rag/)
+- Part 3: [A 568M safety classifier for Korean education chat](/tech-blog/en/research/thakiedu-safety-568m-education-guardrail/)
+- Part 4: [Distilling 27B into 1.7B for education tasks](/tech-blog/en/research/thakiedu-1p7b-structured-distillation/)
+- Part 5: this post
 
 Collection: https://huggingface.co/collections/ThakiCloud/thakiedu-korean-education-and-statute-search-6b0d09302cbcb3cea9d70fc5
 
@@ -293,19 +294,19 @@ Collection: https://huggingface.co/collections/ThakiCloud/thakiedu-korean-educat
 
 Numbers in this post come from these ledger files in the project repository:
 
-- `RELEASE_STATUS.md` — release status, excluded models, checkpoint selection rules, ONNX/CPU checks, integrity check
-- `data/ledgers/STATUS-models-1128.md` — 15-track status table
-- `docs/EXECUTION_DIRECTIVE.md`, `docs/EXECUTION_PLAN.md`, `docs/DATA_INVENTORY.md` — program scope, method, data ingest facts
-- `data/ledgers/release/result-embed-full-corpus-1130.md` — embedding full-corpus retrieval
-- `data/ledgers/release/result-law-combined-1130.md` — embedding + reranker pipeline
-- `data/ledgers/release/result-thakiedu-1p7b-check-1130.md` — 1.7B re-measurement, base and 27B reference
-- `data/ledgers/distill/result-distill-s4c-1128.md`, `result-distill-s4c-4b-1128.md` — distillation recipe, 4B ablation
-- `data/ledgers/safety/result-safety-r14-1129.md` and `release/cards_en/ThakiEdu-Safety-KO-568M-v0.1.md` — Safety v7 / v8
-- `data/ledgers/assess/result-assess-as9b-1129.md`, `result-assess-as10-1129.md` — Assessment
-- `data/ledgers/law-diag/result-law-selector-r3-1130.md`, `result-law-selector-r3-marm27b-1129.md` — Law Selector
-- `data/ledgers/english/result-english-e4e-1129.md` — English
-- `data/ledgers/pii-indep/result-pii-r19-1130.md`, `data/ledgers/STATUS-models-1128.md` (PII r17/r18) — PII
-- `data/ledgers/sft-classifier/result-a7b-holdout-1128.md` — Classifier
-- `release/cards_en/*.md` — model cards
+- `RELEASE_STATUS.md`: release status, excluded models, checkpoint selection rules, ONNX/CPU checks, integrity check
+- `data/ledgers/STATUS-models-1128.md`: 15-track status table
+- `docs/EXECUTION_DIRECTIVE.md`, `docs/EXECUTION_PLAN.md`, `docs/DATA_INVENTORY.md`: program scope, method, data ingest facts
+- `data/ledgers/release/result-embed-full-corpus-1130.md`: embedding full-corpus retrieval
+- `data/ledgers/release/result-law-combined-1130.md`: embedding + reranker pipeline
+- `data/ledgers/release/result-thakiedu-1p7b-check-1130.md`: 1.7B re-measurement, base and 27B reference
+- `data/ledgers/distill/result-distill-s4c-1128.md`, `result-distill-s4c-4b-1128.md`: distillation recipe, 4B ablation
+- `data/ledgers/safety/result-safety-r14-1129.md` and `release/cards_en/ThakiEdu-Safety-KO-568M-v0.1.md`: Safety v7 / v8
+- `data/ledgers/assess/result-assess-as9b-1129.md`, `result-assess-as10-1129.md`: Assessment
+- `data/ledgers/law-diag/result-law-selector-r3-1130.md`, `result-law-selector-r3-marm27b-1129.md`: Law Selector
+- `data/ledgers/english/result-english-e4e-1129.md`: English
+- `data/ledgers/pii-indep/result-pii-r19-1130.md`, `data/ledgers/STATUS-models-1128.md` (PII r17/r18): PII
+- `data/ledgers/sft-classifier/result-a7b-holdout-1128.md`: Classifier
+- `release/cards_en/*.md`: model cards
 
-Attribution: AI 허브(AI-Hub) — 금융 법률 문서 기계독해 (71610), 행정 문서 대상 기계독해 (569), 국어 교과 지문형 문제 (71857). 데이터 재배포 불가, 신청자 본인 내부 이용.
+Attribution: 금융 법률 문서 기계독해 (71610), 행정 문서 대상 기계독해 (569), 국어 교과 지문형 문제 (71857), all from AI 허브(AI-Hub). 데이터 재배포 불가, 신청자 본인 내부 이용.

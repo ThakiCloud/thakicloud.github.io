@@ -1,5 +1,5 @@
 ---
-title: "리랭커는 항상 검색을 개선하는가 — recall@8 은 올렸지만 top-1 은 내린 한국어 법령 리랭커"
+title: "리랭커는 항상 검색을 개선하는가 · recall@8 은 올렸지만 top-1 은 내린 한국어 법령 리랭커"
 seo_title: "한국어 법령 리랭커 ThakiEdu-Reranker-KO-v0.1: recall@8 은 오르고 top-1 은 내렸습니다"
 seo_description: "한국어 법령 조문 리랭커 ThakiEdu-Reranker-KO-v0.1 은 이전 리랭커보다 recall@8 을 0.15~0.20 올렸습니다. 그러나 강한 임베딩 뒤에서는 top-1 이 0.49~0.51 에서 0.38~0.43 으로 내려갔으며 그 원인은 아직 검증하지 않은 가설입니다."
 excerpt: "한국어 법령 조문 리랭커 ThakiEdu-Reranker-KO-v0.1 은 이전 리랭커보다 recall@8 을 0.15~0.20 올렸습니다. 그러나 강한 임베딩 뒤에서는 top-1 이 0.49~0.51 에서 0.38~0.43 으로 내려갔으며 그 원인은 아직 검증하지 않은 가설입니다."
@@ -21,6 +21,7 @@ reading_time: true
 lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/"
 ---
+
 *이 글은 **Building AI for Korean Education and Public Services** 시리즈의 2편입니다. 임베딩 모델은 1편에서 다뤘습니다(/tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/).*
 
 **요약.** 법령 조문 후보를 다시 줄 세우는 한국어 cross-encoder `ThakiEdu-Reranker-KO-v0.1`(내부명 r5)을 학습했습니다. BM25 + Dense → 리랭커 파이프라인에서 이전 리랭커(r4)보다 recall@8 이 **+0.15~+0.20** 오릅니다. 평가 조각 두 개와 임베딩 두 종류 모두에서 문항 짝 부트스트랩 95% CI 가 0 을 포함하지 않습니다.
@@ -44,6 +45,8 @@ top-1 결과는 다릅니다. Dense 단계에 새 임베딩 r3(공개명 `ThakiE
 
 recall@8 은 좋고 recall@1 은 나쁜 리랭커도 쓸모가 있습니다. 다만 지금 가진 리랭커가 어느 쪽인지는 알고 써야 합니다.
 
+![thakiedu-reranker-korean-legal-rag 슬라이드 1](/assets/images/thakiedu-reranker-korean-legal-rag-slide-01.webp)
+
 ## 2. 관련 연구
 
 실제로 읽고 참고한 연구만 인용합니다.
@@ -56,7 +59,7 @@ recall@8 은 좋고 recall@1 은 나쁜 리랭커도 쓸모가 있습니다. 다
 
 ## 3. 데이터
 
-- **학습 원천**: AI 허브(AI-Hub) — 금융 법률 문서 기계독해(71610)의 법령 MRC 부분. 봉인 문서는 빼고 빌드했습니다. **데이터 재배포 불가, 신청자 본인 내부 이용.** 이 글과 모델 저장소에는 원본·재가공 데이터와 평가 문항 원문이 없습니다. 아래 예문은 모두 합성입니다.
+- **학습 원천**: AI 허브(AI-Hub) 금융 법률 문서 기계독해(71610)의 법령 MRC 부분. 봉인 문서는 빼고 빌드했습니다. **데이터 재배포 불가, 신청자 본인 내부 이용.** 이 글과 모델 저장소에는 원본·재가공 데이터와 평가 문항 원문이 없습니다. 아래 예문은 모두 합성입니다.
 - **법령 본문**: Legalize-KR(국가법령정보센터 공공저작물 기반 현행 법령).
 - **학습 그룹**: r5 레시피는 742행에서 시작합니다. 정답 키 해석과 코퍼스 존재 확인을 통과한 것은 309그룹(학습 281, 내부 검증 28)입니다. 나머지 433행은 코퍼스에 키가 없습니다. 그중 지문에 법령명이 없는 것이 294행, 모호한 것이 79행입니다. 평가 지문과 해시가 같은 학습 행은 뺐습니다. 평가 조각 A·C 와의 겹침은 **0건**입니다.
 - **평가**: 법령 근거 dev 풀의 질의를 씁니다. 조각 A 는 앞 200개, 조각 C 는 400~599번입니다. 조각마다 정답 조문을 코퍼스 키로 풀 수 있는(resolvable) 질의가 175개입니다. **이 질의들은 내부 진단에 여러 번 쓴 dev 문항이며 봉인 holdout 은 아닙니다.** 조각 C 는 A 보다 덜 쓰였습니다.
@@ -124,6 +127,8 @@ for epoch in range(2):
 - **r3**: cascade(임베딩 상위 20 → 리랭커)로 평가했습니다. 쉬운 오답으로 학습하니 학습 전 베이스보다 오히려 조금 낮았습니다(r@1 0.853 vs 0.866, CI 겹침).
 - **r4**: 검색기가 뽑은 hard negative(정답 아닌 상위 20 중 질의당 4개)로 학습했습니다. cascade r@1 은 0.900 으로 베이스 0.866 보다 높았습니다(CI 일부 겹침, 짝 검정은 하지 않음). 이 평가는 조문 검색 과제가 아닌 일반 문서 cascade 평가였습니다.
 - **r5**: 같은 아이디어를 같은 법령 안 조문 단위로 옮겼습니다.
+
+![thakiedu-reranker-korean-legal-rag 슬라이드 2](/assets/images/thakiedu-reranker-korean-legal-rag-slide-02.webp)
 
 ## 5. 파이프라인 구조
 
@@ -218,6 +223,8 @@ r5 의 top-1 이 어떤 임베딩을 넣어도 비슷하다는 점도 눈여겨�
 
 **실무 결론.** 상위 8개 후보 묶음이 필요한 경로(우리 선택기)에서는 r5 가 지금 가진 리랭커 중 가장 낫습니다. 선택기 없이 첫 결과를 그대로 쓰는 경로라면, 지금 원장으로는 `ThakiEdu-Embedding-KO-v0.1` 뒤에 r5 를 붙일 근거가 없습니다. 모델 카드에도 그렇게 적었습니다.
 
+![thakiedu-reranker-korean-legal-rag 슬라이드 3](/assets/images/thakiedu-reranker-korean-legal-rag-slide-03.webp)
+
 ## 9. Ablation 과 실패한 실험
 
 ### 9.1 인접 조 hard negative(r6b): 기각
@@ -277,6 +284,8 @@ top-1 을 직접 고치려고 r5 상위 8개 위에서 조문 전문(1,500자, m
 - **판본 시점**: 코퍼스는 각 법령의 현행판입니다. 옛 판본 기준으로 쓴 질문과 조 번호가 어긋날 수 있습니다.
 - **도메인**: 한국 법령만 평가했습니다.
 - **top-1**: 8절을 참고하십시오. 강한 Dense 검색기 뒤에서 1위를 고르는 용도로는 권하지 않습니다.
+
+![thakiedu-reranker-korean-legal-rag 슬라이드 4](/assets/images/thakiedu-reranker-korean-legal-rag-slide-04.webp)
 
 ## 12. 추론 코드
 
@@ -350,15 +359,15 @@ print(sess.run(None, feed)[0][:, 0])
 
 ## 시리즈·링크
 
-- 1편 — 임베딩: /tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/
-- 2편 — 리랭커(이 글): /tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/
-- 3편 — 안전 분류기: /tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/
-- 4편 — 27B → 1.7B 증류: /tech-blog/ko/research/thakiedu-1p7b-structured-distillation/
-- 5편 — 전체 구조: /tech-blog/ko/research/building-thakiedu-model-ecosystem/
+- 1편 · 임베딩: /tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/
+- 2편 · 리랭커(이 글): /tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/
+- 3편 · 안전 분류기: /tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/
+- 4편 · 27B → 1.7B 증류: /tech-blog/ko/research/thakiedu-1p7b-structured-distillation/
+- 5편 · 전체 구조: /tech-blog/ko/research/building-thakiedu-model-ecosystem/
 - 모델: https://huggingface.co/ThakiCloud/ThakiEdu-Reranker-KO-v0.1
 - 컬렉션: https://huggingface.co/collections/ThakiCloud/thakiedu-korean-education-and-statute-search-6b0d09302cbcb3cea9d70fc5
 
-**데이터 출처.** AI 허브(AI-Hub) — 금융 법률 문서 기계독해(71610). 데이터 재배포 불가, 신청자 본인 내부 이용. 법령 본문: 국가법령정보센터 / Legalize-KR.
+**데이터 출처.** AI 허브(AI-Hub)의 금융 법률 문서 기계독해(71610) 데이터셋. 데이터 재배포 불가, 신청자 본인 내부 이용. 법령 본문: 국가법령정보센터 / Legalize-KR.
 
 ## Evidence
 
