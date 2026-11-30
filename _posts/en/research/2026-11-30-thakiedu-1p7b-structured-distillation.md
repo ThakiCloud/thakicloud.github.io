@@ -323,7 +323,7 @@ What is verified today:
 
 We did not export or measure an ONNX or quantized version of this model, and CPU/NPU latency was not measured.
 
-**Clean-environment check, with a finding.** After release we downloaded the public repository without credentials or a local cache and generated a tutoring hint for a self-written equation. Generation works, but in this smoke test the `[풀이 요약]` section began with English reasoning text instead of Korean. We have only seen the first 120 characters, so we do not yet know the language of the `[최종 답변]` part. We are reading the full output and will record it in the model card's limitations. Treat the output format as less clean than the held-out verifier score suggests.
+**Clean-environment check, with a finding.** After release we downloaded the public repository without credentials or a local cache and generated a tutoring hint for a self-written equation. Generation works, and the `[풀이 요약]` section began with English reasoning text. This is not a fluke of the smoke test: counting the 3,102 training rows, 2,769 (89%) have a summary that is mostly English letters, while all 3,102 final answers (`[최종 답변]`) are mostly Korean. The model reproduces what it was taught. If you show the summary to students, strip it or use the final answer only; this is now stated in the model card limitations.
 
 ## 16. Series and links
 

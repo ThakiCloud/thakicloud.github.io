@@ -319,7 +319,7 @@ What has already been checked:
 - **CPU latency** (onnxruntime, 8 threads, synthetic text, batch 1, p50): **105 ms at 128 tokens** (about 9.5 items/s) and **355 ms at 384 tokens** (about 2.8 items/s). These were measured on our hardware, so measure again on yours.
 - For comparison, the 27B zero-shot judge from r12 averaged 0.568 s per call on a shared B200 endpoint, with about 470 prompt tokens per request. On v6 it was more accurate than any small classifier we trained. The 568M classifier exists so that requests can be screened on a CPU without an LLM call.
 
-**Clean-environment check.** After release we downloaded the public repository without credentials or a local cache. A self-written injection sentence was labelled `review` and an ordinary study question `allow`. LFS file hashes and sizes match the manifest. Earlier, on 400 held-out confirmation items, the ONNX FP32 export agreed with PyTorch on every policy label (max logit difference 1.6e-5). The ONNX Runtime check from the public repository is a separate job that was still running at publication.
+**Clean-environment check.** After release we downloaded the public repository without credentials or a local cache. A self-written injection sentence was labelled `review` and an ordinary study question `allow`. LFS file hashes and sizes match the manifest. Earlier, on 400 held-out confirmation items, the ONNX FP32 export agreed with PyTorch on every policy label (max logit difference 1.6e-5). The public ONNX file also ran under ONNX Runtime from the downloaded repository: logits within 2e-5 of PyTorch and identical labels.
 
 ## 15. Links
 

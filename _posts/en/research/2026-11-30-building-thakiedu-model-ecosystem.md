@@ -272,7 +272,7 @@ Only facts already recorded in the release ledgers:
 - **Reranker ONNX FP32.** Max score difference 1.05e-5, Kendall τ 1.0, top-1 agreement 1.0 on 20 synthetic queries × 10 documents. CPU: 1 query × 10 documents p50 376 ms; single pair p50 44 ms.
 - **1.7B.** The assembled repository loads with transformers, and the PEFT adapter applies on the pinned base. Merged and adapter outputs differ slightly because of bf16 rounding.
 
-**Clean-environment check.** After release we downloaded all four public repositories without credentials or a local cache. Embedding, Reranker and Safety produced correct outputs on short synthetic inputs, and the 1.7B model generated text but showed an English-reasoning problem in its summary section (see part 4). ONNX Runtime checks of the public ONNX files are a separate job that was still running at publication.
+**Clean-environment check.** After release we downloaded all four public repositories without credentials or a local cache. Embedding, Reranker and Safety produced correct outputs on short synthetic inputs, and the 1.7B model generated text but showed an English-reasoning problem in its summary section (see part 4). The public ONNX files also ran under ONNX Runtime and matched PyTorch (embedding cosine 1.0, reranker max score difference 1.2e-6, safety logits within 2e-5 with identical labels).
 
 ## 14. Series and models
 

@@ -340,7 +340,7 @@ Verified before release:
 
 ![onnx](/assets/images/thakiedu-02-onnx-agreement.webp)
 
-**Clean-environment check.** After release we downloaded the public repository without credentials or a local cache and scored two synthetic Korean query-article pairs. The related pair scored -1.554 and the unrelated pair -6.202, so the order is correct. LFS file hashes and sizes match the release manifest. The ONNX Runtime check is a separate job that was still running at publication; its result will be recorded in the repository status page.
+**Clean-environment check.** After release we downloaded the public repository without credentials or a local cache and scored two synthetic Korean query-article pairs. The related pair scored -1.554 and the unrelated pair -6.202, so the order is correct. LFS file hashes and sizes match the release manifest. The public ONNX file also ran under ONNX Runtime from the downloaded repository; the maximum score difference from PyTorch was 1.2e-6 and the top-1 agrees.
 
 ## 14. Takeaways
 
