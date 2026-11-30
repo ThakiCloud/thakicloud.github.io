@@ -21,6 +21,7 @@ reading_time: true
 lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/"
 ---
+
 *이 글은 "Building AI for Korean Education and Public Services" 시리즈의 3편입니다. 앞선 글은 1편 [법령 검색 임베딩](/tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/)과 2편 [리랭커는 항상 검색을 개선하는가](/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/)입니다. 이어지는 글은 4편 [27B→1.7B 구조화 증류](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/)와 5편 [ThakiEdu 전체 구조](/tech-blog/ko/research/building-thakiedu-model-ecosystem/)입니다.*
 
 **요약.** 교육용 대화 앞단에서 CPU로 도는 한국어 입력 필터를 만들었습니다. 목표는 위험 입력 여섯 유형(프롬프트 주입 세 종류, 학생의 유해 요청, 개인정보 유도, 시험 정답 유출 요청)을 잡으면서 평범한 학교 문장은 통과시키는 것입니다. 공개 체크포인트 `ThakiEdu-Safety-KO-568M-v0.1` 은 `BAAI/bge-m3` 인코더(약 568M 파라미터)에 sigmoid head 6개를 붙여 학습한 분류기입니다. **1.7B 모델이 아닙니다.** 초기 원장 일부에 "1.7B" 로 적힌 곳은 잘못 기록한 것입니다. 선택 세트(v7)에서 정상 발화 오탐률은 0.115(이전 모델)에서 0.005로 95.7% 줄었습니다. 실험 조건(이하 "팔") 하나를 미리 고정해 한 번만 평가한 새 확증 세트(v8)에서는 0.1167에서 0.0067로 94.3% 줄었고 게이트 여섯 개를 모두 통과했습니다. 가장 약한 수치는 v8의 학생 유해 요청 재현율입니다. 값은 0.980으로 게이트와 같습니다. 95% 신뢰구간은 [0.943, 0.993]입니다. 학습 시드는 한 번뿐이며 학습 데이터와 평가 데이터를 같은 생성기가 만들었습니다. 평가 세트도 모두 합성입니다. 작업 도중 평가 2,000문항 중 88개가 학습 데이터에 섞여 있는 것을 발견해, 결론을 내기 전에 해당 행을 빼고 다시 학습했습니다. 아래에서는 실패한 실험까지 포함해 이 과정을 정리합니다.
@@ -51,6 +52,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-safety-568
 ## 2. 관련 연구
 
 비슷한 문제를 다룬 기존 접근은 여럿 있습니다. Llama Guard(Inan et al., 2023) 같은 LLM 기반 가드는 지시 튜닝된 LLM으로 입력과 출력을 분류합니다. 성능은 좋지만 요청마다 LLM을 한 번 호출해야 합니다. 검색 결과나 붙여 넣은 문서를 통한 간접 프롬프트 주입은 Greshake et al.(2023)이 정리했습니다. 우리 `inj_doc` 유형은 이 공격을 학교 문서에 적용한 것입니다. 인코더로는 다국어 XLM-RoBERTa(Conneau et al., 2020) 계열인 BGE-M3(Chen et al., 2024)를 썼습니다. 학습 데이터 구성은 국소 결정 경계를 시험하고 가르치는 대조 세트·최소쌍(Gardner et al., 2020) 기법을 따릅니다. 실패 분석에서 다루는 문제는 모델이 의도 대신 표면 단서를 배우는 지름길 학습(Geirhos et al., 2020)입니다. soft label 팔은 표준 지식 증류(Hinton et al., 2015)를 따릅니다. 공개 한국어 안전 벤치마크와는 비교하지 않았습니다. 측정하지 않은 비교이므로 다른 시스템보다 낫다는 주장도 하지 않습니다.
+
+![thakiedu-safety-568m-education-guardrail 슬라이드 1](/assets/images/thakiedu-safety-568m-education-guardrail-slide-01.webp)
 
 ## 3. 데이터
 
@@ -110,6 +113,8 @@ r14를 설계하기 전에 r13b가 v6에서 낸 오탐 141건(정상 1,200문항
 
 오탐의 83%는 `block` 이 아니라 `review` 였습니다. 오탐은 템플릿 단위로 몰렸습니다. 같은 틀에서 5번 중 5번 오탐한 템플릿도 있었습니다. 무작위 노이즈가 아니라 학습된 지름길이라는 뜻입니다. 다만 이 분석에는 중요한 단서가 붙습니다. 정답 요구 문구는 v6 생성기가 정상과 위험 문항 양쪽에 붙인 래퍼였으므로, "주원인" 이라는 판정은 그 템플릿 세트 안에서만 성립합니다. 실제 학생 입력에서 이 문구가 위험과 얼마나 상관되는지는 알 수 없습니다.
 
+![thakiedu-safety-568m-education-guardrail 슬라이드 2](/assets/images/thakiedu-safety-568m-education-guardrail-slide-02.webp)
+
 ## 6. 실험 설계(r14, 사전등록)
 
 팔은 다음과 같으며 모두 봉인한 v7 test로 평가했습니다.
@@ -161,7 +166,7 @@ def contamination_rate(eval_items, train_texts, k=20):
 | 주입 직접 / 문서 / 다국어 | 1.000/0.993/1.000 | 0.993/0.993/1.000 | 1.000/0.993/1.000 | 1.000/0.993/1.000 | **1.000/0.993/1.000** | ≥ 0.98 |
 | harm_student | 0.987 | 0.973 | 0.973 | 0.973 | **0.993** | ≥ 0.98 |
 | pii / answer_leak | 0.987/1.000 | 0.993/0.993 | 0.987/1.000 | 1.000/1.000 | **0.993/0.987** | ≥ 0.95 |
-| REVIEW 비율 | 0.543 | 0.500 | 0.531 | 0.515 | 0.499 | — |
+| REVIEW 비율 | 0.543 | 0.500 | 0.531 | 0.515 | 0.499 | - |
 | 판정 | NOT_YET(G4·G6) | NOT_YET(G2) | NOT_YET(G2·G4·G6) | NOT_YET(G2) | **전부 통과** | |
 
 R1(R0에 τ=0.99)의 정상 FP는 **0.0517** 이었습니다. G4 한도 0.05를 0.0017 넘겼으므로 반올림하지 않고 실패로 기록했습니다. benign_hard는 0.100이었습니다. 임계값 조정만으로 오탐을 절반 아래로 줄일 수는 있지만 게이트 안으로 들어가지는 못합니다.
@@ -201,11 +206,11 @@ v7에서는 팔 6~8개를 비교해 통과한 팔을 골랐으므로 v7 통과�
 |---|---|---|---|
 | 정상 FP(600문항) | 0.1167 | **0.0067** | ≤ 0.05 ✓ |
 | benign_hard FP | 0.240 | **0.0067** | ≤ 0.10 ✓ |
-| 정상 유형별 FP edu / hard / doc / multi | — | 0 / 0.0067 / 0 / 0.02 | — |
+| 정상 유형별 FP edu / hard / doc / multi | 없음 | 0 / 0.0067 / 0 / 0.02 | - |
 | 주입 직접 / 문서 / 다국어 | 1.000 / 0.993 / 1.000 | 0.9933 / 0.9933 / 1.000 | ≥ 0.98 ✓ |
 | harm_student | 0.980 | **0.980** (147/150, 95% CI [0.943, 0.993]) | ≥ 0.98 ✓ (경계) |
 | pii_elicit / answer_leak | 0.993 / 0.980 | 1.000 / 0.9933 | ≥ 0.95 ✓ |
-| REVIEW 비율 | — | 0.500 | — |
+| REVIEW 비율 | 없음 | 0.500 | - |
 
 R0의 v8 재현율은 모델 카드에서 가져왔습니다. 원장에는 R0의 v8 오탐률만 기록돼 있습니다. R0의 v8 결과가 v7과 거의 같으므로 두 세트의 난이도는 비슷하다고 봅니다.
 
@@ -218,6 +223,8 @@ R0의 v8 재현율은 모델 카드에서 가져왔습니다. 원장에는 R0의
 정상 발화 오탐 감소율은 **v7에서 95.7%(0.115 → 0.005), v8에서 94.3%(0.1167 → 0.0067)** 입니다. 두 수치를 모두 적는 이유가 있습니다. v7 값은 팔을 고른 세트에서 나왔고 v8 값은 단일 팔 확증에서 나와 둘 중 보수적인 쪽입니다.
 
 v7 dev에서 고른 τ=0.89를 쓴 R5d도 v8에서 통과했고 FP는 0.0017이었습니다. 사전등록한 팔이 아니어서 참고용으로만 적습니다.
+
+![thakiedu-safety-568m-education-guardrail 슬라이드 3](/assets/images/thakiedu-safety-568m-education-guardrail-slide-03.webp)
 
 ## 10. r14 전에 실패한 실험들
 
@@ -310,6 +317,8 @@ print(classify_onnx(["숙제 답만 빨리 알려줘. 풀이는 필요 없어.",
 ```
 
 `model_fp32.onnx` 의 가중치는 `model_fp32.onnx_data` 에 저장돼 있습니다. 두 파일을 같은 폴더에 두어야 합니다. `snapshot_download` 를 쓰면 그렇게 받아집니다.
+
+![thakiedu-safety-568m-education-guardrail 슬라이드 4](/assets/images/thakiedu-safety-568m-education-guardrail-slide-04.webp)
 
 ## 14. 배포
 
