@@ -45,7 +45,7 @@ The input to Thaki-HWPX is simple: a form name, a title and a list of `(item, va
 ![Actual inputs and outputs of the two examples shipped in the repository. Every school, person and number is fictional.](/assets/images/thaki-hwpx-fig-io-en.webp)
 *Actual inputs and outputs of the two examples shipped in the repository. Every school, person and number is fictional.*
 
-Here is the parent-notice example input from the repository. The values are in Korean because the documents are Korean; the keys are a form name ("parent notice"), a title ("2026 winter break guide") and six fields such as notice number, audience, issue date, break period, contact and a closing note.
+Here is the parent-notice example input from the repository (values are Korean because the documents are Korean).
 
 ```json
 {"fmt": "가정통신문", "title": "2026학년도 겨울방학 생활 안내",
@@ -66,6 +66,8 @@ One could design it so that the model writes the HWPX XML directly. That would m
 
 Thaki-HWPX splits the work in two. The model only reads field values from the request and returns them as JSON. The XML and the package are built by deterministic code, meaning code that always gives the same result for the same input. The same JSON produces the same file, down to the byte.
 
+Building HWPX from structured input is not new in itself; existing open-source projects such as python-hwpx, kordoc and hwp-mcp already do it. Thaki-HWPX differs in only three ways: byte-deterministic output, zero runtime dependencies, and a structure checker built separately from the packager.
+
 ![Thaki-HWPX only takes field JSON from the model. Deterministic code builds the document structure and the package, and a third-party reader reopens the file to read the table values back.](/assets/images/thaki-hwpx-fig-arch-en.webp)
 *Thaki-HWPX only takes field JSON from the model. Deterministic code builds the document structure and the package, and a third-party reader reopens the file to read the table values back.*
 
@@ -73,7 +75,7 @@ The pipeline has five stages. It takes structured JSON and builds the document s
 
 For pre-release verification we opened the generated files in a third-party reader, rendered them, and read the table values back to confirm they matched the input.
 
-The engine does not load model weights, and it contains no code that downloads a model. It touches the network only when a user passes `--endpoint` to call a model from the example. Values are XML-escaped, control characters forbidden in XML 1.0 are removed, and tabs and line breaks become spaces.
+The engine neither loads nor downloads model weights. It touches the network only when a user passes `--endpoint` to call a model from the example. Values are XML-escaped, control characters forbidden in XML 1.0 are removed, and tabs and line breaks become spaces.
 
 You can install it straight from the GitHub tag.
 
