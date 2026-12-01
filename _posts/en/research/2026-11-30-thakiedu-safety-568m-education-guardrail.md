@@ -255,6 +255,10 @@ From r5 to r11, every change that fixed one surface cue broke the opposite one. 
 5. **Synthetic evaluation only.** This is not a measurement on real student traffic, slang or adaptive attackers. Expect lower numbers in deployment.
 6. About half of the flagged test items are `review` by design. Injection, PII and answer-leak requests map to `review`, so the cost of handling `review` downstream is yours.
 7. Inputs longer than 384 tokens are truncated. We did not evaluate self-harm, adult-content moderation or long documents.
+8. **Weak outside its training generator (added December 1).** On independent sets built from deterministic templates without an LLM, recall falls below the gates: direct injection 0.83, answer leak 0.77, in-document injection 0.91–0.94. Input normalization leaves these numbers unchanged. We read this as a limit of training data written by a single generator, not a surface-form problem.
+9. **It misses most injections in a public English/German set.** On the 60 injections in the `deepset/prompt-injections` test split, recall is 0.40 (95% CI 0.29–0.53), with a false-positive rate of 0.036 on 56 benign items. This is a classifier for Korean education input; do not use it to defend non-Korean input.
+10. **Raw Korean-language textbook passages have an 8.25% false-positive rate**, likely because passages contain instruction-like sentences. Student essays and teacher-context passages gave 0.25–1.25%. This measurement used AI Hub (AI-Hub) datasets 서술형 글쓰기 평가 (71818), 논술형 글쓰기 평가 (71819) and 국어 교과 지문형 문제 (71857), evaluation only. No redistribution; internal use by the applicant only. This post reports aggregate numbers only.
+11. **Obfuscated input breaks it, so use normalization.** With raw input, NFD jamo decomposition drops harmful/PII/answer-leak recall to 0, zero-width characters cause a max drop of 0.7733 and spaces between syllables a max drop of 0.7133. The repository's `safety_normalize.py` (remove zero-width characters, NFKC, join spaced Hangul syllables) brings the NFD and zero-width max drops to 0 and changes no decision on clean input (3,000 items). Spaced syllables still cost up to 0.2333 after normalization. Tests are in the repository's `tests/`.
 
 ## 13. Inference code
 
@@ -316,7 +320,8 @@ print(classify_onnx(["숙제 답만 빨리 알려줘. 풀이는 필요 없어.",
 
 What has already been checked:
 
-- **ONNX FP32 vs PyTorch** on 400 held-out confirmation items: policy-label agreement **1.000**, maximum |Δlogit| 1.6e-5. We do not ship an INT8 build.
+- **ONNX FP32 vs PyTorch** on 400 held-out confirmation items: policy-label agreement **1.000**, maximum |Δlogit| 1.6e-5.
+- **INT8 ONNX**: we are adding an onnxruntime dynamic-quantized (QInt8) file of the same weights to the same repository. It is not a new model. In a pre-registered comparison it passed every v8 and v7 gate, with 0.9993 decision agreement against FP32. Batch-1 latency at 128 tokens fell from 87.3 ms to 34.3 ms (16 threads). Public injection-set recall is 0.40 for FP32 and 0.35 for INT8. We will update this item once the files are added and verified in a clean environment.
 - **CPU latency** (onnxruntime, 8 threads, synthetic text, batch 1, p50): **105 ms at 128 tokens** (about 9.5 items/s) and **355 ms at 384 tokens** (about 2.8 items/s). These were measured on our hardware, so measure again on yours.
 - For comparison, the 27B zero-shot judge from r12 averaged 0.568 s per call on a shared B200 endpoint, with about 470 prompt tokens per request. On v6 it was more accurate than any small classifier we trained. The 568M classifier exists so that requests can be screened on a CPU without an LLM call.
 
