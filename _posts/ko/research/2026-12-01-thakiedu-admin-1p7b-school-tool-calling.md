@@ -21,6 +21,9 @@ toc_sticky: true
 reading_time: true
 lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-admin-1p7b-school-tool-calling/"
+audiobook: "https://drive.google.com/file/d/1VFpJkEGMLsILGh6gdaCUE_wTr-nm2EqY/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
 **요약.** 학교 행정 요청 한 문장을 받아 `{"tool": ..., "args": {...}}` 형태의 도구 호출 JSON 한 줄로 바꾸는 Qwen3-1.7B LoRA 어댑터 **ThakiEdu-Admin-1.7B-v0.1** 을 공개합니다. 대표 지표는 봉인 holdout 400문항의 strict 정확도입니다. 도구 이름, 인자 키, 정규화한 인자 값이 모두 맞아야 정답으로 칩니다. 공개 체크포인트는 **0.820**, 3 seed 평균은 0.8108 이었습니다. 같은 문항을 같은 프롬프트로 받은 27B 기준 모델은 0.685 였습니다.
@@ -36,6 +39,10 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-admin-1p7b
 교무실 업무의 상당 부분은 정해진 시스템에 정해진 값을 넣는 일입니다. 공문을 담당 부서에 배정하고 학생 출결을 조회하고 가정통신문을 보내고 예산 집행 내역을 확인합니다. 교사가 "3학년 2반 체험학습 안내문을 학부모에게 보내 주세요" 라고 말하면, 시스템이 받아야 하는 것은 문장이 아니라 어떤 도구를 어떤 인자로 부를지입니다.
 
 이 변환은 학생·교직원 정보가 오가는 경로라서 외부 API 로 보내기 어렵습니다. 27B 모델을 학교마다 운영하기도 부담스럽습니다. 그래서 1.7B 모델이 이 일을 얼마나 정확히 할 수 있는지, 그리고 27B 와 비교하면 어디까지 따라가고 어디서 못 따라가는지를 확인했습니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/thakiedu-admin-1p7b-school-tool-calling/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 2. 무엇을 만들었나
 
@@ -56,6 +63,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-admin-1p7b
 
 학습 설정은 앞서 공개한 ThakiEdu-1.7B 와 같습니다. LoRA r=16, α=32, 전 선형 모듈, 600 step, 실효 배치 16, `enable_thinking=False` 입니다. 시드 3개로 따로 학습했습니다.
 
+![thakiedu-admin-1p7b-school-tool-calling 슬라이드 1](/assets/images/thakiedu-admin-1p7b-school-tool-calling-slide-01.webp)
+
 ## 3. 어떻게 평가했나
 
 평가 기준과 공개 체크포인트 선택 규칙은 학습 전에 사전등록했습니다. 결과를 본 뒤 임계값이나 세트를 바꾸지 않는다는 조건입니다. 세트는 두 가지입니다.
@@ -64,6 +73,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-admin-1p7b
 - **독립 세트 480문항**: LLM 없이 결정론 템플릿으로 만들었습니다. 18개 계열 가운데 학습에 없는 신규 도구 6종이 240문항을 차지합니다. 학교명·인명·업체명 어휘도 학습 데이터와 겹치지 않게 따로 골랐습니다.
 
 지표는 두 가지입니다. 도구 호출 정확도는 도구 이름과 필수 인자 키만 봅니다. strict 정확도는 인자 키 집합이 같고 정규화한 값까지 같아야 맞습니다. 실제로 쓸 수 있는지는 strict 가 더 잘 보여 주므로 이를 대표 지표로 삼았습니다.
+
+![thakiedu-admin-1p7b-school-tool-calling 슬라이드 2](/assets/images/thakiedu-admin-1p7b-school-tool-calling-slide-02.webp)
 
 ## 4. 결과
 
@@ -87,13 +98,15 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-admin-1p7b
 |---|---|---|---|---|
 | 봉인 도구 호출 정확도 (400) | 0.9975 | 0.9958 | 0.9125 | 1.0 |
 | 봉인 학습에 없던 계열 (66) | 1.0 | 1.0 | 0.7727 | 1.0 |
-| 봉인 학습에 없던 계열 strict (66) | 0.7879 | — | 0.7424 | 0.7879 |
+| 봉인 학습에 없던 계열 strict (66) | 0.7879 | - | 0.7424 | 0.7879 |
 | 독립 세트 학습에 없던 도구 (240) | 1.0 | 1.0 | 0.5583 | 1.0 |
 | 독립 세트 strict (480) | 0.9792 | 0.9834 | 0.5667 | 1.0 |
 
 봉인 도구 호출 정확도에서 공개 체크포인트와 27B 기준 모델의 차이는 paired 부트스트랩 95% 신뢰구간 하한이 +0.0568 로, 0 보다 큽니다. 시드 3개 모두 같았습니다. 사전등록한 통과 기준 6개도 모두 충족했습니다.
 
 공개 체크포인트는 사전등록 규칙에 따라 봉인 도구 호출 정확도가 가장 높은 시드를 골랐습니다. 대표 수치로는 이 체크포인트의 값을 쓰고 3 seed 평균은 재현성 지표로 따로 적었습니다.
+
+![thakiedu-admin-1p7b-school-tool-calling 슬라이드 3](/assets/images/thakiedu-admin-1p7b-school-tool-calling-slide-03.webp)
 
 ## 5. 이 숫자를 어디까지 믿어야 하나
 
@@ -102,6 +115,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-admin-1p7b
 **봉인 strict 0.82 가 남은 약점을 보여 줍니다.** 날짜 순서, 코드 표기 같은 인자 값 정규화에서 아직 틀립니다. 학습에 없던 계열의 strict 는 0.7879 로, 27B LoRA 와 같은 값이었습니다. 출력은 반드시 JSON 파싱과 스키마 검증을 거친 뒤 실행해야 합니다. 실제 시스템 호출과 권한 확인은 호출하는 쪽이 맡아야 합니다.
 
 평가는 사내 봉인 세트와 사내 결정론 세트로 했습니다. 실제 학교 업무 시스템에 붙여 사용자 요청을 받아 측정한 값은 아닙니다. 자유 대화나 요약 능력은 평가하지 않았습니다.
+
+![thakiedu-admin-1p7b-school-tool-calling 슬라이드 4](/assets/images/thakiedu-admin-1p7b-school-tool-calling-slide-04.webp)
 
 ## 6. 공개 범위와 검증
 
@@ -115,5 +130,9 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-admin-1p7b
 
 ## 데이터 출처와 이용 조건
 
-- AI 허브(AI-Hub) — 행정 문서 대상 기계독해 데이터(569): 학습 행 일부의 요청 문맥으로 썼습니다. 데이터 재배포 불가, 신청자 본인 내부 이용. 이 글과 모델 저장소에는 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
+- AI 허브(AI-Hub), 행정 문서 대상 기계독해 데이터(569): 학습 행 일부의 요청 문맥으로 썼습니다. 데이터 재배포 불가, 신청자 본인 내부 이용. 이 글과 모델 저장소에는 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
 - 교사 출력은 Qwen3.8-27B(Apache-2.0)로 만들었습니다. 베이스 모델은 Qwen/Qwen3-1.7B(Apache-2.0)입니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/thakiedu-admin-1p7b-school-tool-calling/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
