@@ -321,7 +321,7 @@ print(classify_onnx(["숙제 답만 빨리 알려줘. 풀이는 필요 없어.",
 What has already been checked:
 
 - **ONNX FP32 vs PyTorch** on 400 held-out confirmation items: policy-label agreement **1.000**, maximum |Δlogit| 1.6e-5.
-- **INT8 ONNX**: we are adding an onnxruntime dynamic-quantized (QInt8) file of the same weights to the same repository. It is not a new model. In a pre-registered comparison it passed every v8 and v7 gate, with 0.9993 decision agreement against FP32. Batch-1 latency at 128 tokens fell from 87.3 ms to 34.3 ms (16 threads). Public injection-set recall is 0.40 for FP32 and 0.35 for INT8. We will update this item once the files are added and verified in a clean environment.
+- **INT8 ONNX**: an onnxruntime dynamic-quantized (QInt8) file of the same weights. It is not a new model, and at the time of writing it is not yet in the public repository. In a pre-registered comparison it passed every v8 and v7 gate, with 0.9993 decision agreement against FP32. Batch-1 latency at 128 tokens fell from 87.3 ms to 34.3 ms (16 threads). Public injection-set recall is 0.40 for FP32 and 0.35 for INT8. We will update this item once the files are added and verified in a clean environment.
 - **CPU latency** (onnxruntime, 8 threads, synthetic text, batch 1, p50): **105 ms at 128 tokens** (about 9.5 items/s) and **355 ms at 384 tokens** (about 2.8 items/s). These were measured on our hardware, so measure again on yours.
 - For comparison, the 27B zero-shot judge from r12 averaged 0.568 s per call on a shared B200 endpoint, with about 470 prompt tokens per request. On v6 it was more accurate than any small classifier we trained. The 568M classifier exists so that requests can be screened on a CPU without an LLM call.
 
