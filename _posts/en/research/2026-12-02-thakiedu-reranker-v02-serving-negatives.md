@@ -23,7 +23,7 @@ lang: en
 canonical_url: "https://thakicloud.com/tech-blog/en/research/thakiedu-reranker-v02-serving-negatives/"
 ---
 
-*This post follows up on the **Building AI for Korean Education and Public Services** series. Part 2, [Does a reranker always improve retrieval?](/tech-blog/en/research/thakiedu-reranker-korean-legal-rag/), covered how v0.1 lowered top-1.*
+*The v0.1 top-1 drop is diagnosed in [Does a reranker always improve retrieval?](/tech-blog/en/research/thakiedu-reranker-korean-legal-rag/).*
 
 Anyone building statute question answering runs into this. Retrieval has put the correct article among the candidates, but the neighboring article sits in first place. You add a reranker, and the share of correct articles in the top 8 goes up while first-place accuracy goes down. The downstream language model usually reads the first article first, so this gap goes straight into answer quality.
 

@@ -22,8 +22,6 @@ lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-classifier-top3-department-recommendation/"
 ---
 
-*이 글은 **Building AI for Korean Education and Public Services** 시리즈의 후속 글입니다. 전체 구성은 [ThakiEdu 만들기](/tech-blog/ko/research/building-thakiedu-model-ecosystem/)에서 볼 수 있습니다.*
-
 행정기관과 교육청에는 매일 많은 문서가 들어오고 담당자는 문서를 읽고 어느 부서가 처리할지 정합니다. 문서가 많으면 이 분류에 시간이 들고 부서를 잘못 정하면 문서가 부서 사이를 오가며 처리가 늦어집니다. 모델이 문서를 읽고 바로 부서를 정해 주면 편하겠지만, 1순위가 틀리면 그 문서는 다른 부서에 갔다가 되돌아와야 합니다.
 
 그래서 이번에 공개하는 모델은 부서를 정하지 않습니다. 한국어 행정 문서를 읽고 **담당 부서 후보 3개를 추천**하고 담당자가 그중에서 고릅니다. 봉인 holdout 1,000건에서 정답 부서가 상위 3개 안에 든 비율은 3 seed 평균 **0.9833** 입니다. 같은 모델의 1순위 정답률은 0.8743, 부서별 성능을 고르게 반영하는 macro F1 은 0.6839 입니다. 자동 배정에는 모자란 수치이므로 사람 확인 없이 문서를 배정하는 용도로 쓰지 않습니다. 이 글은 그 판단의 근거와 약한 부서를 함께 정리합니다.
@@ -136,7 +134,7 @@ print([model.config.id2label[i] for i in logits.argsort(descending=True)[:3].tol
 
 ## 데이터 출처와 이용 조건
 
-- AI 허브(AI-Hub) — 행정 문서 대상 기계독해 데이터(569): 문서 분류 필드를 학습·평가에 썼습니다. 데이터 재배포 불가, 신청자 본인 내부 이용. 이 글과 모델 저장소에는 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
+- AI 허브(AI-Hub)의 행정 문서 대상 기계독해 데이터(569): 문서 분류 필드를 학습·평가에 썼습니다. 데이터 재배포 불가, 신청자 본인 내부 이용. 이 글과 모델 저장소에는 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
 - 베이스: `BAAI/bge-m3`(MIT). 베이스 저작권은 원저작자에게 있습니다.
 - 시리즈: [1편 임베딩](/tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/) · [2편 리랭커 v0.1](/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/) · [3편 안전 분류기](/tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/) · [4편 1.7B 증류](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/) · [5편 전체 구조](/tech-blog/ko/research/building-thakiedu-model-ecosystem/) · [행정 도구 호출 1.7B](/tech-blog/ko/research/thakiedu-admin-1p7b-school-tool-calling/)
 - 함께 공개한 글: [리랭커 v0.2](/tech-blog/ko/research/thakiedu-reranker-v02-serving-negatives/) · [안전 분류기 INT8](/tech-blog/ko/research/thakiedu-safety-int8-onnx-cpu/) · [문서 필드 추출 1.7B](/tech-blog/ko/research/thakiedu-document-1p7b-school-forms/)

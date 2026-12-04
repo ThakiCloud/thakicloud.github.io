@@ -23,7 +23,7 @@ lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-reranker-v02-serving-negatives/"
 ---
 
-*이 글은 **Building AI for Korean Education and Public Services** 시리즈의 후속 글입니다. v0.1 이 top-1 을 내린 문제는 2편 [리랭커는 항상 검색을 개선하는가](/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/)에서 다뤘습니다.*
+*v0.1 이 top-1 을 내리던 문제는 [리랭커는 항상 검색을 개선하는가](/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/)에서 진단했습니다.*
 
 법령 질의응답 시스템을 만들다 보면 이런 장면을 자주 만납니다. 검색 단계가 정답 조문을 후보 안에 넣어 두었는데 1등 자리에는 옆 조문이 올라와 있습니다. 리랭커를 붙였더니 상위 8개 안에 드는 비율은 올랐는데 1등 정답률은 오히려 떨어집니다. 뒤 단계의 언어 모델은 대개 1등 조문부터 읽으므로 이 차이는 답의 품질로 바로 이어집니다.
 
@@ -141,7 +141,7 @@ v0.2 는 학습 오답을 서빙 때 받는 후보에서 뽑는 한 가지 변�
 
 ## 데이터 출처와 이용 조건
 
-- AI 허브(AI-Hub) — 금융 법률 문서 기계독해(71610): 학습 분할 지문을 학습에 썼습니다. 데이터 재배포 불가, 신청자 본인 내부 이용. 이 글과 모델 저장소에는 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
+- AI 허브(AI-Hub)의 금융 법률 문서 기계독해(71610): 학습 분할 지문을 학습에 썼습니다. 데이터 재배포 불가, 신청자 본인 내부 이용. 이 글과 모델 저장소에는 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
 - 조문 코퍼스: Legalize-KR v2. 법령 본문은 국가법령정보센터(공공저작물)입니다.
 - 베이스: ThakiEdu-Reranker-KO-v0.1 ← `BAAI/bge-reranker-v2-m3`(Apache-2.0).
 - 시리즈: [1편 임베딩](/tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/) · [2편 리랭커 v0.1](/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/) · [3편 안전 분류기](/tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/) · [4편 1.7B 증류](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/) · [5편 전체 구조](/tech-blog/ko/research/building-thakiedu-model-ecosystem/) · [행정 도구 호출 1.7B](/tech-blog/ko/research/thakiedu-admin-1p7b-school-tool-calling/)

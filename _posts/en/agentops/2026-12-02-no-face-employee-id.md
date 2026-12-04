@@ -26,6 +26,9 @@ A first day on the job is always similar. You get a badge in the lobby and open 
 
 This year's AWS re:Invent opened an assignment process for unfamiliar new hires. According to Yonhap News, AWS unveiled a control system that assigns an AI agent an identity, in other words an employee ID, and applies internal audit to it. The same stage also brought the autonomous security service Continuum, the first open-weight model Amazon Aego, and a top executive's declaration on redesigning infrastructure, all at once. Each announcement looks different on the surface, but one question runs beneath them: what does people management look like in the agent era?
 
+![The faceless employee ID, and the record that begins beneath it](/assets/images/no-face-employee-id-hero.webp)
+*A visual metaphor for the article's key idea. A spotlight falls on an ID badge with no photo and no face, and behind it runs a stream of recorded light that begins the moment the badge is issued.*
+
 ## The Employee ID Is the Start of the Log, Not of Belonging
 
 What surfaces first is a dilemma. An agent is not a program you deploy and leave alone. Even when the success rate of each step is high, the overall success rate drops sharply across a multi-stage pipeline, and if a human approves every step, the efficiency an agent brings disappears. The setup lets you neither simply hand over the work and wait nor keep a human's hand in the loop at all times. As AI agents move in enterprise work beyond a simple chatbot into autonomous actors, this "trust problem" rises as the core bottleneck to adoption.
@@ -35,6 +38,21 @@ AWS's answer comes in four parts: identity (IAM), rules (Greenlight), audit (Ass
 This is where the key point lands. For a human employee, the ID is proof of belonging and audit is the exception. There is one review a year, and the time in between is a time of trust. For an agent, the ID is the start point of the log. From the moment identity is issued, the range of action is bound by rules and every operation is recorded. The order used for people, "trust first, review later," does not apply to this new hire.
 
 In Korea, the same thing arrives more urgently. The finance, public, and manufacturing sectors already carry compliance duties such as internal audit, the Personal Information Protection Act, and the three data laws. The governance requirement to prove "who did what, whether any rule was broken, and whether cost is under control" is arriving at the same time agent pilots expand. This is exactly where AWS's four services offer a direct answer.
+
+```mermaid
+flowchart TB
+    S["An 'employee ID' issued to the agent<br/>Identity = the start point of the log"]
+    S --> D1["Identity, IAM<br/>Who is acting"]
+    S --> D2["Rules, Greenlight<br/>What can be done"]
+    S --> D3["Audit, Assurance<br/>What was done"]
+    S --> D4["Cost, Bedrock Gateway<br/>How much is spent"]
+    D1 --> L["From the moment of issuance<br/>the range of action is bound by rules<br/>and every operation is recorded"]
+    D2 --> L
+    D3 --> L
+    D4 --> L
+```
+
+*Figure. AWS's agent control system. The moment the ID, that is the identity, is issued, the four domains are delivered as cloud-native services at the same time and every operation is recorded.*
 
 ## The Security Guard Is an Agent, Too
 

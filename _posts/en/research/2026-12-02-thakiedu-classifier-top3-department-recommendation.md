@@ -22,8 +22,6 @@ lang: en
 canonical_url: "https://thakicloud.com/tech-blog/en/research/thakiedu-classifier-top3-department-recommendation/"
 ---
 
-*This post follows up on the **Building AI for Korean Education and Public Services** series. The full stack is described in [Building ThakiEdu](/tech-blog/en/research/building-thakiedu-model-ecosystem/).*
-
 Government offices and education offices receive many documents every day, and someone reads each one and decides which department should handle it. With enough documents this sorting takes real time, and a wrong department means the document bounces between departments before anyone acts on it.
 
 It would be convenient for a model to read the document and pick the department, but when the first choice is wrong the document has to go to another department and come back.
