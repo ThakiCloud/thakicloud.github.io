@@ -21,7 +21,7 @@ categories:
   - owm
 canonical_url: "https://thakicloud.com/tech-blog/en/owm/qwen4-35b-a3b-open-weight/"
 header:
-  teaser: /assets/images/qwen4-35b-a3b-open-weight-hero.png
+  teaser: /assets/images/qwen4-35b-a3b-open-weight-hero.webp
 ---
 
 If you run inference on your own hardware, this week was a decision week. On December 4, Hugging Face and the Alibaba Qwen team shipped the Qwen4 open-source line as a single model, Qwen4-35B-A3B. It is a multimodal MoE with 57B total parameters and about 3.8B active per token, with a native 1M-token context. The license is Apache-2.0, the same as the previous generation.
@@ -32,7 +32,7 @@ This post is for infrastructure and ML engineers deciding whether to self-host t
 
 The headline number is one. On a single H200: 330 tokens per second for one request, 2,660 tokens per second at 64 concurrent. That is the HF blog's vLLM (BF16) measurement. Below, I break down the architecture arithmetic, the shape of the day-zero ecosystem, and the serving numbers into units you can judge operationally, and I cover the limits to know before you run it.
 
-![Conceptual image of the Qwen4 open line: a single light path through a dark field of nodes](/assets/images/qwen4-35b-a3b-open-weight-hero.png)
+![Conceptual image of the Qwen4 open line: a single light path through a dark field of nodes](/assets/images/qwen4-35b-a3b-open-weight-hero.webp)
 *Conceptual image of the Qwen4 open line: a single light path through a dark field of nodes.*
 
 ![Qwen4-35B-A3B open-weight release. The headline number is vLLM (BF16) single-request throughput on a single H200.](/assets/images/qwen4-35b-a3b-open-weight-fig-title-en.webp)

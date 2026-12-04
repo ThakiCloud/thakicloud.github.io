@@ -21,7 +21,7 @@ categories:
   - owm
 canonical_url: "https://thakicloud.com/tech-blog/ko/owm/qwen4-35b-a3b-open-weight/"
 header:
-  teaser: /assets/images/qwen4-35b-a3b-open-weight-hero.png
+  teaser: /assets/images/qwen4-35b-a3b-open-weight-hero.webp
 ---
 
 자기 하드웨어에서 추론을 돌리는 사람에게 이번 주는 결정의 주였습니다. 12월 4일, Hugging Face와 알리바바 Qwen 팀이 Qwen4 오픈소스 라인을 단일 모델, Qwen4-35B-A3B로 냈습니다. 전체 파라미터 57B에 토큰마다 활성 약 3.8B인 멀티모달 MoE입니다. 네이티브 컨텍스트는 1M 토큰입니다. 라이선스는 Apache-2.0으로 이전 세대와 같습니다.
@@ -40,7 +40,7 @@ header:
 
 이번에 실제로 도착한 오픈 라인은 그 27B가 아닙니다. dense가 아니라 MoE입니다. 27B가 아니라 35B-A3B(전체 57B)입니다. 리크가 가리킨 부품(MTP, QSA)은 그대로 들어 있었습니다. 궤도만 달라진 것입니다. "27B dense가 작은 하드웨어에 온다"는 11월의 서사가 "중형 MoE가 데이제로 생태계와 함께 온다"는 12월의 사실로 바뀐 것입니다. 12월 4일 기준으로 도착한 오픈 모델은 35B-A3B 하나이며, 더 작은 모델들이 언제 오느냐는 아직 공개되지 않았습니다.
 
-![Qwen4 오픈소스 라인의 개념 이미지. 어두운 노드 들판을 지나가는 단일 광경로](/assets/images/qwen4-35b-a3b-open-weight-hero.png)
+![Qwen4 오픈소스 라인의 개념 이미지. 어두운 노드 들판을 지나가는 단일 광경로](/assets/images/qwen4-35b-a3b-open-weight-hero.webp)
 *Qwen4 오픈소스 라인의 개념 이미지. 어두운 노드 들판을 지나가는 단일 광경로입니다.*
 
 ![Qwen4-35B-A3B 오픈웨이트 공개. 핵심 수치는 H200 1장의 vLLM(BF16) 단일 요청 처리량입니다.](/assets/images/qwen4-35b-a3b-open-weight-fig-title.webp)
