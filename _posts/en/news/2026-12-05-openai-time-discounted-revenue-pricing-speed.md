@@ -10,7 +10,7 @@ toc: true
 toc_label: "Contents"
 toc_icon: "robot"
 lang: en
-canonical_url: https://thakicloud.com/tech-blog/en/news/openai-time-discounted-revenue-pricing-speed/
+canonical_url: "https://thakicloud.com/tech-blog/en/news/openai-time-discounted-revenue-pricing-speed/"
 tags:
   - openai
   - time-discounted-revenue
@@ -25,6 +25,9 @@ categories:
 If you run business work through AI agents, the most important news this week is that OpenAI has swapped its weekly active users metric for time-discounted revenue. This is not a story about which model got stronger.
 
 Ahead of its IPO, OpenAI decided to replace user growth benchmarks like weekly active users with this metric and make it a core business indicator. The announcement came from President Greg Brockman. At first it reads like an internal management judgment. But put it together with two other stories from the same day and the picture changes. This is a signal that the industry's yardstick is being reset. This post makes one point: the axis of competition in the AI industry is moving from capability to the value of time. We will look at the metric, then the frontier, then the market, in that order.
+
+![The value that arrives now, and the value that arrives far away](/assets/images/openai-time-discounted-revenue-pricing-speed-hero.webp)
+*A visual metaphor for the article's key idea. Value that arrives today is bright, and the same value arriving far in the future is faint.*
 
 ## A Metric That Puts a Price on Time
 
@@ -67,6 +70,19 @@ In the same week, the market reacted to this direction with a number. MiniMax's 
 Look at what the investors priced. It is agent capability. And the number one spot in Agent Arena was taken by an open model. The unit price of one unit of agent work is being pushed from both ends. The price of frontier capability is coming down. Open models are already inside the agent arena.
 
 Line up this week's three numbers in one row and the logic connects. The compute line of the frontier comes down, open models enter the agent arena, and the market attaches a price tag called stock price to the agent capability of those open models. One link is still missing in this chain: the companies that use them.
+
+```mermaid
+flowchart TB
+    T["This week's signal<br>the axis of competition moves from capability to time"]
+    T --> S1["OpenAI swaps its metric<br>time-discounted revenue as the core indicator"]
+    T --> S2["The frontier's compute line falls<br>most 2026 Claude models below 10^26 FLOPs"]
+    T --> S3["The market's price tag<br>M4 tops Agent Arena open models, stock up to 48%"]
+    S1 --> B["The buying side's new questions<br>completed work, model, cost, arrival speed of results"]
+    S2 --> B
+    S3 --> B
+```
+
+*Figure. The shape of this week's news. Three signals that the axis of competition is moving from capability to time lead to the buying side's new questions.*
 
 One word to stop at: "independent evaluation." The place where M4's first-place result came out is, in the end, an independent evaluation too, and this week a dispute over access to evaluators came back as well. After the claim that access for independent evaluator Apollo was restricted, OpenAI CFO Sarah Friar denied the point that she had reversed the promise to provide "staff-level" embedded access. It is a time when whether evaluation happens only inside the company or also outside is a variable that affects purchase decisions.
 
