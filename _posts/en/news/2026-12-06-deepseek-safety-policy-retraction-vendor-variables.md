@@ -4,7 +4,7 @@ excerpt: "DeepSeek removed its AI systemic risk management policy summary from i
 seo_title: "DeepSeek's safety policy retraction: the day open-model policy documents became the variable"
 seo_description: "DeepSeek removed its AI systemic risk management policy summary on December 4. Alongside rising GPU rental prices and Morgan Stanley's lowered China accelerator shipment forecasts, this post analyzes why all three of the vendor's faces, policy, price, and supply, moved in a single week."
 date: 2026-12-06
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-07
 author_profile: true
 toc: true
 toc_label: "Contents"
@@ -26,6 +26,9 @@ categories:
 An open model in production now carries one more risk than it did last quarter. The risk that the vendor's policy document disappears. On December 4, DeepSeek removed its AI systemic risk management policy summary from its own website. That document was the starting point behind the open-source restriction reports from Bloomberg and Reuters.
 
 Seen on its own, the event looks small. One document vanished from a website. Read that week's news together and the scale changes. In a single week, all three of the vendor's faces moved. Policy, price, and supply. This post asks one question. When you deploy an open model, what exactly is the thing you call the deployed model, and how does a company hold onto it while it keeps changing?
+
+![A policy document dissolving, and a ledger that stays](/assets/images/deepseek-safety-policy-retraction-vendor-variables-hero.webp)
+*While all three vendor faces, policy, price, and supply, moved in a single week, the production model's weights stayed frozen.*
 
 ## The Document Moved Before the Model
 
@@ -60,6 +63,26 @@ This week, that assumption cracked in two places. One is the policy surface. The
 The adapter is 22.8 MB. Against model weights, it is effectively nothing. But the moment this light file attaches, the AIME 2024 score moves 6.6 percentage points. From a deployment standpoint, these light files are the hardest component to manage. They are small, and attaching or detaching one does not make the system raise an alarm. If a small file changes behavior, it should get the same treatment as a large patch that trips the warning lights.
 
 The weights did not move. They were frozen. And yet the behavior of what runs in production changed a lot. The model in production is not a file. It is a configuration. The weights, the adapter, the execution environment, and the policy document the vendor was publishing that day. All of that combined is what the user experiences. And this week, every component of that configuration except the weights moved. The policy was deleted, prices rose, the supply forecast was cut, and a new adapter changed behavior on top of the same weights.
+
+```mermaid
+flowchart TB
+    subgraph CFG["The production model is a configuration, not a file"]
+        W["Weights<br/>frozen, no change this week"]
+        AD["Adapter, 22.8 MB<br/>newly attached, scores moved"]
+        ENV["Execution environment<br/>GPU rental prices rising"]
+        POL["Vendor policy document<br/>deleted on December 4"]
+    end
+    W --> UX["The model state the user actually experiences"]
+    AD --> UX
+    ENV --> UX
+    POL --> UX
+    class W fixed
+    class AD,ENV,POL moved
+    classDef fixed fill:#e9f2e9,stroke:#4a7c4a
+    classDef moved fill:#fdecec,stroke:#b04a4a
+```
+
+*The four components of the production configuration. Red moved this week; green stayed frozen. The model state a user experiences is the sum of the four, not the file.*
 
 A contrasting fact from the same week. Google DeepMind published a GitHub repository in which it reorganized tens of thousands of mathematics papers from the 1700s to the present with AI, reportedly finding errors in centuries of mathematical research. It is a striking case of AI-driven auditing. But it also exposes another gap. The industry can audit centuries of mathematics with AI, yet a company cannot answer which policy version its model ran under yesterday.
 

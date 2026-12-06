@@ -4,7 +4,7 @@ excerpt: "Claude Code Desktop can now have Claude read your project and draft th
 seo_title: "Claude Code Desktop: CLAUDE.md auto-draft and in-app config editing"
 seo_description: "On December 4, 2026, Claude Code Desktop moved agent configuration into the app: Claude drafts your CLAUDE.md, and instructions, memory, and settings get an in-app surface. Folder-less sessions and a 35% faster Windows worktree creation, organized against the official docs."
 date: 2026-12-06
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-07
 author_profile: true
 toc: true
 toc_label: "Contents"
@@ -22,7 +22,7 @@ canonical_url: "https://thakicloud.com/tech-blog/en/dev/claude-code-desktop-clau
 
 Three scenes. You open a new project in Claude Code Desktop and get prompted to write a CLAUDE.md. You want to change one permission rule and end up hunting for a settings file in a separate editor. Or you have no project to start with, you just want to make one thing, and the app asks you to pick a folder first.
 
-This post is for developers who run an AI coding agent daily and are deciding whether to update Claude Code Desktop. The conclusion up front: the core of the December 4 announcement is not one new feature. It is the agent's "configuration" — instructions, memory, environment settings — moving from files to a first-class surface in the app. And the agent now writes the first draft of its own instructions.
+This post is for developers who run an AI coding agent daily and are deciding whether to update Claude Code Desktop. The conclusion up front: the core of the December 4 announcement is not one new feature. It is the agent's "configuration" — instructions, memory, environment settings — moving from files to a first-class surface in the app. And the agent now writes a draft of its own instructions.
 
 Anthropic's official account @ClaudeDevs posted two tweets on December 4, 2026, each with a demo video of roughly 20 seconds. Here is what they say. Claude can now draft your CLAUDE.md, and you can edit CLAUDE.md, memory, and settings.json right in the app. Sessions without a folder preview the pages, images, and PDFs Claude makes. And worktrees are about 35% faster to create on Windows. This post walks through the announcement in the order of "what the official docs say, what the announcement claims, and what the limits are."
 
@@ -35,7 +35,7 @@ Think of it as an office's rulebook.
 
 Before, the rulebook was a file in a drawer. To read it you opened a separate editor, and to change it you had to find the file yourself, edit it, and save it. The rulebook and the conversation always happened in different rooms. The new desk has a glass panel on the wall. The rulebook (CLAUDE.md), the HR records (auto memory), and the building's facility settings (settings.json) are pinned to that panel, and you can edit them with a pen, right there.
 
-The eye-catching change is that the employee writes the first draft of the rulebook themselves. When the panel is empty, the employee (Claude) reads the materials in the office (the files in the folder), writes a first draft of the rules, and pins it to the wall. Writing is no longer a from-scratch task. It becomes a review of the draft.
+The eye-catching change is that the employee writes a draft of the rulebook themselves. When the panel is empty, the employee (Claude) reads the materials in the office (the files in the folder), writes a draft of the rules, and pins it to the wall. Writing is no longer a from-scratch task. It becomes a review of the draft.
 
 There is also a meeting room with no materials. You bring no folder, you just sit down and talk, and whatever the employee makes (pages, images, PDFs) is pinned to the wall as a preview.
 
@@ -57,7 +57,7 @@ The first tweet opens with "Claude can now draft your CLAUDE.md for you." In the
 
 Let me pin down where the two files sit. CLAUDE.md is the project instruction file Claude reads when working in that folder. It is loaded every session and acts as context. settings.json is the machine-level and user-level configuration file, covering permissions, model, hooks, and environment variables. The former is "what the agent should know". The latter is "how the machine runs". Until now, both were quietly sitting somewhere in a folder or a home directory, as files.
 
-In a local session, if the session details panel's **Environment** card shows **Instructions** and **Memory**, you can view and edit the folder's CLAUDE.md and auto memory in the app. If the **Instructions** field is empty, clicking **Draft for me** has Claude suggest instructions based on the folder's files. The flow is "empty rulebook → Claude reads the folder → a first draft is pinned to the wall".
+In a local session, if the session details panel's **Environment** card shows **Instructions** and **Memory**, you can view and edit the folder's CLAUDE.md and auto memory in the app. If the **Instructions** field is empty, clicking **Draft for me** has Claude suggest instructions based on the folder's files. The flow is "empty rulebook → Claude reads the folder → a draft is pinned to the wall".
 
 ![Two new inputs and outputs. An empty rulebook in, a Claude-drafted instruction set out (first card). A prompt with no folder in, artifact previews out (second card).](/assets/images/claude-code-desktop-claude-md-draft-fig-io-en.webp)
 *The input and output of Draft for me: the folder's code files go in, and a draft of the project's instructions comes out. The second card is the folder-less session.*
@@ -132,8 +132,16 @@ Fourth, "many small improvements" is a teaser. The only feature named in the twe
 
 ## In closing
 
-On December 4, Claude Code Desktop moved three things. The agent writes the first draft of its own rulebook. The rulebook and working memory can be edited on the app's wall with a pen. And a session can start in a meeting room with no materials.
+On December 4, Claude Code Desktop moved three things. The agent writes a draft of its own rulebook. The rulebook and working memory can be edited on the app's wall with a pen. And a session can start in a meeting room with no materials.
 
 What developers who use Claude Code daily should take away is one sentence. After updating the app, in a new project, do not write CLAUDE.md yourself. Press Draft for me and review the draft the agent wrote. The quality of that draft is the answer to "how well does the agent read a codebase".
 
 The office wall is now part of the product. And the rulebook is written, from the very start, by the person who will follow its rules.
+
+## References
+
+The feature descriptions follow the official documentation and the official announcement account, checked on December 7, 2026.
+
+- Claude Code docs, [Claude Code on desktop](https://code.claude.com/docs/en/desktop): the Draft for me button, the Environment card with Instructions and Memory, the plan and version requirements (Pro, Max, Ultra, Team, Enterprise, Claude Desktop v18.19841.0 or later), and the file pane's read-only behavior
+- Claude Code docs, [Overview](https://code.claude.com/docs/en/overview): the desktop app among the execution surfaces
+- Anthropic's official developer account, [@ClaudeDevs](https://x.com/ClaudeDevs): the December 4 announcement account, source of the CLAUDE.md draft, folder-less sessions, and the roughly 35% Windows worktree creation speedup

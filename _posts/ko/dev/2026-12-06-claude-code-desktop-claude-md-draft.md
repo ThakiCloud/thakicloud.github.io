@@ -4,7 +4,7 @@ excerpt: "Claude Code Desktop에 Claude가 프로젝트를 읽고 CLAUDE.md 초�
 seo_title: "Claude Code Desktop, CLAUDE.md 자동 초안과 앱 내 설정 편집"
 seo_description: "2026년 12월 4일 발표: Claude Code Desktop이 CLAUDE.md를 Claude가 초안하고 앱 안에서 편집하는 구조로 바뀐 것입니다. 폴더 없는 세션과 Windows 워크트리 35% 속도 개선까지 공식 문서 기준으로 정리합니다."
 date: 2026-12-06
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-07
 author_profile: true
 toc: true
 toc_label: "목차"
@@ -137,3 +137,11 @@ Paxis 렌즈로 읽습니다. Paxis는 ThakiCloud의 Agent-Native Cloud로, Skil
 매일 Claude Code를 쓰는 개발자가 가져가야 할 것은 한 문장입니다. 앱을 업데이트한 뒤 새 프로젝트에서 CLAUDE.md를 직접 쓰지 말고 Draft for me를 누른 뒤, 에이전트가 쓴 초안을 검토하십시오. 그 초안의 질이 "에이전트가 코드를 얼마나 읽는지"의 답입니다.
 
 사무실의 벽이 이제 제품의 일부입니다. 그리고 규정집은 처음부터, 그 규칙을 따를 사람이 씁니다.
+
+## 참고 자료
+
+기능 설명은 2026-12-07 확인 기준, 아래 공식 문서와 공식 발표 계정을 따릅니다.
+
+- Claude Code 공식 문서, [Claude Code on desktop](https://code.claude.com/docs/en/desktop): Draft for me 버튼, Environment 카드의 Instructions와 Memory, 플랜과 버전 요구사항(Pro, Max, Ultra, Team, Enterprise, Claude Desktop v18.19841.0 이상), 파일 페인의 읽기 전용 동작
+- Claude Code 공식 문서, [Overview](https://code.claude.com/docs/en/overview): 데스크톱 앱을 포함한 실행 표면
+- 앤트로픽 공식 개발 계정, [@ClaudeDevs](https://x.com/ClaudeDevs): 12월 4일 발표 계정으로, CLAUDE.md 초안, 폴더 없는 세션, Windows 워크트리 생성 속도(약 35%) 발표의 출처
