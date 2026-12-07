@@ -109,7 +109,13 @@ AISHELL-4 음성 활동(VAD)에서는 1,441개 오디오에서 286,310번의 판
 
 ## 서빙 경제학: 80GB 카드 한 장이 어디까지를 가리나
 
-서빙 요구를 먼저 보면 온프렘 도입 판단이 됩니다. 레포는 Linux, Python 3.10~3.12, CUDA build의 PyTorch/TorchAudio, Transformers 5.3.0, FFmpeg, 그리고 GPU 1장을 요구합니다. HF 추론 경로는 가시화 GPU가 정확히 1장이어야 하고, CPU는 모델 구조 점검(inspection)까지만 허용되는 코드입니다. 판단 실행 자체는 CUDA가 필요합니다.
+여기서 다루는 GPU 구성은 Linux, Python 3.10~3.12, CUDA용 PyTorch와 TorchAudio, Transformers 5.3.0, FFmpeg, 그리고 프로세스에서 보이는 GPU 한 장을 사용합니다.
+
+**12월 7일 업데이트.** Jev-Tiny는 기본 Hugging Face 백엔드에서 CPU로도 판단을 수행합니다. 연산 정밀도는 float32입니다. [Tiny CPU 설정 안내](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/d8e6060e33ad4b343cfa898734869b07887d684b/docs/environment.md#run-jev-tiny-on-cpu)에 따라 환경과 가중치를 준비한 뒤, SDK 저장소에서 다음 명령으로 예제 녹음의 악기 종류를 분류할 수 있습니다.
+
+```bash
+qwen-audio-jev --backend hf --gpus 0 --checkpoint "$JEV_CHECKPOINT" --input examples/choice.json
+```
 
 vLLM 경로는 FunASR 통합을 통합니다. 레포의 검증 기록은 81,559MiB(약 80GB) GPU 1장에서 max_model_len 2048, max_num_seqs 2로 official 예시를 돌린 것이고, gpu memory utilization은 base가 0.88, Tiny가 0.30이었습니다. 약 72GB와 약 24GB, 즉 base는 80GB 카드 한 장이 거의 전부이고 Tiny는 24GB 카드로 서빙이 시작됩니다. Tiny의 0.9B 파라미터 bf16 가중치는 약 2GB 안팎이라([이전의 실측 보고](https://thakicloud.com/tech-blog/ko/owm/qwen-audio-jev/)에서 1,884MB) 카드 한 장의 남는 공간에서 돌리기에 충분한 크기입니다.
 
