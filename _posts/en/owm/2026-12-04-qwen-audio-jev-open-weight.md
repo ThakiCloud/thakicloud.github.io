@@ -109,7 +109,13 @@ These two tasks are the "ears" of a voice agent pipeline. Whether the customer i
 
 ## Serving Economics: What One 80 GB Card Covers
 
-The serving requirements decide the on-prem call. The repo requires Linux, Python 3.10 to 3.12, CUDA builds of PyTorch/TorchAudio, Transformers 5.3.0, FFmpeg, and one GPU. The HF inference path needs exactly one visible GPU, and CPU is allowed only for model inspection. Actual decision runs need CUDA.
+The GPU setup described here uses Linux, Python 3.10 to 3.12, CUDA builds of PyTorch and TorchAudio, Transformers 5.3.0, FFmpeg, and one visible GPU.
+
+**December 7 update.** Jev-Tiny also runs decisions on CPU in float32 with the native Hugging Face backend. After following the [Tiny CPU setup](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/d8e6060e33ad4b343cfa898734869b07887d684b/docs/environment.md#run-jev-tiny-on-cpu), run this from the SDK checkout to classify the bundled instrument recording:
+
+```bash
+qwen-audio-jev --backend hf --gpus 0 --checkpoint "$JEV_CHECKPOINT" --input examples/choice.json
+```
 
 The vLLM path goes through the FunASR integration. The repo's validation record ran the official examples on one 81,559 MiB (~80 GB) GPU with max_model_len 2048 and max_num_seqs 2, using gpu memory utilization 0.88 for base and 0.30 for Tiny. That is roughly 72 GB and roughly 24 GB: base nearly fills an 80 GB card, and Tiny starts serving on a 24 GB card. Tiny's 0.9B parameters in bf16 weigh about 2 GB (1,884 MB in our earlier hands-on report), small enough to share a card with other small models.
 
