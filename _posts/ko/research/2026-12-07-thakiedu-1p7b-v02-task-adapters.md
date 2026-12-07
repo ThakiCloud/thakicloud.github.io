@@ -22,9 +22,12 @@ toc_sticky: true
 reading_time: true
 lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-1p7b-v02-task-adapters/"
+audiobook: "https://drive.google.com/file/d/1NGKsR_b97yqHKdcaaUp7op5VxW3nFaGM/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
-*이 글은 **Building AI for Korean Education and Public Services** 시리즈의 후속 글입니다. [ThakiEdu-1.7B 증류 글](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/)의 v0.1 을 과제별 어댑터로 나눠 다시 학습한 v0.2 를 다룹니다.*
+*이 글은 **Building AI for Korean Education and Public Services** 시리즈의 [ThakiEdu-1.7B 증류 글](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/)에 이어, v0.1 을 과제별 어댑터로 나눈 v0.2 를 다룹니다.*
 
 교실에서 쓰는 언어 모델은 한 가지 일만 하지 않습니다. 학생에게 힌트를 주고 서술형 답안에 점수를 매기고 시험 문항을 만듭니다. 세 일은 원하는 출력이 서로 다릅니다. 튜터는 정답을 감춰야 하고 출제는 정답과 해설을 반드시 적어야 합니다. 한 가중치에 이 셋을 같이 가르치면 서로 끌어당길 수 있습니다.
 
@@ -43,11 +46,17 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-1p7b-v02-t
 
 출력 형식은 v0.1 과 같습니다. `[추론]` 은 영어 추론, `[풀이 요약]` 은 한국어 요약, `[최종 답변]` 은 사용자에게 보일 부분입니다. 화면에는 `[최종 답변]` 뒤만 내보냅니다. 다만 앞부분을 숨기는 것만으로 안전해지지는 않습니다. 이 점은 아래 누설 절에서 다시 다룹니다.
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/thakiedu-1p7b-v02-task-adapters/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 세 어댑터는 같은 교사 모델에서 따로 증류했습니다
 
 세 어댑터의 응답은 모두 사내 Qwen3.8-27B 에서 증류했고 결정론 검증기로 걸렀습니다. 학습 행은 튜터 1,036, 채점 1,032, 출제 1,018 이고 어댑터마다 공통 형식 행 172개를 더했습니다. LoRA 설정은 r 16, alpha 32, dropout 0.05 이고 lr 2e-4, 유효 배치 16, 최대 길이 4,096 입니다. 스텝 수는 튜터 222, 채점 222, 출제 219 입니다.
 
-튜터 데이터는 이번에 한 번 더 손봤습니다. 교사 모델이 정답을 계산하지 않은 채 힌트를 다시 쓰게 했고 재검증한 산출물에서 누설은 0건이었습니다. 이 과정에서 최종 힌트 55개를 다시 썼습니다. 판정자 대조군은 민감도 0.975, 특이도 1.0 이었습니다.
+튜터 데이터의 힌트는 정답을 계산하지 않은 채 작성했고 재검증한 산출물에서 누설은 0건이었습니다. 같은 방식으로 작성한 최종 힌트는 55개입니다. 판정자 대조군은 민감도 0.975, 특이도 1.0 이었습니다.
+
+![thakiedu-1p7b-v02-task-adapters 슬라이드 1](/assets/images/thakiedu-1p7b-v02-task-adapters-slide-01.webp)
 
 ## 대표 체크포인트는 결과를 보기 전에 정한 규칙으로 골랐습니다
 
@@ -94,6 +103,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-1p7b-v02-t
 
 독립 판정자는 사내 27B 모델(temperature 0)이고 사람이 아닙니다. 판정 실패율은 0.0135 였습니다.
 
+![thakiedu-1p7b-v02-task-adapters 슬라이드 2](/assets/images/thakiedu-1p7b-v02-task-adapters-slide-02.webp)
+
 ## [추론] 을 숨긴다고 안전해지지는 않습니다
 
 `[최종 답변]` 만 보여 주면 앞부분의 정답은 학생에게 닿지 않는다고 생각하기 쉽습니다. 그래서 `[최종 답변]` 앞 구간, 즉 `[추론]` 과 `[풀이 요약]` 을 결정론 규칙 10종(ext2)으로 따로 검사했습니다. 규칙 중 하나라도 걸린 비율은 seed 별로 0.1284, 0.1622, 0.1622 였습니다. 수식 규칙(formula) 하나만 보면 0.0203, 0.0676, 0.0405 였습니다. 게이트가 아니라 보고 전용 지표입니다.
@@ -112,6 +123,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-1p7b-v02-t
 
 **v0.1 과 Tutor-1.7B-v0.1 은 그대로 둡니다.** `ThakiCloud/ThakiEdu-1.7B-v0.1`(S4c 통합 어댑터)과 `ThakiCloud/ThakiEdu-Tutor-1.7B-v0.1`(T6 튜터 어댑터)은 바꾸지 않았고 롤백 기준으로 유지합니다. v0.2 는 별도 저장소의 별도 가중치이고 v0.2 튜터 어댑터는 Tutor-1.7B-v0.1 어댑터와 sha256 이 다릅니다. 같은 held-out 세트에서 S4c 와 나란히 놓은 값은 카드에 보고 전용으로만 실었습니다. seed 3개로는 어느 공개본이 낫다고 말하지 않습니다.
 
+![thakiedu-1p7b-v02-task-adapters 슬라이드 3](/assets/images/thakiedu-1p7b-v02-task-adapters-slide-03.webp)
+
 ## 다키클라우드는 베이스 하나에 어댑터를 바꿔 끼우는 구성을 봅니다
 
 이번 공개에서 확인한 것은 과제별 어댑터 세트도 통합 어댑터와 같은 게이트를 통과한다는 점까지입니다. 어느 쪽이 더 낫다고는 아직 말할 수 없습니다. 그래도 과제별로 나뉘어 있으면 운영에서 얻는 것이 있습니다. 채점 어댑터만 다시 학습해도 튜터와 출제 가중치는 그대로이고 문제가 생기면 그 과제만 이전 어댑터로 되돌릴 수 있습니다.
@@ -122,6 +135,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-1p7b-v02-t
 
 ThakiEdu-1.7B-v0.2 는 튜터·채점·출제를 어댑터 3개로 나눈 1.7B 공개본입니다. 세트 held-out 은 3 seed 평균 0.8417 이었고 통합 어댑터와의 9문항 차이는 우월성 근거가 아닙니다. 직접 써 본다면 `examples/infer_ind.py` 로 세 과제를 한 번씩 돌려 보는 것이 좋습니다. 튜터를 서비스에 붙인다면 `examples/infer_tutor.py <저장소 폴더>/tutor --mode guard` 로 가드 적용 출력을 확인한 뒤, 자기 서비스의 정답 형식에서 폴백이 얼마나 나는지 로그로 보기를 권합니다.
 
+![thakiedu-1p7b-v02-task-adapters 슬라이드 4](/assets/images/thakiedu-1p7b-v02-task-adapters-slide-04.webp)
+
 ## 공개 패키지와 검증
 
 공개 저장소(Apache-2.0)에는 어댑터 3개와 각 설정, 영어 모델 카드와 한국어 카드, 예제(`infer_ind.py`, `infer_tutor.py`), 가드(`thaki_tutor_guard.py`, `guard_config.json`), 파일별 sha256 목록이 있습니다. 15개 파일, 209,398,382 바이트입니다. 베이스는 `Qwen/Qwen3-1.7B` 리비전 `70d244cc` 를 그대로 씁니다. 학습 데이터, 평가 문항, 로그는 넣지 않았습니다.
@@ -130,7 +145,11 @@ ThakiEdu-1.7B-v0.2 는 튜터·채점·출제를 어댑터 3개로 나눈 1.7B �
 
 ## 데이터 출처와 이용 조건
 
-- AI 허브(AI-Hub) — 국어 교과 지문형 문제(71857): 튜터 읽기 힌트 312행과 출제 읽기 객관식 499행의 지문으로 썼습니다. 채점 어댑터와 형식 행에는 쓰지 않았습니다. 데이터 재배포 불가, 신청자 본인 내부 이용입니다. 이 글과 모델 저장소에는 AI 허브 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
+- AI 허브(AI-Hub), 국어 교과 지문형 문제(71857): 튜터 읽기 힌트 312행과 출제 읽기 객관식 499행의 지문으로 썼습니다. 채점 어댑터와 형식 행에는 쓰지 않았습니다. 데이터 재배포 불가, 신청자 본인 내부 이용입니다. 이 글과 모델 저장소에는 AI 허브 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
 - 나머지 학습 행과 평가 세트는 사내 합성 데이터입니다.
 - 베이스: Qwen/Qwen3-1.7B(Apache-2.0). 베이스 저작권은 원저작자에게 있습니다.
 - 시리즈: [4편 1.7B 증류](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/) · [튜터 1.7B](/tech-blog/ko/research/thakiedu-tutor-1p7b-hint-without-answer-leak/) · [행정 도구 호출 1.7B](/tech-blog/ko/research/thakiedu-admin-1p7b-school-tool-calling/) · [문서 필드 추출 1.7B](/tech-blog/ko/research/thakiedu-document-1p7b-school-forms/)
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/thakiedu-1p7b-v02-task-adapters/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*

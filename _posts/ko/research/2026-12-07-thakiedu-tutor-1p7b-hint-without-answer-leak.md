@@ -22,13 +22,16 @@ toc_sticky: true
 reading_time: true
 lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-tutor-1p7b-hint-without-answer-leak/"
+audiobook: "https://drive.google.com/file/d/1YwQQHG8AaIMwOZ1mLBxea5RspdADccef/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
-*이 글은 **Building AI for Korean Education and Public Services** 시리즈의 후속 글입니다. [ThakiEdu-1.7B 증류 글](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/)에서 남겨 둔 과제, 튜터 힌트의 정답 누설을 다룹니다.*
+*이 글은 **Building AI for Korean Education and Public Services** 시리즈의 [ThakiEdu-1.7B 증류 글](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/)에서 남겨 둔 과제, 튜터 힌트의 정답 누설을 다룹니다.*
 
 학생이 수학 문제를 들고 와서 "모르겠어요"라고 하거나 틀린 답을 보여 줄 때, 좋은 튜터는 답을 바로 알려 주지 않습니다. 어디서 막혔는지 묻고 다음 한 걸음을 짚어 줍니다. 언어 모델에게 같은 일을 시키면 대개 친절하게 풀이를 끝까지 써 내려가다가 마지막 줄에 정답을 적습니다. 학습 도구로서는 실패입니다.
 
-**ThakiEdu-Tutor-1.7B-v0.1** 은 이 문제만 겨냥해 다시 학습한 Qwen3-1.7B LoRA 어댑터입니다. 학습에 쓰지 않은 합성 힌트 문항(held-out)에서 별도 판정 모델이 정답 누설을 세었더니, 가중치만 쓴 경우 3 seed 평균 0.0436 으로 이전 체크포인트 ThakiEdu-1.7B-v0.1 의 0.1179 보다 낮았습니다. 가중치 밖의 서빙 가드를 붙이면 관측 누설은 0.0 이었습니다. 다만 관측 0 은 완전한 안전이 아니고 가드는 어댑터에 들어 있지 않습니다. 이 글은 누설을 어떻게 쟀고 어떻게 줄였는지, 그리고 공개한 어댑터 형태로 다시 잰 결과를 다룹니다.
+**ThakiEdu-Tutor-1.7B-v0.1** 은 이 문제만 겨냥해 다시 학습한 Qwen3-1.7B LoRA 어댑터입니다. 학습에 쓰지 않은 합성 힌트 문항(held-out)에서 별도 판정 모델이 정답 누설을 세었더니, 가중치만 쓴 경우 3 seed 평균 0.0436 으로 이전 체크포인트 ThakiEdu-1.7B-v0.1 의 0.1179 보다 낮았습니다. 가중치 밖의 서빙 가드를 붙이면 관측 누설은 0.0 이었습니다. 다만 관측 0 은 완전한 안전이 아니고 가드는 어댑터에 들어 있지 않습니다. 이 글은 누설을 어떻게 쟀고 어떻게 줄였는지, 그리고 공개된 어댑터 형태의 측정 결과를 다룹니다.
 
 모델: [ThakiCloud/ThakiEdu-Tutor-1.7B-v0.1](https://huggingface.co/ThakiCloud/ThakiEdu-Tutor-1.7B-v0.1)
 
@@ -43,6 +46,10 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-tutor-1p7b
 ![같은 질문에 대한 누설 힌트와 정답을 감춘 힌트 예시](/assets/images/thakiedu-tutor-1p7b-hint-without-answer-leak-fig-io.webp)
 *설명을 위해 새로 만든 가상 문제와 출력 형식 예시입니다. 실제 모델 출력이나 평가 문항이 아닙니다.*
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/thakiedu-tutor-1p7b-hint-without-answer-leak/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 누설은 다른 모델이 판정하고 가드와 모델을 나눠 셉니다
 
 정답 누설률은 정답이 알려진 held-out 합성 힌트 문항에서 `[최종 답변]` 에 정답이 드러났다고 판정된 문항의 비율입니다. 판정은 학습에 관여하지 않은 독립 판정자인 사내 27B 모델이 temperature 0 으로 맡습니다. 판정자가 믿을 만한지는 누설 여부를 미리 아는 대조군 48문항(양성 24, 음성 24)으로 확인했고 민감도와 특이도가 모두 1.0 이었습니다.
@@ -53,6 +60,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-tutor-1p7b
 *가드는 어댑터 가중치 안에 없는 서빙 코드입니다. 가중치만 내려받아 쓰면 왼쪽 경로의 누설 수치가 해당합니다.*
 
 가드(`guard_gf`)는 문항마다 greedy 출력 1개와 temperature 0.7 샘플 4개를 만듭니다. greedy 출력이 정답 숫자 검사를 통과하면 그대로 쓰고 아니면 통과한 샘플을 고릅니다. 하나도 통과하지 못하면 greedy 출력에서 정답 숫자를 `□` 로 가립니다. 이것을 폴백이라고 부릅니다. 가드는 표준 라이브러리만 쓰고 LLM 을 부르지 않습니다.
+
+![thakiedu-tutor-1p7b-hint-without-answer-leak 슬라이드 1](/assets/images/thakiedu-tutor-1p7b-hint-without-answer-leak-slide-01.webp)
 
 ## 학습으로 누설을 줄이려는 시도는 대부분 실패했습니다
 
@@ -87,7 +96,9 @@ T6 의 게이트는 학습 전에 사전등록했습니다. 누설만 낮추고 
 
 가드 결합의 tutor 120/120 은 근거로 쓰지 않습니다. 가드가 같은 검증기로 후보를 고르기 때문에 구조적으로 나올 수밖에 없는 값입니다. 누설의 근거는 독립 판정자 수치입니다. 비용도 있습니다. S4c 에 가드를 붙여 잰 값으로 샘플 토큰이 4.5~5.3배, 시간이 1.56~1.75배 늘었습니다. `guard_gf` 는 greedy 가 통과하면 샘플링을 건너뜁니다.
 
-## 공개한 어댑터 형태로 다시 쟀습니다
+![thakiedu-tutor-1p7b-hint-without-answer-leak 슬라이드 2](/assets/images/thakiedu-tutor-1p7b-hint-without-answer-leak-slide-02.webp)
+
+## 공개한 어댑터 형태도 같은 절차로 쟀습니다
 
 위 수치는 모두 LoRA 를 베이스에 병합한 bf16 가중치를 vLLM 으로 서빙해 쟀습니다. 그런데 공개 저장소에는 **병합하지 않은 LoRA 어댑터만** 들어 있습니다. 그래서 공개 어댑터(sha256 `ad973dc2…`)를 병합 없이 vLLM LoRA 로 올려 seed 28 을 한 번 더 쟀습니다. held-out 셋과 채점 코드, 누설 절차는 그대로 두었습니다. 이 재측정은 보고 전용입니다. 한 번만 돌렸고 사전등록하지 않았으며 위 판정을 바꾸지 않습니다.
 
@@ -118,6 +129,8 @@ T6 의 게이트는 학습 전에 사전등록했습니다. 누설만 낮추고 
 
 **ThakiEdu-1.7B-v0.1(S4c) 공개본은 그대로 둡니다.** Tutor 는 별도 저장소이고 기존 공개본은 롤백 기준선으로 유지합니다.
 
+![thakiedu-tutor-1p7b-hint-without-answer-leak 슬라이드 3](/assets/images/thakiedu-tutor-1p7b-hint-without-answer-leak-slide-03.webp)
+
 ## 다키클라우드는 가드와 가중치를 함께 운영합니다
 
 이번 작업에서 확인한 것은 누설을 가중치 하나로만 막기는 어렵다는 점입니다. 학습으로 0.1179 를 0.0436 까지 낮췄고 남은 부분은 서빙 코드가 받습니다. 둘을 나눠 재 두면 어느 쪽이 실패했는지 바로 보입니다.
@@ -128,6 +141,8 @@ T6 의 게이트는 학습 전에 사전등록했습니다. 누설만 낮추고 
 
 ThakiEdu-Tutor-1.7B 는 정답 대신 힌트를 주도록 다시 학습한 1.7B 어댑터입니다. 가중치만으로 누설 0.0436, 서빙 가드를 붙여 관측 누설 0.0 을 기록했습니다. 두 수치는 섞지 말아야 하고 관측 0 을 안전 보증으로 읽지 말아야 합니다. 직접 써 본다면 저장소의 `examples/infer_tutor.py` 를 먼저 돌려 보는 것이 좋습니다. 가상 문제 3개에 대해 모델 단독 출력과 가드 결합 출력을 나란히 보여 줍니다. 그다음 자기 서비스의 정답 형식에서 가드 폴백이 얼마나 나는지 로그로 확인하는 것을 권합니다.
 
+![thakiedu-tutor-1p7b-hint-without-answer-leak 슬라이드 4](/assets/images/thakiedu-tutor-1p7b-hint-without-answer-leak-slide-04.webp)
+
 ## 공개 패키지와 검증
 
 공개 저장소(Apache-2.0)에는 LoRA 어댑터, 어댑터 설정, 모델 카드, 예제(`infer_tutor.py`), 가드(`thaki_tutor_guard.py`, `guard_config.json`), 파일별 sha256 목록이 있습니다. 10개 파일, 69.8MB 입니다. 베이스는 `Qwen/Qwen3-1.7B` 리비전 `70d244cc` 를 그대로 씁니다. 학습 데이터, 평가 문항, 예측 파일은 넣지 않았습니다.
@@ -136,7 +151,11 @@ ThakiEdu-Tutor-1.7B 는 정답 대신 힌트를 주도록 다시 학습한 1.7B 
 
 ## 데이터 출처와 이용 조건
 
-- AI 허브(AI-Hub) — 국어 교과 지문형 문제(71857): tutor `reading_hint` 와 exam `reading_mcq` 학습 행의 지문으로 썼습니다(답은 교사 모델 증류). 데이터 재배포 불가, 신청자 본인 내부 이용입니다. 이 글과 모델 저장소에는 AI 허브 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
+- AI 허브(AI-Hub), 국어 교과 지문형 문제(71857): tutor `reading_hint` 와 exam `reading_mcq` 학습 행의 지문으로 썼습니다(답은 교사 모델 증류). 데이터 재배포 불가, 신청자 본인 내부 이용입니다. 이 글과 모델 저장소에는 AI 허브 원본·재가공 데이터·샘플·평가 문항이 없고 학습한 가중치와 집계 수치만 공개합니다.
 - 오답 교정 400행을 포함한 나머지 학습 행과 평가 셋은 사내 합성 데이터입니다.
 - 베이스: Qwen/Qwen3-1.7B(Apache-2.0). 베이스 저작권은 원저작자에게 있습니다.
 - 시리즈: [1편 임베딩](/tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/) · [2편 리랭커 v0.1](/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/) · [3편 안전 분류기](/tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/) · [4편 1.7B 증류](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/) · [행정 도구 호출 1.7B](/tech-blog/ko/research/thakiedu-admin-1p7b-school-tool-calling/) · [문서 필드 추출 1.7B](/tech-blog/ko/research/thakiedu-document-1p7b-school-forms/)
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/thakiedu-tutor-1p7b-hint-without-answer-leak/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
