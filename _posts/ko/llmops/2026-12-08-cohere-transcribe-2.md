@@ -22,6 +22,9 @@ toc_sticky: true
 reading_time: true
 lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/llmops/cohere-transcribe-2/"
+audiobook: "https://drive.google.com/file/d/1HXmZbW0z8HXMaGnemOP2fWCKMRfuilO6/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
 *이 글은 10월 30일 [Nemotron 3.5 Transcribe: vLLM에서 day-0 서빙](/tech-blog/ko/dev/nemotron-3-5-transcribe/)에 이어, ASR가 LLM 서빙 스택에 들어온 이후의 두 번째 릴리스를 다룹니다.*
@@ -44,6 +47,10 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/llmops/cohere-transcribe-2/"
 
 ![Transcribe 2.0의 세 축: 오픈웨이트 1위 정확도, Apache 2.0 완전 상업 자유, vLLM day-0 서빙](/assets/images/cohere-transcribe-2-slide-02.webp)
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/cohere-transcribe-2/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 타이밍 헤드 2개: 전사에서 강제 정렬까지
 
 아키텍처는 엔코더-디코더입니다. conformer 스타일 오디오 인코더와 transformer 디코더, 그리고 작은 타이밍 헤드 2개(10ms 경계 헤드와 80ms CTC 헤드)로 구성됩니다. 16kHz 모노 오디오를 받고, 35초를 넘는 클립은 조용한 지점에서 자동 분할해 `audio_chunk_index`로 재조합합니다.
@@ -54,7 +61,7 @@ flowchart TB
     B --> C[transformer 디코더<br/>2B / Nano 450M]
     C --> D[전사 텍스트<br/>verbatim / clean 모드]
     B --> E[타이밍 헤드 2개<br/>10ms 경계 / 80ms CTC]
-    E --> F[워드 타임스탬프<br/>강제 정렬(forced alignment)]
+    E --> F["워드 타임스탬프<br/>강제 정렬(forced alignment)"]
     C -. 언어 자동 감지 .-> G[4초 미만 클립 주의<br/>3초 미만 +0.90pp]
 ```
 
@@ -147,6 +154,10 @@ Paxis 렌즈에서도 한 줄입니다. 음성은 에이전트의 입력 채널 
 넷째, 짧은 발화는 언어 자동 감지에서 약합니다. 4초 미만은 성능이 떨어지고(3초 미만 Common Voice 클립에서 WER +0.90pp, Nano는 +2.29pp), 감지 결과에 언어 라벨도 반환하지 않습니다. 짧은 발화 위주 앱이면 언어를 명시하고, VAD 세그먼트 4초 미만을 합치는 것을 권장합니다. 워드 타임스탬프 평가는 영어·프랑스어·네덜란드어만 커버됩니다.
 
 ![사용 전 제약 4가지: 오프라인 전용, 사용자 어휘 불가, 화자 구분 부재, 짧은 발화 취약](/assets/images/cohere-transcribe-2-slide-07.webp)
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/cohere-transcribe-2/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 끝으로
 
