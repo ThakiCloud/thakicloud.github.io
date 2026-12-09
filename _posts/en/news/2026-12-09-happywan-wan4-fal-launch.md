@@ -50,7 +50,7 @@ flowchart TB
     F --> H
     G --> H
     H --> I[Native audio: dialogue + music + SFX]
-    I --> J[Output: 720p (1080p is the spokesperson remark)]
+    I --> J["Output: 720p (1080p is the spokesperson remark)"]
 ```
 *HappyWan's five endpoints and the output path. A 45-second single take, native audio, 720p output.*
 

@@ -51,6 +51,37 @@ This is exactly the breaker of the power strip. The body of a power strip is a p
 
 Breaking the three down one by one, you can see the market's language. 'Final approval for irreversible work' is the line humans leave in an agent's autonomy. 'Data access permissions per agent' is the principle of least privilege that keeps even the same agent from seeing certain records. 'Audit records of all execution history' is whether what happened can be reproduced later. This trio from Hancom is in the order of 'because there is control, the model can be swapped faster.' In a trend where an execution environment with approval and audit built in is hardening into the minimum requirement of an adoption standard, a 'power strip with a built-in breaker' is, as of December 8, the shape the domestic enterprise agent market demands.
 
+```mermaid
+flowchart TB
+    subgraph W["Existing wiring: the systems we do not replace"]
+        G["Groupware"]
+        A["E-approval"]
+        E["ERP"]
+        M["Email"]
+    end
+    subgraph S["The power strip: the agentic OS orchestration layer"]
+        NL["A natural-language instruction<br>reads the document, follows the approval line, checks the ERP numbers"]
+        ST["Agent Studio<br>job-specific agents created in one line, registered on the in-house marketplace"]
+    end
+    subgraph B["The breaker: the control trio"]
+        AP["Approval<br>final sign-off for irreversible work"]
+        PM["Permission<br>data access set per agent"]
+        AU["Audit<br>every execution kept as an audit record"]
+    end
+    G --> NL
+    A --> NL
+    E --> NL
+    M --> NL
+    NL --> AP
+    AP --> PM
+    PM --> AU
+    AU --> ST
+```
+
+*Figure. The agentic OS is a power strip that does not touch the wiring. A natural-language instruction passes the control trio of approval, permission, and audit, and job-specific agents execute between the existing systems.*
+
+
+
 ## One Sentence, Echoed by Four Morning News Items
 
 Today's digest has four news items reconfirm this sentence.
