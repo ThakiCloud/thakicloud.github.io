@@ -26,6 +26,9 @@ permalink: /ko/llmops/qwen4-35b-a3b-ora-gguf/
 canonical_url: "https://thakicloud.com/tech-blog/ko/llmops/qwen4-35b-a3b-ora-gguf/"
 header:
   teaser: /assets/images/posts/llmops/qwen4-35b-a3b-ora-gguf/qwen4-35b-a3b-ora-gguf-fig-title.webp
+audiobook: "https://drive.google.com/file/d/1xIXQOI6dadreKZf-bbDW2TaVx__I3rqo/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
 ![Qwen4-35B-A3B Ora GGUF 두 빌드 타이틀 카드](/assets/images/posts/llmops/qwen4-35b-a3b-ora-gguf/qwen4-35b-a3b-ora-gguf-fig-title.webp)
@@ -44,6 +47,8 @@ header:
 
 릴리스는 빌드마다 가중치 GGUF(15.49GB/11.87GB)와 공용 n-gram 임베딩 테이블(11.5GB, IQ4_NL)로 구성됩니다. 베이스 모델의 20B n-gram 임베딩은 컨슈머 카드에 풀 정밀도로 넣을 수 없어, 두 빌드가 같은 파일로 공유하는 구조입니다. 이 테이블은 Unsloth 원본 파일을 그대로 씁니다. `--lazy-mode off`면 테이블이 시스템 RAM에 잔존하고, GPU는 가중치(11.1GB/14.0GB)와 컨텍스트(토큰당 약 14kB)만 집니다. 16GB 카드에 올라가는 이유가 여기에 있습니다.
 
+![Qwen4-35B-A3B 24GB vs 16GB의 선택이라는 제목과 턱을 괴고 생각하는 인물 사진](/assets/images/qwen4-35b-a3b-ora-gguf-slide-01.webp)
+
 제조 과정은 네 단계입니다. 레이어별 양자화 민감도 측정(imatrix), 고정 크기 예산 안에서의 레이어별 GGUF 포맷 배분, 보정 데이터 기반 post-training quantization, 그리고 출력 정합을 위한 스케일 튜닝. 마지막 단계는 3.5bpw 빌드에서만 했습니다. 기본 파일은 Unsloth의 GGUF이며, Ora는 조직(Ora Computing)의 이름이지 양자화 기법의 이름이 아닙니다.
 
 아래는 제조부터 서빙까지의 흐름입니다.
@@ -60,6 +65,10 @@ flowchart TB
   G --> H["T4 16GB · A10G 24GB · M6 32GB<br/>50~128 tok/s (MTP on)"]
 ```
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/qwen4-35b-a3b-ora-gguf/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 쉽게 말하면
 
 방 하나에 들어가지 않는 큰 도서관을 떠올려 보십시오. 71.8GB의 원본 도서관이 BF16입니다. 양자화는 "책을 얼마나 자주 쓰는지"에 따라 서고를 다시 짠 작업입니다. 자주 쓰는 책은 상세한 서가 표기를, 덜 쓰는 책은 축약 표기를 하는 것이지요.
@@ -72,6 +81,8 @@ flowchart TB
 *네 양자화, 한 자. 원본(BF16) 대비 정확도 유지율. Ora 3.5bpw가 99.7%로 가장 높고, 2.6bpw는 97.9%입니다.*
 
 카드는 4개 양자화를 같은 하니스로 평가합니다. 원본 BF16, Unsloth UD-IQ2_XXS, ISTA GSQ-RCO IQ3_XXS, 그리고 Ora 두 빌드. 모든 GGUF를 같은 layout으로 BF16 dequantize하고, 평가 엔진은 vLLM nightly(0.35.0rc1)입니다. 모델 간 차이는 paired difference로 기록하고 95% 구간도 함께 제시합니다.
+
+![99.7%와 97.9% 숫자 강조와 벤치마크별 유지율의 필요성을 설명한 텍스트](/assets/images/qwen4-35b-a3b-ora-gguf-slide-02.webp)
 
 | 벤치마크 | 원본 | Unsloth 2.5 | Ora 2.6 | GSQ-RCO 3.5 | Ora 3.5 |
 |---|---:|---:|---:|---:|---:|
@@ -96,6 +107,8 @@ flowchart TB
 *다운로드 전, 세 가지 숫자. 3.5bpw 빌드 총 다운로드 27.0GB, 2.6bpw 빌드 자유 RAM 약 12GB, MTP 0.49GB에 18~36% 속도 향상.*
 
 트윗의 15.5GB와 11.9GB는 가중치 파일만입니다. 공유 테이블을 더한 총 다운로드는 27.0GB와 23.4GB입니다. 16GB 카드에서는 GPU가 가중치 11.1GB를 집고, n-gram 테이블은 시스템 RAM에 두며, 자유 RAM 약 12GB가 필요합니다(토큰 임베딩+테이블 합계 11.8GB). 긴 컨텍스트 워크로드는 토큰당 약 14kB가 더해지므로, 이 여유가 있어야 합니다.
+
+![BF16 원본에서 두 빌드로 나뉘어 VRAM과 시스템 RAM에 할당되는 구조 다이어그램](/assets/images/qwen4-35b-a3b-ora-gguf-slide-03.webp)
 
 latency는 카드 실측, 단일 요청, 모델 전체 GPU 상주 기준입니다.
 
@@ -123,6 +136,8 @@ Metis 관점에서는 이번 릴리스가 Qwen4-35B-A3B 서빙 카탈로그에 "
 
 Paxis 관점에서는 실행 경제입니다. 에이전트 스텝은 도구 호출과 구조화 출력에 쏠려 있습니다. 그 벤치마크에서 Ora 두 빌드는 원본 대비 0.1~2.3pp 이내에 유지됩니다(BFCL 단일턴 79.2/79.9, 원본 79.3, 멀티턴 54.2/56.1, 원본 56.5). 2.6 빌드가 6.3pp를 내어 주는 자리는 수학 중심 추론 스텝입니다. Paxis는 도구 중심 스텝을 2.6 빌드의 16GB 카드 노드로, 수학 중심 추론 스���을 3.5 빌드로 나누면, 에이전트 스텝 품질을 크게 깎지 않고 하드웨어 비용을 낮추는 옵션을 얻습니다. 같은 추론 비용으로 더 많은 스텝을 돌리는 실행 경제가, 서빙 비용에서 생기는 이야기입니다.
 
+![3.5bpw 완간과 2.6bpw 절간의 대상 카드와 다운로드 용량 및 핵심 워크로드 비교](/assets/images/qwen4-35b-a3b-ora-gguf-slide-04.webp)
+
 다만 이 모든 수치는 카드의 자기 보고값입니다. ThakiCloud 하드웨어에서 재측정하지 않았으므로, 실제 서빙에 넣기 전에는 우리 워크로드와 우리 샘플링 설정으로 다시 재야 합니다. 12월 10일 MTP 글도 같은 주의사항을 달았습니다.
 
 ## 실행 전에 알아둘 세 가지
@@ -132,6 +147,10 @@ Paxis 관점에서는 실행 경제입니다. 에이전트 스텝은 도구 호�
 둘째, **이 공개는 4부작의 1부입니다.** 트윗은 스레드의 (1/4)이며, 나머지 편에 수치가 더해질 수 있습니다. 이 글은 모델카드 내용만을 기준으로 합니다.
 
 셋째, **산출물은 HF 단일입니다.** 공개 GitHub 저장소가 없고, 추론은 llama.cpp(b13045+)로 합니다. n-gram 테이블과 비전 프젝터는 Unsloth 원본 파일이며, NOTICE에 third-party 구성품이 나열됩니다. 라이선스는 Apache-2.0으로 베이스 모델과 동일합니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/qwen4-35b-a3b-ora-gguf/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 끝으로
 
