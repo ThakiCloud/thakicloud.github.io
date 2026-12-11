@@ -4,7 +4,7 @@ excerpt: "Nvidia no longer sells chips; it retains ownership. The neocloud build
 seo_title: "Nvidia shifts to ownership-retaining supply, Nscale halts construction. Ownership of AI infrastructure is being redrawn"
 seo_description: "From Jensen Huang's 'regret that they were smuggled out' statement to neocloud Nscale's data center construction halt and the infrastructure limits set by water and power. Read why companies should own the execution layer, in this morning's signals."
 date: 2026-12-11
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 author_profile: true
 toc: true
 toc_label: "Contents"
@@ -17,10 +17,13 @@ tags:
 categories:
   - news
 lang: en
-canonical_url: https://thakicloud.com/tech-blog/en/news/who-owns-ai-infrastructure/
+canonical_url: "https://thakicloud.com/tech-blog/en/news/who-owns-ai-infrastructure/"
 ---
 
 "We regret that they were smuggled out." According to the E-Daily, that is the sentence Nvidia CEO Jensen Huang effectively used to admit that his company's AI chips had been smuggled into China. It was a statement issued ahead of his testimony before the House Information Committee, but the part that opens your eyes is not the smuggling itself. It is what he did to stop it. The background has its own story: the US Department of Justice had been suspicious of a Singapore company, Megaspeed, for its links to chip smugglers. Nvidia's statement, the neocloud's construction halt, the water and power debate over data centers, the downsizing of domestic models. Put this morning's AI infrastructure news on one table, and a single thread runs underneath it all. It is a story in which the meaning of the word "ownership" changed three times.
+
+![Four layers of infrastructure: only the top one is fully owned](/assets/images/who-owns-ai-infrastructure-hero.webp)
+*A visual metaphor for the article's key idea. The layers of ownership, from the bottom up: cracked stone with streams of water and currents, frosted glass with hairline cracks, an amber slab held by thin cables, and one solid slab glowing gold. Everything below the top is rented, conditional, or being re-evaluated.*
 
 ## Chips are no longer sold, they are "held in custody"
 
@@ -53,6 +56,17 @@ First, the "state of the art" is no longer "yours if you buy it". When approval,
 Second, "single dependency" is not a performance issue but a financial risk. As Nscale proved, a GPU contract counterparty can stop construction, and the contract itself can be canceled. That is why a multi-vendor strategy, which checks the supplier's financial health and contract cancellation risk in advance and pairs data sovereignty with closed-network and on-premises options, has become essential. In the same context, there are views that finance, public, and defense AI projects, which presuppose their own execution environment inside a closed network, are relatively less affected by this supply restructuring. The policy direction is the same. The government plans to invest a total of 120 billion won next year in cultivating security-specialized AI. Four companies in defense, aerospace, and AI have started developing "Defense Sovereign AI", built on domestic infrastructure and data to block the leakage of military secrets, with the concept of making the control software that judges battlefield situations and assigns tasks an independent physical AI model. It is a morning when the closed network is moving from "alternative" to "main axis".
 
 Third, not every task needs the cutting-edge model. According to Money Today, Nota applied quantization and non-uniform expert pruning to SK Telecom's in-house model A.X K2, shrinking its MoE expert modules by 15% and 20% respectively. In a test processing 64 Korean and English document summaries in parallel on four Nvidia B200 GPUs, time to first response dropped 17.2%, output tokens per second on the same resource basis rose 6.1%, and response quality was maintained at the existing level. The downsized model has been released on Hugging Face and is planned to be used for the operational efficiency of the government's "AI for All" project. The Korea Economic Daily also points out that US frontier AI is starting to lead not just in performance but in price. GPT-6.2 Sol is evaluated at $1.01 per task, cheaper than the leading Chinese models. It means the cost structure of the model layer is decoupling from the hardware layer. The more the economics of domestic models improve, the less reason there is to run everything on the overseas state of the art. An agent is a structure that chains multiple inferences in a single task. The per-token price becomes a direct variable of the automation budget. Model selection per task is no longer fine-grained optimization; it is a structural strategy that changes cost and supply risk at the same time.
+
+```mermaid
+flowchart TB
+    D["Execution layer<br/>policies, autonomy, audit logs<br/>the only layer a company fully owns"]
+    C["Chip<br/>Nvidia retains ownership<br/>on-site inspection, end-user disclosure"]
+    B["Data center<br/>built on cancellable debt<br/>Nscale halts construction"]
+    A["Water, power, cooling<br/>about 4 trillion won and two large power plants per 1GW<br/>decides success or failure at the bottom"]
+    D --> C --> B --> A
+```
+
+*Figure. The layers of ownership. From the bottom up: water, power, cooling; the data center; the chip; and the execution layer. The further down, the more everything is rented, conditional, and re-evaluated. The only layer a company can fully own is the top one, which sets the rules of execution.*
 
 ## Ownership in an age when you cannot own
 
