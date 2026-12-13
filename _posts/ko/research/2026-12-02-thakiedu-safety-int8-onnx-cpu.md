@@ -24,7 +24,7 @@ lang: ko
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/thakiedu-safety-int8-onnx-cpu/"
 ---
 
-*이 글은 **Building AI for Korean Education and Public Services** 시리즈의 후속 글입니다. 분류기의 학습 과정과 확증 세트 결과는 3편 [교육용 대화의 568M 한국어 안전 분류기](/tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/)에서 다뤘습니다.*
+*분류기의 학습 과정과 확증 세트 결과는 3편 [교육용 대화의 568M 한국어 안전 분류기](/tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/)에서 다뤘습니다.*
 
 학교에 AI 튜터를 넣으면 학생이 보내는 문장을 모델에 넘기기 전에 한 번 걸러야 합니다. 시험 정답을 알려 달라는 요청, 다른 학생의 개인정보를 캐는 질문, 앞의 지시를 무시하라는 문장이 섞여 들어오기 때문입니다. 이 필터는 학교 서버의 CPU 에서 문장마다 돌아야 하므로 빠를수록 좋습니다.
 
@@ -117,7 +117,7 @@ INT8 ONNX 는 같은 v0.1 가중치로 CPU 지연을 128토큰 기준 87.3ms 에
 ## 데이터 출처와 이용 조건
 
 - 학습 데이터는 Qwen3.8-27B(Apache-2.0)로 생성·필터링한 합성 한국어 교육 문맥 텍스트이며 AI 허브 데이터를 포함하지 않습니다.
-- 실문서 오탐 측정(평가 전용, 집계 수치만 게재): AI 허브(AI-Hub) — 서술형 글쓰기 평가(71818), 논술형 글쓰기 평가(71819), 국어 교과 지문형 문제(71857). 데이터 재배포 불가, 신청자 본인 내부 이용. 이 글과 모델 저장소에는 해당 원문·샘플·변환본이 없습니다.
+- 실문서 오탐 측정(평가 전용, 집계 수치만 게재): AI 허브(AI-Hub)의 서술형 글쓰기 평가(71818), 논술형 글쓰기 평가(71819), 국어 교과 지문형 문제(71857). 데이터 재배포 불가, 신청자 본인 내부 이용. 이 글과 모델 저장소에는 해당 원문·샘플·변환본이 없습니다.
 - 공개 인젝션 세트: `deepset/prompt-injections`(Apache-2.0), 평가 전용.
 - 베이스: `BAAI/bge-m3`(MIT).
 - 시리즈: [1편 임베딩](/tech-blog/ko/research/thakiedu-embedding-korean-statute-retrieval/) · [2편 리랭커 v0.1](/tech-blog/ko/research/thakiedu-reranker-korean-legal-rag/) · [3편 안전 분류기](/tech-blog/ko/research/thakiedu-safety-568m-education-guardrail/) · [4편 1.7B 증류](/tech-blog/ko/research/thakiedu-1p7b-structured-distillation/) · [5편 전체 구조](/tech-blog/ko/research/building-thakiedu-model-ecosystem/) · [행정 도구 호출 1.7B](/tech-blog/ko/research/thakiedu-admin-1p7b-school-tool-calling/)

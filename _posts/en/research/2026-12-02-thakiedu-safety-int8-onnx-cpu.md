@@ -24,7 +24,7 @@ lang: en
 canonical_url: "https://thakicloud.com/tech-blog/en/research/thakiedu-safety-int8-onnx-cpu/"
 ---
 
-*This post follows up on the **Building AI for Korean Education and Public Services** series. Training and confirmation-set results for the classifier are in Part 3, [A 568M Korean safety classifier for educational chat](/tech-blog/en/research/thakiedu-safety-568m-education-guardrail/).*
+*Training and confirmation-set results for the classifier are in Part 3, [A 568M Korean safety classifier for educational chat](/tech-blog/en/research/thakiedu-safety-568m-education-guardrail/).*
 
 When a school puts an AI tutor in front of students, the sentences students send need a filter before they reach the model. Requests for exam answers, questions that dig for another student's personal information, and "ignore the previous instructions" all show up. The filter runs on every sentence on the school server's CPU, so faster is better.
 
