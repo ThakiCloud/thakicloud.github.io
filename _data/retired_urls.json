@@ -8,5 +8,9 @@
   "/tech-blog/ko/agentops/dsg-search-grounding/": "/tech-blog/ko/agentops/",
   "/tech-blog/ko/llmops/ternary-bonsai-27b/": "/tech-blog/ko/llmops/",
   "/tech-blog/en/agentops/dsg-search-grounding/": "/tech-blog/en/agentops/",
-  "/tech-blog/en/llmops/ternary-bonsai-27b/": "/tech-blog/en/llmops/"
+  "/tech-blog/en/llmops/ternary-bonsai-27b/": "/tech-blog/en/llmops/",
+  "/tech-blog/ko/research/thaki-paxis-adapters-super-gspo-lite-rft/": "/tech-blog/ko/agentops/thaki-paxis-lite-super-27b-adapters/",
+  "/tech-blog/ko/research/thakiimage-fewstep-v02-and-edit-v01/": "/tech-blog/ko/research/thakiimage-fewstep-v02-and-edit/",
+  "/tech-blog/en/research/thaki-paxis-adapters-super-gspo-lite-rft/": "/tech-blog/en/agentops/thaki-paxis-lite-super-27b-adapters/",
+  "/tech-blog/en/research/thakiimage-fewstep-v02-and-edit-v01/": "/tech-blog/en/research/thakiimage-fewstep-v02-and-edit/"
 }

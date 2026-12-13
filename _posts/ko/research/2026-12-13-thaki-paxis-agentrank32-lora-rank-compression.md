@@ -31,7 +31,7 @@ LoRA 어댑터의 rank 를 학습 없이 줄여 보려는 분, 그리고 "가중
 
 다키클라우드는 2026년 12월 13일 [ThakiCloud/Thaki-Paxis-Super-27B-AgentRank32-v0.1](https://huggingface.co/ThakiCloud/Thaki-Paxis-Super-27B-AgentRank32-v0.1) 을 공개했습니다. 같은 날 공개한 rank 96 어댑터 [Thaki-Paxis-Super-27B-GSPO-v0.1](https://huggingface.co/ThakiCloud/Thaki-Paxis-Super-27B-GSPO-v0.1) 을 모듈마다 절단 SVD 로 rank 32 로 다시 나눈 것이고 추가 학습은 하지 않았습니다.
 
-과제 형태와 원본의 학습 방법, 봉인 평가 설계는 [앞선 글](/tech-blog/ko/research/thaki-paxis-adapters-super-gspo-lite-rft/)에 정리했으니 여기서는 압축 방법과 압축이 행동에 남긴 차이만 다룹니다.
+과제 형태와 원본의 학습 방법, 봉인 평가 설계는 [앞선 글](/tech-blog/ko/agentops/thaki-paxis-lite-super-27b-adapters/)에 정리했으니 여기서는 압축 방법과 압축이 행동에 남긴 차이만 다룹니다.
 
 ![가중치 99.9% 를 남긴 rank 32 압축, 성공률은 따로 쟀습니다](/assets/images/thaki-paxis-agentrank32-lora-rank-compression-fig-title.webp)
 *Thaki-Paxis-Super-27B-AgentRank32-v0.1*
@@ -112,7 +112,7 @@ bash paxis-adapter/serve/serve_vllm.sh paxis-adapter
 python paxis-adapter/serve/example_client.py
 ```
 
-키 배치가 틀리면 vLLM 은 경고 없이 어댑터를 건너뛰고 base 모델로 답합니다. 이 함정과 확인 방법은 [앞선 글의 해당 절](/tech-blog/ko/research/thaki-paxis-adapters-super-gspo-lite-rft/)에 자세히 적었습니다.
+키 배치가 틀리면 vLLM 은 경고 없이 어댑터를 건너뛰고 base 모델로 답합니다. 이 함정과 확인 방법은 [앞선 글의 해당 절](/tech-blog/ko/agentops/thaki-paxis-lite-super-27b-adapters/)에 자세히 적었습니다.
 
 ## Paxis 에서는 압축본을 성공률과 거짓 완료로 함께 판단합니다
 
@@ -138,5 +138,5 @@ LoRA 압축을 직접 해 보신다면 노름 보존율을 확인한 다음 원�
 ## 출처와 라이선스
 
 - 모델 카드: [Thaki-Paxis-Super-27B-AgentRank32-v0.1](https://huggingface.co/ThakiCloud/Thaki-Paxis-Super-27B-AgentRank32-v0.1)
-- 원본 어댑터와 평가 설계: [Paxis 코딩 에이전트 어댑터 2종 공개](/tech-blog/ko/research/thaki-paxis-adapters-super-gspo-lite-rft/)
+- 원본 어댑터와 평가 설계: [Thaki-Paxis 코드 수리 어댑터 두 종](/tech-blog/ko/agentops/thaki-paxis-lite-super-27b-adapters/)
 - Apache-2.0 입니다. [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)(Apache-2.0)와 [harness-hub/Qwen3.8-27B-super-adapter](https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter)(Apache-2.0)에서 Thaki-Paxis-Super-27B-GSPO-v0.1 을 거쳐 파생했습니다. 자세한 고지는 저장소의 `NOTICE` 에 있습니다.

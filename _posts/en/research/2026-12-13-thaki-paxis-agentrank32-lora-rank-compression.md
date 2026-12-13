@@ -37,7 +37,7 @@ On December 13, 2026, ThakiCloud released [ThakiCloud/Thaki-Paxis-Super-27B-Agen
 
 It takes the rank-96 adapter released the same day, [Thaki-Paxis-Super-27B-GSPO-v0.1](https://huggingface.co/ThakiCloud/Thaki-Paxis-Super-27B-GSPO-v0.1), and refactors each module to rank 32 with a truncated SVD. There was no further training.
 
-The task setup, how the source was trained and the sealed evaluation design are covered in the [earlier post](/tech-blog/en/research/thaki-paxis-adapters-super-gspo-lite-rft/). Here we cover only the compression method and the difference it made to behaviour.
+The task setup, how the source was trained and the sealed evaluation design are covered in the [earlier post](/tech-blog/en/agentops/thaki-paxis-lite-super-27b-adapters/). Here we cover only the compression method and the difference it made to behaviour.
 
 ![A rank-32 compression that keeps 99.9% of the weights, measured on behaviour](/assets/images/thaki-paxis-agentrank32-lora-rank-compression-fig-title-en.webp)
 *Thaki-Paxis-Super-27B-AgentRank32-v0.1*
@@ -130,7 +130,7 @@ bash paxis-adapter/serve/serve_vllm.sh paxis-adapter
 python paxis-adapter/serve/example_client.py
 ```
 
-With the wrong key layout, vLLM silently skips the adapter and the base model answers. The pitfall and how to check for it are covered in detail in the [corresponding section of the earlier post](/tech-blog/en/research/thaki-paxis-adapters-super-gspo-lite-rft/).
+With the wrong key layout, vLLM silently skips the adapter and the base model answers. The pitfall and how to check for it are covered in detail in the [corresponding section of the earlier post](/tech-blog/en/agentops/thaki-paxis-lite-super-27b-adapters/).
 
 ## In Paxis we judge a compressed adapter on success and false completion together
 
@@ -162,5 +162,5 @@ Our script only accepts adapters without rsLoRA or per-module rank and alpha set
 ## Sources and license
 
 - Model card: [Thaki-Paxis-Super-27B-AgentRank32-v0.1](https://huggingface.co/ThakiCloud/Thaki-Paxis-Super-27B-AgentRank32-v0.1)
-- Source adapter and evaluation design: [Two Paxis coding-agent adapters released](/tech-blog/en/research/thaki-paxis-adapters-super-gspo-lite-rft/)
+- Source adapter and evaluation design: [Two Thaki-Paxis code-repair adapters](/tech-blog/en/agentops/thaki-paxis-lite-super-27b-adapters/)
 - Apache-2.0. Derived from [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) (Apache-2.0) and [harness-hub/Qwen3.8-27B-super-adapter](https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter) (Apache-2.0) via Thaki-Paxis-Super-27B-GSPO-v0.1. See `NOTICE` in the repository for details.

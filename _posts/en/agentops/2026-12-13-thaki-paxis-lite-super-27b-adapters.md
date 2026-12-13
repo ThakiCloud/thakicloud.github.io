@@ -68,13 +68,17 @@ Some checks did pass. The non-inferiority test with a -5pp margin and the behavi
 
 On the development set (40 tasks, 160 episodes), which was looked at repeatedly, the gap was much wider: 88.1% versus 76.9%. The sealed set did not reproduce it. The card keeps the development numbers as exploratory only and says to use the sealed ones. This post does the same.
 
-Training ran 24 GSPO iterations, each with 4 tasks and 8 rollouts per task. The reward is whether the hidden tests pass, with a 0.25 penalty for false completion. The card does not separately test whether the penalty caused the drop in false completion.
+Training ran 24 GSPO iterations, each with 4 tasks and 8 rollouts per task, at a learning rate of 2e-5, a clip range of [0.8, 1.28] and episode weighting. The reward is whether the hidden tests pass, with a 0.25 penalty for false completion. The adapter covers 256 modules (`q/k/v/o/gate/up/down_proj`) at rank 96 and alpha 192. The card does not separately test whether the penalty caused the drop in false completion.
+
+Three episodes whose sandboxes failed to start were re-run with the same evaluator and seeds, at lower request concurrency.
 
 ## Lite is far ahead of base but behind HF Super
 
 Against the base model, Lite improves almost every metric. Success rises from 37.0% to 72.7%, and false completion falls from 39.0% to 22.3%. Tool calls per episode drop from 19.1 to 9.8, and tokens per success from 232k to 54k. Much of the calling and token use the base model spent wandering is gone.
 
 Switch the comparison to HF Super and the conclusion changes. The paired difference is -4.6pp. The 95% intervals are [-9.1, -0.5] by task and [-8.3, -1.1] by repository cluster, both entirely below 0. The card states plainly that Lite is worse than HF Super on this set. This comparison was a secondary arm of the pre-registered study, with no multiple-comparison correction. One episode lost to an infrastructure failure was not re-run, which is why the denominator is 399.
+
+Lite's training setup is as follows. The data is 485 trajectories that HF Super solved, with 30 more held out for validation. Loss applies to assistant turns only, and LoRA covers 496 linear-layer modules including the Mamba projections, at rank 32, alpha 64, dropout 0.05 and a learning rate of 1e-4. Of three epochs, the first had the lowest validation NLL and was kept.
 
 So the reason to pick Lite is size, not performance. A rank-32 adapter gets close to HF Super's behaviour (9.8 tool calls, 54k tokens per success), but you accept a success rate 4.6pp lower.
 
@@ -88,6 +92,26 @@ The quietest failure is the key names. Both repositories ship a vLLM file, `adap
 The evaluation conditions are also narrow. Both adapters were evaluated only on a BF16 base; NVFP4 or other quantized serving was not evaluated. Thinking-on was not evaluated either. With LoRA on this hybrid architecture in vLLM, outputs under concurrent requests were observed to differ from sequential ones. Lite's adapter includes the Mamba layers, and its card calls this out separately.
 
 The cards also flag possible contamination. HF Super was trained on public agent task sets, so some evaluation repositories may have been seen before. Lite was trained on HF Super's trajectories and inherits the same caveat. The evaluation covers only Python bug repair of the kind above, and nothing is claimed for other languages, long-horizon tasks, chat quality or safety.
+
+## Checking it yourself
+
+To serve under the evaluation conditions, use the scripts in the repository as they are. For Lite, change only the repository name to `ThakiCloud/Thaki-Paxis-Lite-27B-RFT-v0.1`.
+
+```bash
+hf download ThakiCloud/Thaki-Paxis-Super-27B-GSPO-v0.1 --local-dir paxis-adapter
+bash paxis-adapter/serve/serve_vllm.sh paxis-adapter
+python paxis-adapter/serve/example_client.py
+```
+
+Two checks confirm the adapter is really loaded. First, print the key names in the adapter file and look for `language_model`. After serving, send the same prompt at temperature 0 to the base model and to the adapter and compare whether the responses actually differ.
+
+```python
+from safetensors import safe_open
+
+with safe_open("paxis-adapter/adapter_model.safetensors", "pt") as f:
+    keys = list(f.keys())
+print(len(keys), keys[:3])
+```
 
 ## Through the Paxis lens
 
