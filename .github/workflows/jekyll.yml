@@ -25,6 +25,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Check Korean titles, summaries and prose
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || python3 -m pip install --user PyYAML==6.0.2
+          python3 -m unittest discover -s test -p test_ko_editorial.py
+          posts=()
+          if [[ "$BEFORE" =~ ^[0-9a-f]{40}$ && "$BEFORE" != "0000000000000000000000000000000000000000" ]]; then
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE"
+            git diff --no-renames --name-only --diff-filter=AM -z "$BEFORE" HEAD -- '_posts/ko/*.md' '_posts/ko/*.markdown' > "$RUNNER_TEMP/ko-posts"
+            mapfile -d '' -t posts < "$RUNNER_TEMP/ko-posts"
+          fi
+          python3 scripts/check_ko_editorial.py --rollout "${posts[@]}"
+
       # ⛔ 배포 게이트: 이미 게시된 URL 은 약속이다 (2026-08-22 사고).
       # 나이틀리 publish 패스가 STALE 정책 코드로 돌아 published:false 를 554개에
       # 한꺼번에 박았고, 링크드인에 뿌린 링크가 전부 죽었다. 같은 버그를 8-12 에
