@@ -16,10 +16,6 @@ tags:
   - thakicloud
 categories:
   - agentops
-audiobook: "https://drive.google.com/file/d/18teQ58e3mZN9xx4FUgEeZkfhQwgvXFrF/view"
-audiobook_label: "▶ 5분 브리핑으로 듣기"
-audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
-canonical_url: "https://thakicloud.com/tech-blog/ko/agentops/computer-agent-keys-without-locks/"
 ---
 
 이번 아침, 세 회사가 같은 날 '컴퓨터를 대신 조종하는 손'을 내밀었습니다. 에이전트의 전쟁터가 채팅창에서 내 컴퓨터로 이동했기 때문. OpenAI는 목소리만으로 맥을 조종하는 Skydive를 내놓았고, Google은 Gmail과 캘린더, Docs와 Sheets 뒤에서 다단계 작업을 처리하는 무료 Gemini 에이전트를 배포하기 시작했으며, DeepSeek는 활성 파라미터 16B급 모델로 컴퓨터 사용 벤치마크 정상에 올랐습니다.
@@ -27,9 +23,6 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/agentops/computer-agent-keys
 세 건을 나란히 놓으면 공통점이 하나 있습니다. 세 회사 다, 에이전트를 '내 컴퓨터 위에서 일하게' 만들었습니다. 채팅으로 답을 주는 시절을 지나, 파일을 열고 창을 옮겨 버튼까지 누르는 시대로 바뀌었습니다. 문제는 여기서 시작됩니다. 손이 많아진 만큼, 그 손을 묶는 자물쇠는 누가 만들까 하는 질문이 남습니다.
 
 오늘 아침은 또 다른 점에서 특별합니다. 목소리, 무료, 작은 모델이라는 세 손이 한꺼번에 도착했기 때문입니다. 따로따로 왔다면 기존 서사에 조용히 흡수될 수 있었습니다. 다만 셋이 함께 온 것은, 에이전트의 경쟁 단위가 '얼마나 잘 대답하느냐'에서 '얼마나 컴퓨터를 맡겨도 되느냐'로 넘어가고 있다는 신호로 읽힙니다.
-
-![컴퓨터의 열쇠를 건네준 아침, 자물쇠는 아직 없다 개념을 형상화한 이미지](/assets/images/computer-agent-keys-without-locks-hero.webp)
-*글의 핵심 개념을 형상화했습니다.*
 
 ## 세 회사가 건넨 건, 다 같은 손입니다
 
@@ -39,10 +32,6 @@ Google의 Gemini 에이전트는 또 다른 얼굴을 씁니다. 이용료는 �
 
 DeepSeek는 이 목록에서 가장 조용하지만 가장 날카로운 행입니다. V4.1-Flash-1214는 활성 파라미터 16B급으로 OSWorld 컴퓨터 사용 벤치마크에서 83.3%를 기록했습니다. 같은 벤치마크에서 OpenAI의 GPT-6.2 Sol은 75.5%였습니다. Anthropic의 모델에는 아직 미치지 못합니다. 다만, '컴퓨터를 쓰는 일'에서 작은 모델이 큰 모델의 점수를 앞지른 아침이라는 점은 분명합니다. OSWorld는 에이전트가 화면을 직접 조작해 실제 과업을 완수하는지를 점수화하는 벤치마크입니다. 답을 쓰는 시험이 아니라, 일을 끝낸 결과물이 점수가 되기 때문에 읽는 방식이 다릅니다. 벤치마크 점수가 아니라, 점수를 내는 데 드는 무게가 바뀌었습니다. 16B 활성이면 서버를 적게 달고 토큰을 적게 태우는 만큼 같은 과업을 더 자주 돌릴 수 있습니다. 컴퓨터 사용은 더 이상 플래그십 모델의 전유물이 아닙니다.
 
-<!-- nlm-visual -->
-![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/computer-agent-keys-without-locks/nlm-infographic-1.webp)
-*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
-
 ## "위험해서 못 냈다"는 문장이 사라진 자리
 
 그 사이, Anthropic의 CEO Dario Amodei는 CBS '60 Minutes' 인터뷰에서 한 문장을 남겼습니다. 공개를 보류할 만큼 위험하거나 예측 불가능한 모델은 자신들이 가진 적이 없다는 것이었습니다. 장소가 중요합니다. 60 Minutes는 CBS의 시사 인터뷰 프로그램으로, CEO가 대중 앞에서 발언하는 자리입니다. 거기에 '위험한 모델은 없다'고 말하는 것은 조용한 기술적 판단이 아니라, 공개 선언에 가깝습니다.
@@ -50,8 +39,6 @@ DeepSeek는 이 목록에서 가장 조용하지만 가장 날카로운 행입�
 frontier 모델 기사를 읽다가 "위험해서 안 된다"는 문장을 찾기가 어려워진 지는 꽤 됐습니다. 그런데 오늘처럼, 에이전트가 내 키보드를 직접 두드리기 시작한 아침에 이 말이 나오면 무게가 다릅니다. 여기서 위험은 모델이 아는 것이 아니라, 모델이 할 수 있는 것의 문제가 됩니다.
 
 모델을 내놓는 것까진 괜찮다는 신호일 수 있습니다. 내놓은 모델이 내 컴퓨터 위에서 일을 시작하면, 그 일은 더 이상 모델 회사의 문제가 아니라 내 문제로 넘어온다는 신호이기도 합니다. 두 문장은 같은 아침, 같은 방향을 가리키고 있습니다. 위험의 중심이 '모델이 얼마나 위험한지'에서 '모델을 누가, 어느 범위에서 쓰게 하는지'로 이동하고 있습니다.
-
-![computer-agent-keys-without-locks 슬라이드 1](/assets/images/computer-agent-keys-without-locks-slide-01.webp)
 
 ## 열쇠는 왔는데, 자물쇠는 아직입니다
 
@@ -62,8 +49,6 @@ frontier 모델 기사를 읽다가 "위험해서 안 된다"는 문장을 찾�
 구체적으로 자물쇠는 이렇게 생겼습니다. '이 에이전트는 이메일을 읽되, 보내지는 못한다'는 정책. 누가 언제 무엇에 손을 댔는지 남기는 기록. 이상한 동작이 잡히는 순간 작업을 멈추는 격리 공간. 집에서는 습관이 이 역할을 대신합니다. 회사에서는 습관이 대신할 수 없습니다.
 
 속도도 이 계산에 변수를 넣습니다. Skydive가 최대 26배라는 수치를 내세우는 이유는, 빠를수록 에이전트가 내 컴퓨터에서 누르는 버튼의 총량이 늘어났기 때문이라는 뜻입니다. 버튼은 더 많이 눌리고 작업은 더 자주 돌면, 기록할 일도 그만큼 많아집니다. 자물쇠의 정밀도는 에이전트의 속도와 같은 속도로 올라가야 합니다.
-
-![computer-agent-keys-without-locks 슬라이드 2](/assets/images/computer-agent-keys-without-locks-slide-02.webp)
 
 ## 아무도 같이 말하지 않는 두 번째 자물쇠
 
@@ -77,19 +62,6 @@ frontier 모델 기사를 읽다가 "위험해서 안 된다"는 문장을 찾�
 
 칩과 데이터가 남기는 질문은 모양이 같습니다. '누가, 어디에서, 어떤 허가 아래 쓰느냐'입니다. 에이전트 자물쇠가 기업 안에서 묻는 질문이라면, 칩과 데이터 자물쇠는 국경과 산업 전체를 관통하는 질문입니다. 세 자물쇠가 동시에 생기고 있는 아침입니다.
 
-```mermaid
-flowchart TB
-    N["오늘 아침 뉴스, 세 뭉치"]
-    N --> A["에이전트의 손<br/>Skydive / 무료 Gemini / DeepSeek 16B"]
-    N --> C["칩<br/>중국 본토 Blackwell GPU"]
-    N --> D["데이터<br/>2천만 권 종이책 스캔"]
-    A --> A1["에이전트 자물쇠<br/>누가, 어떤 승인 범위에서 쓰느냐<br/>승인 범위 / 감사 로그 / 격리 공간"]
-    C --> C1["칩 자물쇠<br/>어디에 둘 수 있는가<br/>국경 / 허가"]
-    D --> D1["데이터 자물쇠<br/>무엇을 배울 수 있는가<br/>저작권 / 학습 데이터"]
-```
-
-![computer-agent-keys-without-locks 슬라이드 3](/assets/images/computer-agent-keys-without-locks-slide-03.webp)
-
 ## 돈은 철을 쌓고 에이전트는 손만 얹는 시대
 
 남은 뉴스는 전부 돈의 기사입니다. Nscale은 Nvidia의 금융 보증을 받아 대출을 풀고, 450억 달러 규모의 Anthropic 데이터센터 건설을 재개하려 합니다. Cloudflare는 이름이 공개되지 않은 미국의 상위 AI 기업에 7년, 86억 달러 이상 규모의 컴퓨팅 인프라를 공급하기로 했습니다. OpenAI는 텍사스 이스트랜드 카운티의 Wilks 가문 부지에 시설당 최소 40억 달러씩, 합계 최소 80억 달러가 들어가는 데이터센터 건설을 제안했습니다. 아리조나주 검사는 24/7 건설 승인이 내린 뒤에야 SpaceX의 500억 달러 규모 Colossus 3 슈퍼컴퓨팅 캠퍼스 계획의 승인 기각을 요청하고 있습니다.
@@ -97,8 +69,6 @@ flowchart TB
 네 편을 나란히 놓으면 그림은 하나입니다. 돈은 철을 쌓고 에이전트는 그 위에 손만 얹습니다. 철이 쌓이는 동안, 그 위에서 일하는 손의 규율은 아직 빈칸으로 남아 있습니다.
 
 주목할 것은 계약 기간의 차이입니다. Cloudflare의 계약은 7년입니다. 철은 7년 단위 계약으로 쌓이는 반면, 손은 최대 26배라는 속도담으로 경쟁합니다. 두 시간대가 부딪히는 지점에서 조정되는 쪽은 늘 손일 수밖에 없습니다.
-
-![computer-agent-keys-without-locks 슬라이드 4](/assets/images/computer-agent-keys-without-locks-slide-04.webp)
 
 ## 이번 주, 세 자물쇠를 누가 끼울지 봐야 합니다
 
@@ -139,6 +109,3 @@ Meta의 종이책 스캔 계획이 실제로 이행될지, 아니면 저작권 �
 - HuggingNews, [Arizona AG Seeks to Block $50B SpaceX AI Center After 24/7 Build Approval](https://huggingnews.com/ai/update-arizona-ag-seeks-to-block-50b-spacex-ai-center-after-247-build-ap-fb7d5e08)
 - HuggingNews, [OpenAI Plans at Least $8B for Texas Data Centers on Wilks Family Land](https://huggingnews.com/ai/openai-plans-at-least-8b-for-texas-data-centers-on-wilks-family-land-1c6f5d60)
 
-<!-- nlm-visual -->
-![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/computer-agent-keys-without-locks/nlm-infographic-2.webp)
-*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
