@@ -1,0 +1,70 @@
+---
+title: "One Excluded a Region, the Other Excluded a Feature"
+lang: en
+excerpt: "OpenAI's new computer use 'Skydive' cut task time from 11 minutes to 2. On the same morning, Korea's 'Modu AI' excluded computer use from a structure where 68% of the budget is GPU rental. Two answers to the same question, and a story about the contract enterprises will choose."
+seo_title: "One Excluded a Region, the Other Excluded a Feature | ThakiCloud Tech Blog"
+seo_description: "Why OpenAI's Skydive is 10x faster but excludes the EEA and the UK, and why 68% of the 250 billion won budget for Modu AI goes to GPU rental. Two answers that diverged over computer use, the G20 Doral Declaration, and HPE's cost routing. An analysis of the governance contracts of the agent era and Paxis."
+date: 2026-12-16
+last_modified_at: 2026-12-16
+author_profile: true
+toc: true
+toc_label: "Contents"
+toc_icon: "robot"
+tags:
+  - agentops
+  - paxis
+  - enterprise-ai
+  - thakicloud
+categories:
+  - agentops
+canonical_url: "https://thakicloud.com/tech-blog/en/agentops/one-excluded-region-one-excluded-feature/"
+---
+
+Two articles that caught my eye this morning shared one thing. Both were lists of what not to do. One said, "First for Pro on Mac (excluding EEA, UK, Switzerland) and Business Premium, with Windows expansion to follow later." The other said, "For the national agent, apply only partner API integration instead of screen operation (computer use)." The question the two answers face is the same. Should the agent use the computer directly, on whose behalf, and who is responsible? Today's news follows these two exclusions into the fork in the road of the agent era.
+
+## 2 Minutes: A Benchmark That Reset the Bar for Enterprises
+
+According to CNET Korea, OpenAI has put a computer use interface called 'Skydive' inside the ChatGPT desktop app. It analyzes the Mac screen from a voice or text command and performs clicks, typing, and app navigation in real time. What changed is the way it looks. Existing computer use ran a cycle of screenshot, action, and re-checking the result. Skydive receives the screen as a continuous real-time video stream and processes it with the GPT-6 model family. The announcement says it is more than 10 times faster than the existing computer use feature.
+
+The numbers back this up. On the OSWorld 2.1 benchmark, at similar accuracy, the average execution time per task went from about 11 minutes to about 2 minutes. That is completion speed up by more than five times. Google and Claude have also shipped screen-operation agents one after another, competing on accuracy and speed. But the signal most worth reading is where it lands first. Pro (excluding EEA, UK, Switzerland) and Business Premium (global) come first, which reads as targeting monetization in enterprise demand before anything else. The availability bar for enterprise agents has quietly moved one step up, from "is it accurate" to "is it fast and accurate."
+
+What matters more is that this change touches the landscape of Korean enterprises first. When real-time computer use agents are deployed at scale, the center of gravity of enterprise AI in Korea moves from chat and search assistance to task-execution agents.
+
+The line drawn around Europe is another signal. The phased exclusion of Pro users in the EEA, UK, and Switzerland shows that region-by-region launch risk from regulation and safety review now applies to agent products too. A contract about launch regions is starting to follow behind the technology of speed. Looking at the domestic market, the next front is clear. Since OpenAI has previewed a Windows expansion, the Windows PC, the standard work environment of Korean enterprises, is about to become the arena. Analysis also points to likely demand for back-office automation in legacy environments that are hard to turn into APIs, such as ERP, OA, and in-house portals. Because screen video and mic audio flow through it, in finance and public sectors where security and personal information standards are high, serving inside a closed network, action approval, and audit features become prerequisites for adoption.
+
+## 68%: A Budget Line Without Computer Use
+
+Now turn to the other side. According to Etoday, the next-year operating budget for 'Modu AI' has been finalized at 250 billion won, of which 68%, 170 billion won, is budgeted as rental fees for compute resources such as GPUs. The NVIDIA B200s supplied to three consortia expand from 512 this year to 2,000 next year, estimated based on 10 million daily users. The general-purpose chatbot and public agents are free, and charging for specialized agents is left to the operator's discretion. President Lee Jae-myung even proposed at a State Council meeting to issue AI usage coupons to the public to induce competition among enterprises.
+
+This structure reads as a double dilemma. If users are few, the justification for a 250 billion won fiscal investment wavers. If many, the inference cost and data center power bill that come with each request grow together. In the equipment replacement cycle three years later, a large expenditure will be needed again. The pricing policy that separates the free general-purpose service from the paid specialized agents is expected to restructure the market into "absorb demand on the free base, monetize the paid specialization." On the other hand, the phased NPU expansion plan is criticized for maintaining the NVIDIA-dependent structure, and it is also projected that inference demand that public finance cannot carry alone will spill over to private clouds and GPUaaS. Experts assess that merely accumulating a year of user data will sharply improve the performance of domestic models, and the hope attached here is that the public data accumulating through the free service and the 2,000-scale B200 fleet will become exactly that foundation. Data is the dividend, and compute is the cost.
+
+That is why computer use could not get into the budget line. Chosun Biz sorted the reasons the three companies SKT, KT, and Kakao chose partner APIs into three branches. The first is cost. Computer use reads the entire screen as an image every time it clicks or types, so it needs far more compute than a general chatbot, and it is hard to make it a default feature in a structure of unlimited free use for all citizens. The second is liability. If the AI misreads the screen and mispresses a payment or reservation button, the liability issue grows as a government-led service. The third is model capability. Most of the main domestic models are text-centric, so there is no domestic model whose screen-operation performance has been verified, and foreign models are allowed only in limited cases under the rule of using 50% or more domestic, with the cost effectively on the operator. Professor Lee Kyung-jeon of Kyung Hee University put it more bluntly. The domestic AI ecosystem is still at the chatbot stage, and a functional gap is opening between the national service and the agent level of big tech and startups.
+
+## The Fork in the Answers: Who Bears the Click
+
+Placing the two answers side by side, you can see a fork in philosophy. Meta's 'Muse' (released domestically on December 10), OpenAI's Skydive, Google's 'Gemini Agent', and even the domestic startup team Pickle. Big tech and startups put computer use front and center. It is an open approach that directly manipulates the screen without the cooperation of the website operator, expanding the agent's scope of work to long-tail services. The state chose the opposite road. A controlled approach that calls only connected partner services. One excluded a region, and the other excluded a feature. But the reason both had no choice but to exclude something is the same. Someone has to bear the click, and someone has to pay for the tokens.
+
+Reading it from the opposite side, you can see another signal. In the public and national markets, "controllable agents" with data sovereignty, audit, and approval have higher acceptance than unlimited agents. However, unless the training data for screen operation of domestic models and the multimodal serving infrastructure are filled in, the possibility remains that the AI demand of the general public will shift to foreign agents.
+
+Today's global news points in the same direction. The "Doral Declaration" of the G20 summit, which closed on the 15th in Doral, Florida, USA, was the first summit to put AI and energy front and center instead of climate. It took a line opposing over-regulation and accepting superintelligence, and at the post-closing banquet President Trump discussed AI guardrails with Xi Jinping as the top agenda. He presented the mutual condition that "if China doesn't do it, we can't do it either," and the US-China trade truce set to expire next year, cutting-edge semiconductor export controls, and rare earths are all expected to land on the table. The US said, "We are currently ahead of China," and made accelerating innovation through deregulation and expanding energy production the core of the declaration. China publicly announced the establishment of a US-China AI dialogue channel, which effectively left room for negotiation. Brazil abstained from signing, and President Lula criticized this as "the first G20 summit to turn a blind eye to the climate change issue." The next host country, the UK, has previewed pushing forward a global guardrail agreement that includes stationing a supervisor at an AI research institute. While sovereignty and guardrails are moving from enterprise issues up to the heads-of-state table, Korea has entered an order-competition phase that supplies chips, cloud, models, and apps as a single package through K-AI full-stack export. KOSA Chairman Jo Jun-hee has set securing results in the first half of next year as his goal, and the public-private joint overseas-expansion TF is also in operation.
+
+On the cost axis, HPE went one step further. It put hybrid routing into its NVIDIA-based AI factory that automatically assigns requests to a local model or a frontier model in line with the quality, performance, and cost criteria set by the customer. It is a structure that estimates token cost before the call and applies the budget. According to NVIDIA benchmarks, it maintains frontier-level accuracy while cutting the cost of task completion to about one third compared to using the top model alone. Measurement and billing of token usage by agent and by team will be provided from the day of announcement. The cost of a click, and the contracts around it, have become the core spec of the product.
+
+## What Remains After the Exclusions
+
+In this fork, what the enterprise must answer is the governance choice. Whether to attach screen operation to the agent is a secondary question, and what contract it moves under is the main question. Today's two answers have already pointed at the four pains that contract must resolve. The cost to be calculated before reading the screen (the 68% budget line, the soaring tokens of image recognition), the audit to be recorded when a button is mispressed, the approval that decides how far the agent extends, and the sovereignty that decides which model and data it moves on (the 50% rule and the data inside the wall). In other words, the question left for enterprises has already moved to "under what contract do we use it."
+
+ThakiCloud's Agent-Native Cloud Paxis (v1.1 GA) is a product that handles these four pains as first-class resources. Skills, Tools, Policies, and Audit Logs are the body of the platform. It assigns autonomy levels L0 through L3 to each agent, and policy gates and audit logs manage what is possible and who approved it. Execution happens in an isolated sandbox, and tools attach like a contract through MCP connectors and the skill market. It can be operated inside the wall on sovereign or on-prem K8s (ai-platform), and the CostRouter, which picks the model per task, redesigns the cost structure of using only the strongest model for every task at the task level. Paxis is neither the answer to "the agent without screen operation" nor the answer to "the agent with screen operation." It is the answer to "under what contract the agent moves." The approach of layering human approval and audit on top of partner APIs is the direction the national agent has already chosen, and if this is productized, it becomes the operating pattern of the enterprise site as is.
+
+OpenAI excluded a region, and Korea excluded a feature. But the answer enterprises must land on is different from those two. They must exclude unmanaged execution. At the point when an agent's screen operation becomes the standard spec, what enterprises actually live on is the contracts around it.
+
+## References
+
+This post was written by synthesizing the following news.
+
+- CNET Korea, [OpenAI Unveils 'Skydive' That Controls the Mac by Voice... Task Speed 10x Faster...](https://www.cnet.co.kr/view/?no=20261215204906)
+- Chosun Biz, [[BizTokTok] Meta and Pickle Use It... Why Doesn't Modu AI Use 'Computer Use'...](https://biz.chosun.com/it-science/ict/2026/12/16/ZBAIUYRA3VCXHB2YXVONGEUD4Q/?utm_source=naver&utm_medium=original&utm_campaign=biz)
+- Etoday, ['Beyond Tax-Funded AI,' Modu AI Steps onto the Self-Sustainability Test Ground [The Era of One AI per Person]](https://www.etoday.co.kr/news/view/2660049)
+- Edaily, [Trump "Discussing AI Guardrails with Xi"... 'Doral Declaration' Features Superintelligence and Energy](https://www.edaily.co.kr/News/Read?newsId=01797446645679176&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article)
+- Edaily, [Jo Jun-hee "K-AI Full-Stack Export Will Definitely Deliver Results in the First Half of Next Year"](https://www.edaily.co.kr/News/Read?newsId=01735126645679176&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article)
+- Beta News, [Controlling Even the Token Cost of AI Agents... HPE Expands NVIDIA-Based AI Factory](https://www.betanews.net/article/view/beta202612150131)
