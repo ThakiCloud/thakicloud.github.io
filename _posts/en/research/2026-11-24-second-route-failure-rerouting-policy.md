@@ -20,7 +20,8 @@ categories: [research]
 author_profile: true
 toc: true
 ---
-This is an article for people who run unattended agents at scale overnight on self-hosted GPUs and have to set the price of what happens when a run breaks. Every night the agent picks one of thousands of registered skills and hands the task over to execution. When the chosen skill fails mid-run, the current response is only one thing, the blind retry: a structure that re-dispatches the skill that just failed two more times, regardless of cause. Timeout, program bug, out-of-scope refusal, they all receive the same response and the same cost, but the probability of success is structurally different.
+
+If you run unattended agents at scale overnight on self-hosted GPUs, you also have to set the price of what happens when a run breaks. Every night the agent picks one of thousands of registered skills and hands the task over to execution. When the chosen skill fails mid-run, the current response is only one thing, the blind retry: a structure that re-dispatches the skill that just failed two more times, regardless of cause. Timeout, program bug, out-of-scope refusal, they all receive the same response and the same cost, but the probability of success is structurally different.
 
 The core result of this paper is that reading the cause of failure changes the economics of the response. A single cheap triage, which classifies the cause from the error text the tool returns and then dispatches the optimal response for that cause, recovers 272 more failure tasks per night than the current default. The price is less than half the cost of handing everything to a human. The breakeven at which triage pays off is 0.12% triage accuracy, and 0 for rule-based triage.
 
@@ -79,7 +80,7 @@ Since every number is a declaration, the paper preregisters a protocol to confir
 
 There are six refutation criteria, R1 through R6. Each is a closed-form prediction on the declared nominal value, and a harness run outside the band refutes the corresponding declaration. The criteria: retry must produce a 0.84 recovery rate on transient error; retry recovery must be near 0 on the bug and refusal classes; rerouting must recover 0.45 on semantic mismatch; rule-based triage accuracy must be 0.90 or above; escalation must stay at 0.30 partial recovery on out-of-scope refusal; and per-episode cost must stay within ±25% of the declared value. There is no post-hoc arm selection. Arm E, at the declared value of $0.94, wins: it minimizes the declared expected cost while surviving all the criteria. If one criterion is refuted, a procedure is set for re-declaring the corresponding cell of the success and cost matrices.
 
-## Where it touches company, society, and science
+## What is left: a failure-gate rule, three different problems, and a first closed-form pricing
 
 What the company gets is a deployable failure-gate decision rule, one lookup table that maps the triaged cause and the quality floor to a response. It is a drop-in for the ThakiCloud skill router, with no new model and no added step on the routing ledger. The regex signatures on the tool return are all of it. On the declared premises, the overnight default changes from a policy that misses the floor, 0.26 recovery rate and 665 unrecovered per night, to a policy that holds the floor, 0.56 recovery rate and 393. The overnight cost is $847.5, 41.5% of the budget.
 

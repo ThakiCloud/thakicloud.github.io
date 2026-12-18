@@ -21,7 +21,7 @@ author_profile: true
 toc: true
 ---
 
-An article for people running unattended agents over a large skill registry on self-hosted GPUs and having to set the price of a router failure. This paper prices the moment the router can say 'I will not route' on tasks where no registered skill fits, as a cost-optimal abstention threshold. On the declared price card, is the current frozen 50.0% negative avoidance gate under-abstaining. That is, abstaining too little. If you swap in a calibrated threshold, negative avoidance rises to 86.6%, positive recall@5 drops 3.40 points in exchange, and an overnight saving of $91.89 (3.65% of the declared total) is expected. A deployment rule for when the router should stand down in the unattended overnight loop running a 2,200-skill registry on a self-hosted H200.
+If you run unattended agents over a large skill registry on self-hosted GPUs, you also have to set the price of a router failure. This paper prices the moment the router can say 'I will not route' on tasks where no registered skill fits, as a cost-optimal abstention threshold. On the declared price card, is the current frozen 50.0% negative avoidance gate under-abstaining. That is, abstaining too little. If you swap in a calibrated threshold, negative avoidance rises to 86.6%, positive recall@5 drops 3.40 points in exchange, and an overnight saving of $91.89 (3.65% of the declared total) is expected. A deployment rule for when the router should stand down in the unattended overnight loop running a 2,200-skill registry on a self-hosted H200.
 
 One thing before you read on. This is an analytic paper, and it takes its position on declared premises. It reports no new measurements. Every number is either a closed-form prediction on declared nominal premises or a result attributed to a cited source. The three figures in the body are schematics drawn by the analytic model, not measured data. Confirmation and falsification are the job of the arm-and-falsification protocol preregistered at the end of the paper, made up of four arms (A0-A3), four measurements (M1-M4), and five falsification criteria (F1-F5). F3 preregisters the null that the frozen gate is already knife-edge, i.e., already cost-optimal, so the analysis is designed not to read as an anecdote.
 
@@ -96,7 +96,7 @@ Five falsification criteria, each with a null decision rule. F1: if the neg-disc
 
 The decision rule is a win for the arm that minimizes the M3 ledger under the M4 constraint. No post-hoc arm selection. The full sweep (4 overnight cycles) costs at most 4 x $2,517.24 = $10,069 on the declared card.
 
-## Where it touches the company, society, and science
+## What is left: a deployable abstention gate, a router that knows when not to act, and a first pricing
 
 What the company gets is a deployable abstention gate for the ThakiCloud skill-routing pipeline and the overnight unattended agent loop. negative_avoidance, the failure mode of force-routing tasks that no skill fits, has plateaued at 50.0% on SRA-Bench while recall improved; it becomes a cost-optimal abstention policy. The already-measured miss cost (m, rho) feeds the policy threshold mu*, and wasted tokens and failed loops shrink quantitatively. On the declared card, $91.89 (3.65%) overnight and $152.39 (6.05%) combined with the indifference band. Because the registry self-evolves, mu_hat and the knife-edge are refit every overnight cycle, and since the cost is a single scalar threshold, the routing-stage overhead is negligible.
 
