@@ -28,7 +28,7 @@ ebook_pages: 22
 
 ![AI agent harness design]({{ '/assets/images/ai-agent-harness-design-hero.webp' | relative_url }})
 
-This post is for engineers who've bumped a model from Sonnet up to Opus, watched it stay stable for the first few days, and then seen it start producing different outputs for the same input all over again. By the end, you should have a feel for how firmly the four layers, system prompt, tool definitions, output verification, and routing, need to be locked down in code before an agent runs reliably regardless of model tier.
+Bump a model from Sonnet up to Opus and the agent runs stable for the first few days, then starts producing different outputs for the same input. By the end, you should have a feel for how firmly the four layers, system prompt, tool definitions, output verification, and routing, need to be locked down in code before an agent runs reliably regardless of model tier.
 
 The relationship between model tier and agent reliability isn't linear the way people commonly expect. A stronger model produces better reasoning, but that doesn't guarantee the reasoning points the same direction every time. What sets the direction isn't the model, it's the structure wrapped around the model: the harness. The harness is the layer that defines how the agent thinks, which tools it uses, and by what standard it verifies its output. The reason two teams get different results from the same model and the same prompt usually comes down to whether this layer exists.
 

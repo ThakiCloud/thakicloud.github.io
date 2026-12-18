@@ -21,9 +21,12 @@ tags:
 categories:
   - agentops
 canonical_url: "https://thakicloud.com/tech-blog/ko/agentops/kimi-code-cli-acp-open-source-agent/"
+audiobook: "https://drive.google.com/file/d/1RKXEt7Ni8Py8ZljGa10znxptKHimwLnB/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
-터미널에서 코딩 에이전트를 쓰는 개발자, 특히 코드를 외부로 내보낼 수 없는 조직에서 일하는 분들을 위한 글입니다. 결론부터 말하면 **Kimi Code CLI**의 진짜 무기는 세간에 도는 "클로드 코드에 없는 기능"이 아니라, 개방 표준 ACP 네이티브 지원과 온프렘 서빙까지 열어 둔 모델 개방성입니다.
+결론부터 말하면 **Kimi Code CLI**의 진짜 무기는 세간에 도는 "클로드 코드에 없는 기능"이 아니라, 개방 표준 ACP 네이티브 지원과 온프렘 서빙까지 열어 둔 모델 개방성입니다.
 
 Kimi Code CLI는 문샷AI가 MIT 라이선스로 공개한 오픈소스 터미널 코딩 에이전트입니다. 클로드 코드, 제미나이 CLI, 코덱스 CLI와 같은 계열이며 공식 저장소는 [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code)입니다. 이전 프로젝트 [MoonshotAI/kimi-cli](https://github.com/MoonshotAI/kimi-cli)에서 진화했고 기존 세션과 설정이 그대로 이어집니다.
 
@@ -376,6 +379,10 @@ kimi mcp add --transport stdio chrome-devtools -- npx chrome-devtools-mcp@latest
 
 ![kimi-code-cli-acp-open-source-agent 슬라이드 1](/assets/images/kimi-code-cli-acp-open-source-agent-slide-01.webp)
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/kimi-code-cli-acp-open-source-agent/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## Agent Client Protocol, 여기가 진짜다
 
 Agent Client Protocol(ACP)은 Zed 에디터 팀이 만든 개방 표준으로, Apache 라이선스이며 JSON-RPC 2.0을 stdio 위에서 주고받습니다. 에디터가 에이전트를 자식 프로세스로 띄우고 표준 입출력으로 통신하는 방식이라, 전송 메커니즘은 언어 서버 프로토콜(LSP)과 동일합니다.
@@ -419,6 +426,9 @@ macOS는 `brew install kimi-code`, 윈도우는 파워셸 스크립트도 제공
 
 그럼에도 개방 표준 위에서 에이전트와 에디터가 느슨하게 결합되는 방향은 분명한 흐름입니다. 특정 벤더 CLI에 종속되지 않고 모델과 에디터를 각각 갈아 끼울 수 있는 세계가 개발자에게 더 유리하며, Kimi Code CLI는 그 세계를 앞당기는 조각 중 하나입니다.
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/kimi-code-cli-acp-open-source-agent/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 출처
 

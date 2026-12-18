@@ -1,6 +1,6 @@
 ---
-title: "Letting Models Manage Their Own Context: 컨텍스트 정리 권한을 모델에게 넘기면 32K에서 점수가 3배가 됩니다"
-seo_title: "Letting Models Manage Their Own Context: 컨텍스트 정리 권한을 모델에게 넘기면 32K에서 점수가 3배가 됩니다"
+title: "Letting Models Manage Their Own Context: 컨텍스트 정리 권한을 모델에게 넘기면 32K 점수가 3배"
+seo_title: "Letting Models Manage Their Own Context: 컨텍스트 정리 권한을 모델에게 넘기면 32K 점수가 3배"
 seo_description: "NVIDIA의 포지션 리포트 arXiv 2611.34147은 에이전트 컨텍스트 정리 결정을 하네스가 아니라 모델 스스로 내려게 하는 공동 설계(코디자인)를 네 개 모델(GPT-6.1 Sol, Kimi K3, DeepSeek V4 Pro, Claude Opus 5.5)로 통제 실험합니다. GPT-6.1 Sol의 OfficeQA Pro v2 32K 예산 점수는 하네스 구동 21%에서 모델 구동 56%로 오르고, 서빙 쪽 서픽스 KV 캐시 재사용은 정확도 변화 없이 요청당 프리필 연산 4~15%를 줄입니다. 모델별 정리 습관(사용률 4~53%, 압축비 1.5~3.7배)과 타이밍 가이던스 효과(85% 사용 시점 지시)까지 실측한 수치와 한계, ThakiCloud 서빙·에이전트 플랫폼 적용 지점을 정리합니다."
 excerpt: "에이전트 컨텍스트 정리는 그동안 하네스의 접착 코드였습니다. NVIDIA는 그 결정을 모델에게 넘기고, 서빙 쪽은 편집 후에도 안 바뀐 서픽스 KV를 재사용하는 공동 설계를 네 개 모델로 실험했습니다. GPT-6.1 Sol의 32K 예산 점수가 21%에서 56%로 오르고, 요청당 프리필 연산이 정확도 변화 없이 4~15% 줄었습니다. 추가 학습 없이 나온 수치이며, 학습 쪽은 이 논문의 오픈 방향입니다."
 date: 2026-11-28
@@ -18,11 +18,14 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/letting-models-mana
 categories: [research]
 author_profile: true
 toc: true
+audiobook: "https://drive.google.com/file/d/1KXi_9c6BCVaMwQml-1o-VyQ6x4NhJXFq/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
 ![타이틀 카드: 모델이 컨텍스트를 스스로 정리합니다](/assets/images/letting-models-manage-own-context-fig-title.webp)
 
-장기·다중 작업 에이전트를 GPU 클러스터에서 돌리면서 서빙 플랫폼을 운영하는 엔지니어, 혹은 에이전트 하네스를 유지보수하면서 컨텍스트를 누가 정리할지 결정해야 하는 분을 위한 글입니다. 에이전트 컨텍스트는 자꾸만 커지는 파일입니다. 정리를 안 하면 예산에 부딪혀 잘립니다. 정리를 하면 서빙 쪽에서 다시 읽는 데 비용이 듭니다. 이 글은 그 비용의 소유권을 어디에 두느냐를 다룹니다.
+에이전트 컨텍스트는 자꾸만 커지는 파일입니다. 정리를 안 하면 예산에 부딪혀 잘립니다. 정리를 하면 서빙 쪽에서 다시 읽는 데 비용이 듭니다. 이 글은 그 비용의 소유권을 어디에 두느냐를 다룹니다.
 
 핵심 결론을 먼저 씁니다. NVIDIA의 포지션 리포트 Letting Models Manage Their Own Context: Where We Stand(arXiv 2611.34147, 2026-11-25 제출)는 컨텍스트 정리 결정을 모델 스스로 내리게 하는 통제 실험입니다. 헤드라인 수치는 둘입니다. GPT-6.1 Sol의 OfficeQA Pro v2 32K 예산 점수가 하네스 구동 21%에서 모델 구동 56%로 오른 것, 그리고 서빙 쪽 서픽스 KV 캐시 재사용이 정확도 변화 없이 요청당 프리필 연산을 4~15% 줄인 것입니다.
 
@@ -37,6 +40,10 @@ toc: true
 이 논문의 방식은 사무원(모델)에게 찢고 라벨을 붙이는 도구(collapse)를 주는 것입니다. 모델이 어느 서류 뭉치를 한 장짜리 요약으로 바꿀지, 라벨은 뭐로 붙일지 스스로 결정합니다. 나중에 필요하면 라벨로 원본을 다시 꺼내 볼 수 있습니다. 그리고 서버 쪽은 실제로 바뀐 페이지만 다시 읽습니다(서픽스 KV 재사용).
 
 즉 이 논문은 사무원에게 서류 찢는 기계의 키를 주면 어떤 일이 일어나는지에 대한 통제 실험이고, 언제 찢을지도 가르쳐 주는 실험입니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/letting-models-manage-own-context/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## "컨텍스트 정리"는 그동안 하네스의 접착 코드였습니다
 
@@ -69,6 +76,8 @@ flowchart TB
     H -.->|"원본 재호출"| E
 ```
 
+![letting-models-manage-own-context 슬라이드 1](/assets/images/letting-models-manage-own-context-slide-01.webp)
+
 ## 추가 학습 없이, GPT-6.1 Sol이 21에서 56으로 갑니다
 
 벤치는 OfficeQA Pro v2, 문서 기반 질의응답 90문제입니다. 컨텍스트 예산은 8K에서 512K까지 하드 리밋으로 고정하고, 넘어가면 폴백이 가장 오래된 이벤트를 버립니다. 실패 3회를 틀린 것으로 칩니다.
@@ -97,6 +106,8 @@ flowchart TB
 
 지시를 안 준 경우에는 128K 이상에서 Kimi와 DeepSeek가 하네스 베이스라인보다 약 8점 낮습니다. GPT와 Opus는 그런 변화가 없습니다. 즉 중간급 모델에서는 가이던스가 편의 기능이 아니라 정확도의 일부입니다.
 
+![letting-models-manage-own-context 슬라이드 2](/assets/images/letting-models-manage-own-context-slide-02.webp)
+
 ## 서빙 쪽은 더 쌉니다: 요청당 프리필 연산 4~15% 절감
 
 서픽스 KV 재사용 프로토타입은 Qwen3.6-27B 모델, SGLang 엔진, 32K 컨텍스트 조건에서 MLE-bench Lite, OfficeQA Pro, DeepSWE 세 벤치로 측정했습니다. 결과는 기존 프리픽스 캐싱 대비 요청당 프리필 연산 4~15% 절감입니다. 정확도의 측정 가능한 변화는 없습니다.
@@ -105,11 +116,15 @@ flowchart TB
 
 두 경계를 함께 읽어야 합니다. 이것은 프리필 연산 수치이고, 엔드투엔드 지연이나 비용 수치는 아닙니다. 또한 한 모델, 한 엔진, 세 벤치 조건이라 일반화 범위는 다음 단계의 문제입니다.
 
+![letting-models-manage-own-context 슬라이드 3](/assets/images/letting-models-manage-own-context-slide-03.webp)
+
 ## ThakiCloud는 여기에서 가져갑니다
 
 ThakiCloud의 ai-platform 서빙 계층(K8s와 Kueue 위에서 vLLM·SGLang을 돌리는 Metis)은 서픽스 재사용 수치와 직접 연결됩니다. 편집 후 서픽스가 남는 조건이 성립하는 것이 바로 에이전트 워크로드입니다. 컨텍스트를 많이 편집할수록 서빙 쪽 이득이 커집니다. 공유 GPU 클러스터에서 프리필 연산은 GPU-시간 청구서를 움직이는 항입니다. 4~15% 절감이 Metis 서빙 스택에서 재현되는지는 측정할 가치가 있는 질문입니다.
 
 Paxis 쪽에서는 컨텍스트 예산이 일급 정책 리소스가 됩니다. Paxis는 Skills·Tools·Policies·Audit Logs를 일급 리소스로 다루고 있고, 이 논문의 collapse 타이밍 가이던스와 사용량 신호는 컨텍스트 정책의 제어면입니다. Paxis 오케스트레이션에서 각 에이전트에 컨텍스트 압력 신호를 주고, 정리 결정(무엇을, 언제, 왜)을 감사 로그에 기록하는 것은 기존 정책 게이트의 확장입니다. 모델별 사용률 4~53%라는 숫자는, 어떤 모델에 정리 도구를 맡길지 결정할 때의 참고 값입니다.
+
+![letting-models-manage-own-context 슬라이드 4](/assets/images/letting-models-manage-own-context-slide-04.webp)
 
 ## 적용 전에 볼 네 가지
 
@@ -121,6 +136,8 @@ Paxis 쪽에서는 컨텍스트 예산이 일급 정책 리소스가 됩니다. 
 
 넷째, 엔진 경계입니다. KV 재사용 프로토타입은 Qwen3.6-27B와 SGLang, 프리필 연산 측정뿐입니다. 다른 엔진으로의 이식은 측정되지 않았습니다.
 
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/letting-models-manage-own-context/nlm-infographic-2.webp)
+
 ## 끝으로
 
 컨텍스트 정리 결정이 하네스의 접착 코드에서 모델의 도구가 되고, 편집될 때마다 무효화되던 KV 캐시가 부분적으로 재사용 가능해집니다. 두 공동 설계가 각각 21에서 56, 4에서 15%를 측정했습니다.
@@ -128,6 +145,16 @@ Paxis 쪽에서는 컨텍스트 예산이 일급 정책 리소스가 됩니다. 
 하네스 유지보너라면 첫 실험은 구현이 아니라 측정입니다. 돌리고 있는 모델이 collapse 도구를 실제로 쓰는 비율을 알아야 합니다. 사용률은 만들기에 앞서 알아야 할 숫자입니다. 서빙 플랫폼 엔지니어라면 내 워크로드에서 편집 후 서픽스가 얼마나 남는지 측정해 보세요. 그것은 프리필 비용을 그대로 보여주는 항입니다.
 
 문서 캐비닛은 여전히 사무원 것이었습니다. 이 논문이 보여 준 것은, 서류 찢는 기계의 키를 사무원에게 주는 것이 이익이었고, 언제 찢을지 가르치면 더 이익이었던 것입니다. 다음 단계는 그 키를 쥐는 모델을 학습하는 것이고, 논문은 그것을 오픈 방향으로 두었습니다.
+
+
+
+
+
+
+
+
+<!-- nlm-visual -->
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 출처
 

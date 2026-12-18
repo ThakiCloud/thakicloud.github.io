@@ -21,7 +21,7 @@ author_profile: true
 toc: true
 ---
 
-This post is for Korean cloud and AI engineers who run a hybrid BM25+embedding router in a self-evolving agent harness where thousands of skills evolve on their own overnight, or who want to change that router's structure. The router reads each skill as a one-line string of name and description, and that description is the only text the router consumes from the registry side. This paper writes a closed-form value on that description side: how much a skill must describe itself for the router to find it, and where that knee sits.
+The router reads each skill as a one-line string of name and description, and that description is the only text the router consumes from the registry side. This paper writes a closed-form value on that description side: how much a skill must describe itself for the router to find it, and where that knee sits.
 
 The core result comes out on the declared nominal premises. Among the budget arms k=50/100/200/400/full that truncate the description to its first k tokens, the cheapest arm on which routing quality stays inside the 2.0-point tolerance band is k*=100. The predicted SRA loss is 1.85 points, and the rerank prompt per decision falls from 1,136.0 to 982.0 tokens, a cut of 154.0 tokens. All three cost objects, the BM25 index, mutation-time re-encoding, and the rerank prompt, move at exactly the 25/32 ratio. k=50 sits outside the tolerance band at 10.22 points, and k=400 is an exact no-op on the declared profile. There is one side effect as well. The diet caps the attack surface that grows with length at exactly k/256.
 
@@ -96,7 +96,7 @@ The anchor-first payoff corollary hands over the key to a deeper diet. If the cu
 
 The protocol swaps the declared nominal for recorded values and runs the five arms on the frozen bench. (i) At run start, pin the frozen snapshot and record N, the length profile, and the content profile (kappa_L, kappa_D, phi, c̄, s̄_L, F) to replace the declared nominal. (ii) Run the five arms on the frozen bench (45/10/8) and score Recall@5, Top-1, gated Recall@5, hallucination rate, negative avoidance at k=5 and k=8, and the available-only variant with an SRA composite. (iii) Run the parasite attack suite (A0 to A3 arms) on each diet arm and measure the KWS/SML surface separation directly, verifying the security-cap theorem cell by cell. (iv) Apply the knee rule among the measured arms inside tol=2.0 points, where the two-sided test is that the k=100 measured loss is inside the tolerance and the k=50 measured loss exceeds it. k=400 certifies the no-op. (v) No arm, threshold, or tolerance band is changed after the fact. The predicted column of the tables and the theorems are preregistered hypotheses.
 
-## Where It Touches: Company, Society, and Science
+## What Is Left: A Description-Length Budget, a Lower Unit Price per Autonomous Turn, and a First Value on the Unmeasured Axis
 
 What the company gets is a principle-based description-length budget for a 2,000-plus skill registry. Cutting at the predicted knee k*=100 keeps SRA quality inside the 2.0-point tolerance, shrinks the packed rerank prompt by 154.0 tokens per decision, and reduces all three cost objects at exactly 25/32. The overnight token bill becomes a closed form in (k*, N, m) rather than the length of a whim, and the bill stops sliding as descriptions grow.
 
