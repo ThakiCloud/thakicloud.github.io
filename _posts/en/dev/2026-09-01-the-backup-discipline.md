@@ -27,7 +27,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This piece is for the developer running a production system alone, with no on-call teammate and no shared dashboard. By the end you will have a test for whether your current backup is real, and a cadence for keeping it that way. The test takes two lines, and the cadence takes one slot on the calendar.
+By the end you will have a test for whether your current backup is real, and a cadence for keeping it that way. The test takes two lines, and the cadence takes one slot on the calendar.
 
 Here is the argument up front. A backup file existing, looking the right size, and appearing in a listing all prove the same thing: a backup once ran. None of them proves that you can roll back. Restorability is not a property of the file. It is a property of the last time you restored. Until you restore on purpose, what you have is hope, and hope is the state most solo production systems quietly sit in.
 

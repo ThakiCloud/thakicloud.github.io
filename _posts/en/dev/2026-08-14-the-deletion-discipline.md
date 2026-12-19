@@ -28,7 +28,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-Every engineering org has a well-worn path for shipping something new: a design doc, a review, tests, a deploy pipeline. New hires learn it in week one. Almost no org has an equally well-worn path for removing something old. This piece is for engineers and team leads who have watched a codebase grow in only one direction for years and want to know why. The short answer is that deletion fails not for lack of ability but for lack of a decision procedure, and the fix is to replace judgment calls with a fixed evidence grade and a fixed order of operations.
+Every engineering org has a well-worn path for shipping something new: a design doc, a review, tests, a deploy pipeline. New hires learn it in week one. Almost no org has an equally well-worn path for removing something old. The short answer is that deletion fails not for lack of ability but for lack of a decision procedure, and the fix is to replace judgment calls with a fixed evidence grade and a fixed order of operations.
 
 Here is the argument in full before the details: teams do not fail to delete code because the code is hard to remove. They fail because nobody has agreed on what counts as proof that something is safe to remove, and nobody has agreed on what order to remove things in. Fix the evidence question with a small graded scale, fix the ordering question by always deferring the irreversible steps to the end, and deprecation stops being a debate and becomes a checklist. Boring is the goal.
 

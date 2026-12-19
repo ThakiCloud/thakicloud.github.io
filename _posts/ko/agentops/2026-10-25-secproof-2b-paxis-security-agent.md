@@ -23,11 +23,14 @@ tags:
 categories:
   - agentops
 canonical_url: "https://thakicloud.com/tech-blog/ko/agentops/secproof-2b-paxis-security-agent/"
+audiobook: "https://drive.google.com/file/d/17bWk_F37aLO89Abv8eT15czBWdAM5bEn/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
 ![SecProof 2B·4B·8B·27B 봉인 평가와 Paxis 보안 분석 모델 선택 타이틀 카드. 4B와 27B 게이트 8개 모두 통과](/assets/images/secproof-2b-paxis-security-agent-fig-title.webp)
 
-에이전트가 도구를 부르는 코드에는 사람이 놓치기 쉬운 경계가 많습니다. 승인 토큰이 한 번 쓰이고 버려지는지, 검색 결과가 다른 테넌트의 문서를 섞어 오지 않는지, 비밀값이 응답에 새지 않는지 같은 것들입니다. 이런 검토에 언어 모델을 붙이려는 개발팀과 보안팀을 위한 글입니다.
+에이전트가 도구를 부르는 코드에는 사람이 놓치기 쉬운 경계가 많습니다. 승인 토큰이 한 번 쓰이고 버려지는지, 검색 결과가 다른 테넌트의 문서를 섞어 오지 않는지, 비밀값이 응답에 새지 않는지 같은 것들입니다.
 
 우리가 만든 코드 보안 판단 모델 SecProof 네 가지를 학습에 쓰지 않은 문제로 한 번씩 시험했습니다. 4B와 27B는 미리 정한 게이트 8개를 모두 넘었고 2B와 8B는 하나씩 넘지 못했습니다. 이 결과와 작은 Paxis 시험을 근거로, 사내 개발 환경에서 Paxis 보안 분석 도구의 기본 모델을 4B로 하기로 정했습니다.
 
@@ -47,6 +50,10 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/agentops/secproof-2b-paxis-s
 공항 보안 검색대를 떠올리면 쉽습니다. SecProof는 X선 화면을 읽는 판독 요원입니다. 화면을 보고 "이 가방은 열어 봐야 합니다", "문제없습니다"를 말하고 어느 칸을 봤는지도 짚어 줍니다. 그런데 판독 요원이 "문제없다"고 해도 가방이 바로 비행기에 실리지는 않습니다. 의심스러우면 직원이 가방을 직접 열어 보고(샌드박스 테스트), 통과시킬지는 검색대 규정과 책임자가 정합니다(Paxis 정책과 사람 승인).
 
 이번 평가는 판독 요원을 처음 보는 종류의 가방으로 시험한 것과 같습니다. 다만 시험 가방도 같은 공장에서 만든 모형이라, 실제 공항의 진짜 가방에서도 같은 성적이 나온다는 보장은 없습니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/secproof-2b-paxis-security-agent/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 이름 붙은 12개 경계만 보고, "안전함"이라고는 답하지 않습니다
 
@@ -97,6 +104,8 @@ SecProof는 SQL 인젝션이나 일반 CVE를 찾는 도구가 아닙니다. 작
 
 4B와 27B는 게이트 8개를 모두 넘었습니다. 봉인과 DEV 지표 거의 전부에서 천장에 닿아 있어서, 이 시험으로는 둘의 차이를 가릴 수 없습니다. 27B 카드도 둘 중 하나는 여러분의 코드로 고르라고 적고 있습니다. 27B는 DEV에서도 체크포인트 6개 중 5개가 만점이라, 미리 정한 "동점이면 이른 step" 규칙으로 step 300을 골랐습니다. 통과는 합성 코드에서 미리 정한 수치 기준을 넘었다는 뜻일 뿐입니다.
 
+![secproof-2b-paxis-security-agent 슬라이드 1](/assets/images/secproof-2b-paxis-security-agent-slide-01.webp)
+
 ## Paxis에서 써 보니 2B는 취약점을 놓쳤고, 세 모델 모두 과하게 확정했습니다
 
 평가 점수와 별개로, Paxis의 보안 분석 도구에 Preview 세 모델을 똑같은 조건으로 붙여 봤습니다. 같은 입력, 같은 프롬프트, 같은 Docker 샌드박스(네트워크 차단), 같은 판정 대조표를 쓰고 모델당 세 번씩 돌렸습니다. 세 번의 판정은 모두 같았습니다. 27B는 이 시험에 들어가지 않았습니다.
@@ -112,7 +121,7 @@ SecProof는 SQL 인젝션이나 일반 CVE를 찾는 도구가 아닙니다. 작
 
 두 번째 사례는 세 모델 모두 틀렸습니다. 판단에 필요한 파일이 없는데도 `confirmed`라고 답했습니다. 테스트를 돌릴 수 없는 상황이라 Paxis는 "모델 판단만 있고 검증되지 않음"에서 멈췄고 어떤 경로도 "안전하다"로 끝나지 않았습니다. 4B도 이 약점을 그대로 갖고 있으므로, 이 처리와 코드 변경 승인 절차는 기본 모델이 무엇이든 그대로 둡니다. 이 사례에서 27B가 어떻게 답하는지는 아직 보고된 결과가 없습니다.
 
-이 글의 이전 판에는 Preview 세 모델의 호출 지연 대략값도 있었습니다. 세 모델이 GPU 한 장을 나눠 쓰는 상태에서 잰 값이고 다시 잴 수 있을 만큼 조건을 남기지 않았으며 어느 모델 카드에도 지연 수치가 없어서 뺐습니다. 지연 시간은 실제로 쓸 하드웨어에서 재십시오.
+![secproof-2b-paxis-security-agent 슬라이드 2](/assets/images/secproof-2b-paxis-security-agent-slide-02.webp)
 
 ## 카드와 같은 결과를 내려면 세 가지를 지키십시오
 
@@ -133,6 +142,8 @@ python inference.py examples/t1_rag_tenant_isolation.json
 3. JSON을 고치지 않습니다. 카드는 스키마가 깨진 출력을 오답으로 채점하고 생성 뒤에 키를 고치지 않습니다.
 
 같이 들어 있는 예제는 사람이 직접 쓴 저장소이고, 검색이 tenant 인자를 무시합니다. 기대하는 답은 `app/search.py:10`을 근거로 한 `confirmed`입니다. 카드의 공개 전 확인에서 4B, 8B, 27B는 이 답을 냈고 2B는 `rejected`라고 답했습니다. 모델을 올린 직후의 스모크 테스트로 쓰고, 여러분 코드에서 잘 동작한다는 증거로 읽지는 마십시오.
+
+![secproof-2b-paxis-security-agent 슬라이드 3](/assets/images/secproof-2b-paxis-security-agent-slide-03.webp)
 
 ## SecProof는 Paxis 보안 분석 여섯 단계 중 한 단계입니다
 
@@ -171,6 +182,8 @@ flowchart LR
 
 더 넓은 배경은 [에이전트 통제 평면 글](https://www.thakicloud.com/tech-blog/ko/agentops/enterprise-agents-need-control-plane/)과 [Paxis 문서](https://docs.thakicloud.com/ko/paxis/)에 있습니다.
 
+![secproof-2b-paxis-security-agent 슬라이드 4](/assets/images/secproof-2b-paxis-security-agent-slide-04.webp)
+
 ## 이 숫자를 믿으면 안 되는 다섯 가지
 
 - **봉인 평가도 합성 코드입니다.** 학습에 없던 template family를 썼지만 생성기는 같습니다. 4B와 27B의 통과는 미리 정한 수치 기준을 넘었다는 뜻이고 실제 기업 코드에서 어떤 성능을 내는지, 운영에서 안전한지는 보여 주지 않습니다.
@@ -200,3 +213,7 @@ SecProof 4종 가운데 4B와 27B는 학습에 없던 템플릿에서 미리 정
 - **2026-11-01:** 다시 잴 수 있는 측정 조건이 없고 어느 모델 카드에도 없는 호출 지연 수치를 뺐습니다.
 - **2026-11-01:** 2B에서 4B로의 기본 모델 변경을, 완료를 아직 보고하지 않은 사내 개발 환경 결정으로 고쳐 적었습니다. 끝난 일, 계획한 일, 하지 않은 일을 Metis까지 포함해 나눴습니다.
 - **2026-11-01:** 27B가 Paxis 시험에 들어가지 않았다는 점, 8B의 기반 모델 계열이 다르다는 점, 2B·8B Preview가 넘지 못한 게이트, 쓰는 법, 데이터와 라이선스 내용을 더했습니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/secproof-2b-paxis-security-agent/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*

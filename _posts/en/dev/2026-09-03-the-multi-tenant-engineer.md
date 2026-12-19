@@ -25,7 +25,7 @@ ebook_title: "The Multi-Tenant Engineer"
 ebook_pages: 36
 ---
 
-This piece is for the solo developer who has just taken on a second customer, or is about to. By the end you will have the principle for keeping one customer's data from leaking into another's: the boundary lives in the structure of the system, not in the memory of the person writing queries. The principle has three parts. Where the boundary sits, who enforces it, and how you make forgetting it hard.
+By the end you will have the principle for keeping one customer's data from leaking into another's: the boundary lives in the structure of the system, not in the memory of the person writing queries. The principle has three parts. Where the boundary sits, who enforces it, and how you make forgetting it hard.
 
 Here is the conclusion up front. Most multi-tenant incidents are not attacks. They begin in ordinary Friday-evening deploys: a query that forgot one WHERE clause, a cache key with no tenant, a nightly job that emails every user in the system. So the real goal of multi-tenant design is not performance. It is making that class of mistake structurally hard.
 
