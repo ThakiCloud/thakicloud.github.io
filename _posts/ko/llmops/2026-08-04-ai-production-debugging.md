@@ -23,11 +23,14 @@ header:
 ebook: /assets/ebooks/ai-production-debugging.pdf
 ebook_title: "AI 프로덕션 디버깅"
 ebook_pages: 23
+audiobook: "https://drive.google.com/file/d/1vO_n_bfu-4-A-m_pv1gyL5F2EEm0OR_y/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
 ![AI 프로덕션 디버깅]({{ '/assets/images/ai-production-debugging-hero.webp' | relative_url }})
 
-AI 기능에서 장애가 터졌는데 스택트레이스가 없는 상황을 겪어본 엔지니어를 위한 글입니다. 같은 입력을 다시 넣어도 재현되지 않고, 에러 로그는 깨끗한데 사용자 불만은 쌓이는 경험을 해보셨다면 이 글이 도움이 될 겁니다. 재현되지 않는 실패를 붙잡는 방법, 원인을 입력 분포와 모델 변경과 코드 변경 세 갈래로 좁혀가는 순서, 조용히 나빠지는 품질을 사고 조사 과정에서 알아채는 법, 그리고 롤백을 결정하는 기준을 다룹니다.
+AI 기능에서 장애가 터졌는데 스택트레이스가 없는 상황을 겪어보셨다면, 같은 입력을 다시 넣어도 재현되지 않고 에러 로그는 깨끗한데 사용자 불만은 쌓이는 그 상황에서 쓸 기준이 필요합니다. 재현되지 않는 실패를 붙잡는 방법, 원인을 입력 분포와 모델 변경과 코드 변경 세 갈래로 좁혀가는 순서, 조용히 나빠지는 품질을 사고 조사 과정에서 알아채는 법, 롤백을 결정하는 기준까지 네 가지입니다.
 
 ![재현되지 않는 AI 장애, 무엇부터 의심해야 할까요 개념을 형상화한 이미지](/assets/images/ai-production-debugging-hero.webp)
 *글의 핵심 개념을 형상화했습니다.*
@@ -63,6 +66,10 @@ def capture_failure_snapshot(request_id, prompt, raw_response, metadata):
 여러 턴이 이어지는 대화형 기능이라면 문제는 더 커집니다. 실패는 세 번째 턴에서 나타났는데 원인은 첫 번째 턴에서 잘못 붙은 문맥일 수 있습니다. 스냅샷을 요청 단위가 아니라 세션 단위로 묶어 두지 않으면, 실패한 턴만 따로 들여다봐서는 아무것도 보이지 않습니다. 세션 전체를 순서대로 복원할 수 있어야 그 대화가 어디서 궤도를 이탈했는지 짚을 수 있습니다. API로 제공되는 모델을 쓰는 경우에는 이 문제가 한 겹 더 있습니다. 제공사가 공지 없이 내부 가중치나 시스템 프롬프트를 조정하는 일이 드물지 않기 때문에, 응답 헤더에 모델 버전 식별자가 실려 온다면 그것도 스냅샷에 함께 남겨 둬야 합니다. 그렇지 않으면 몇 주 뒤에 "그날 어떤 모델이 응답했는지" 자체를 알 방법이 없어집니다.
 
 ![ai-production-debugging 슬라이드 1](/assets/images/ai-production-debugging-slide-01.webp)
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/ai-production-debugging/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 세 용의자를 순서대로 심문합니다
 
@@ -173,6 +180,9 @@ def should_rollback(time_overlap, impact_per_hour, rollback_cost_min, elapsed_mi
 - [Defeating Nondeterminism in LLM Inference (Thinking Machines Lab)](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)
 - [How Is ChatGPT's Behavior Changing over Time? (arXiv:2307.09009)](https://arxiv.org/abs/2307.09009)
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/ai-production-debugging/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 챕터 삽화
 ![1장 삽화](/assets/images/books/ai-production-debugging/ch01.webp)

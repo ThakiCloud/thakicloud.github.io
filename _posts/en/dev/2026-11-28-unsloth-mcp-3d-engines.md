@@ -23,7 +23,7 @@ toc: true
 
 ![Abstract: a luminous AI core connected to three 3D tool silhouettes](/assets/images/unsloth-mcp-3d-engines-hero.webp)
 
-This post is for developers who want a local model on a PC to drive creative tools like Blender, Unity, and Unreal Engine directly, and for platform engineers who build the bridges between agents and desktop tools.
+This speaks to developers who want a local model on a PC to drive creative tools like Blender, Unity, and Unreal Engine directly, and to platform engineers who build the bridges between agents and desktop tools.
 
 The headline up front: Unsloth has connected the three 3D engines to local models over a single MCP (Model Context Protocol) port standard, and the recommended model, Inkling 2 Mini, is a 26.4B-parameter MoE (5.4B effective active) that runs in 16GB of memory. The barrier to a local agent driving a 3D engine directly was never model size. It was the tool-port standard. This post covers how that port opens, per engine.
 

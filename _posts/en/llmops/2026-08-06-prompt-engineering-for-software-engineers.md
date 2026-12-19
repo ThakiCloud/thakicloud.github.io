@@ -28,7 +28,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This piece is written for software engineers who already know how to design a function around a contract. By the end, you will have a concrete way to treat a prompt as a typed function rather than a piece of freeform writing you keep tweaking until it feels right.
+If you already know how to design a function around a contract, you get a concrete way to treat a prompt as a typed function rather than a piece of freeform writing you keep tweaking until it feels right.
 
 The core claim is simple. What separates prompt engineering projects that keep breaking from projects that hold up under real traffic is not model quality. It is whether a contract exists at all. Without three layers of discipline applied to the prompt itself, an input contract, an output contract, and a change-history contract, even the strongest model will wobble once it hits production.
 
@@ -119,8 +119,8 @@ For deeper worked examples and the full code, the companion ebook is available i
 
 ## References
 
-- [Language Models are Few-Shot Learners (Brown et al., 2020) — the original few-shot / in-context learning paper](https://arxiv.org/abs/2005.14165)
-- [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (Wei et al., 2022) — the original chain-of-thought prompting paper](https://arxiv.org/abs/2201.11903)
+- [Language Models are Few-Shot Learners (Brown et al., 2020): the original few-shot / in-context learning paper](https://arxiv.org/abs/2005.14165)
+- [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (Wei et al., 2022): the original chain-of-thought prompting paper](https://arxiv.org/abs/2201.11903)
 
 <!-- nlm-visual -->
 ![Key-concept summary infographic 2](/assets/images/posts/news/prompt-engineering-for-software-engineers/en/nlm-infographic-2.webp)

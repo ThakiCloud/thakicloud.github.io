@@ -23,7 +23,7 @@ toc: true
 
 ![타이틀 카드: 로컬 모델, 3D 엔진을 조종합니다](/assets/images/unsloth-mcp-3d-engines-fig-title.webp)
 
-노트북에 로컬 모델을 돌려 Blender나 Unity, Unreal Engine 같은 크리에이티브 도구를 직접 조종해 보고 싶은 개발자, 혹은 에이전트와 데스크톱 도구 사이의 다리를 만드는 플랫폼 엔지니어를 위한 글입니다.
+노트북에 로컬 모델을 돌려 Blender나 Unity, Unreal Engine 같은 크리에이티브 도구를 직접 조종해 보고 싶은 개발자, 혹은 에이전트와 데스크톱 도구 사이의 다리를 만드는 플랫폼 엔지니어에게 맞는 이야기입니다.
 
 핵심 결론을 먼저 씁니다. Unsloth가 세 3D 엔진을 로컬 모델에 MCP(Model Context Protocol) 포트 하나로 연결했고, 추천 모델 Inkling 2 Mini는 26.4B 파라미터 MoE(유효 활성 5.4B)로 16GB 메모리에서 구동됩니다. 로컬 에이전트가 3D 엔진을 직접 다룰 수 있는 장벽은 모델 크기가 아니라, 도구 포트 표준이었습니다. 이 글은 그 포트가 어떻게 열리는지 세 엔진별로 씁니다.
 
@@ -36,6 +36,8 @@ toc: true
 새 방식은 모든 엔진이 같은 표준 콘센트(MCP 서버)를 꽂는 것입니다. Blender는 포트 9876, Unity는 8080, Unreal Engine은 8000. 도구 호출 플러그(모델)가 있으면 어떤 콘센트든 꽂을 수 있습니다.
 
 이 글은 3D 엔진이 표준 콘센트 세계에 들어온 이야기이고, 그 엔진을 조종하는 로컬 모델이 노트북에 들어오는 이야기를 함께 씁니다.
+
+![unsloth-mcp-3d-engines 슬라이드 1](/assets/images/unsloth-mcp-3d-engines-slide-01.webp)
 
 ## 3D 엔진이 MCP 세계에 들어옵니다
 
@@ -71,6 +73,8 @@ flowchart TB
     G --> A
 ```
 
+![unsloth-mcp-3d-engines 슬라이드 2](/assets/images/unsloth-mcp-3d-engines-slide-02.webp)
+
 ## Inkling 2 Mini: 16GB 메모리의 에이전트
 
 Inkling 2 Mini는 Thinking Machines Lab이 만든 모델입니다. 총 26.4B 파라미터의 스파스 MoE로, 네이티브 활성은 3.4B, 중간 12개 레이어를 3번 돌리는 루프 구조로 토큰당 유효 활성 5.4B입니다. 컨텍스트는 최대 1M 토큰, 라이선스는 Apache 2.0, 공개는 2026년 11월 20일입니다. 멀티모달 자율 회귀 루프 트랜스포머 구조이고, 전문가 128개 중 8개를 활성화합니다.
@@ -103,6 +107,8 @@ Inkling 2 Mini는 Thinking Machines Lab이 만든 모델입니다. 총 26.4B 파
 
 넷째, 권한 표면입니다. 도구가 앱 안에서 실행된다는 것은 모델이 씬을 직접 조작할 수 있다는 뜻입니다. 파괴적 작업도 가능합니다. 언두 규율과 프로젝트 격리는 하네스 쪽 책임입니다.
 
+![unsloth-mcp-3d-engines 슬라이드 3](/assets/images/unsloth-mcp-3d-engines-slide-03.webp)
+
 ## Paxis의 MCP 커넥터는 여기서 시작합니다
 
 이 글의 데스크톱 MCP는 같은 머신, 오너만 쓰는 형태입니다. ThakiCloud의 Paxis(Agent-Native Cloud)는 MCP를 관리형 커넥터로 다룹니다. OAuth 자동 재연결, 도구 호출마다 정책 게이트와 감사 로그, 격리 샌드박스 실행.
@@ -124,6 +130,15 @@ Inkling 2 Mini는 Thinking Machines Lab이 만든 모델입니다. 총 26.4B 파
 플랫폼 쪽 독자라면, 에이전트와 도구의 다리를 평가할 때 하나의 축을 더 두면 좋겠습니다. 그 도구의 표면이 얼마나 이미 MCP로 표준화되어 있는지. 이 글의 3D 엔진은 표준 포트의 범위가 크리에이티브 도구까지 닿아 왔다는 하나의 사례입니다.
 
 장벽은 포트 표준이었고, 모델 크기가 아니었습니다. 이 글은 그 결론을 회수합니다.
+
+
+
+
+
+
+
+
+![unsloth-mcp-3d-engines 슬라이드 4](/assets/images/unsloth-mcp-3d-engines-slide-04.webp)
 
 ## 출처
 

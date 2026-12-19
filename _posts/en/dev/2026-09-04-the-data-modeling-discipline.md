@@ -28,7 +28,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This post is for the developer building and running a product alone, with no database admin and no on-call teammate. By the end you will have a habit that tells you, before you write a line of code, whether a feature is cheap or expensive. The conclusion first: a feature's real cost is not settled when you implement it. It is settled the day you decide the shape of your data.
+Building and running a product alone, with no database admin and no on-call teammate, leaves you one habit to carry: reading whether a feature is cheap or expensive before you write a line of code. The conclusion first: a feature's real cost is not settled when you implement it. It is settled the day you decide the shape of your data.
 
 It is Tuesday night. A customer message arrives: we would like our invoices to support multiple currencies. It sounds small at first, one column next to the amount. The amount is one integer column. There is no place for a currency code, no rate at issuance, no tax basis. Every place that reads money has to be touched, and every past row rewritten. By the next morning the small request is a week-long project.
 

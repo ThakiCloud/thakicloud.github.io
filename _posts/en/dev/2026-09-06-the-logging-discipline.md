@@ -23,9 +23,12 @@ canonical_url: "https://thakicloud.com/tech-blog/en/dev/the-logging-discipline/"
 ebook: /assets/ebooks/the-logging-discipline.pdf
 ebook_title: "The Logging Discipline"
 ebook_pages: 32
+audiobook: "https://drive.google.com/file/d/1qdw3q1ws8I1aQhFX1RxiTeaO_6ywUltl/view"
+audiobook_label: "▶ Listen: 5-minute briefing"
+audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This piece is for the developer who runs a production system alone, with no on-call colleague and no support desk open at night. Read it and you will get a single standard for telling whether your logs are evidence or rumor, plus the order in which to fix what fails the standard.
+If you run a production system alone, with no on-call colleague and no support desk open at night, you get two things: a single standard for telling whether your logs are evidence or rumor, and the order in which to fix what fails that standard.
 
 The claim, up front: a log is not a record of what happened. It is an answer you wrote in advance to a question you will ask later. The past remains only as far as the logs kept it, so anything never written down is, at 2 a.m., indistinguishable from something that never happened.
 
