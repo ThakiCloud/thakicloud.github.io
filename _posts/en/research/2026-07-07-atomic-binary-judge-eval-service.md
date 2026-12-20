@@ -22,6 +22,9 @@ categories:
   - research
 lang: en
 canonical_url: "https://thakicloud.com/tech-blog/en/research/atomic-binary-judge-eval-service/"
+audiobook: "https://drive.google.com/file/d/1kG9U8mml4lsW6JZqJ80mraXDEMYASJ_F/view"
+audiobook_label: "▶ Listen: 5-minute briefing"
+audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
 ## Who should read this
@@ -55,9 +58,9 @@ The paper also spells out quantitatively when binary decomposition actually help
 ![Conditions under which criterion decomposition reduces variance]({{ '/assets/images/posts/research/atomic-binary-judge-eval-service/fig3_variance_reduction.webp' | relative_url }})
 *A conceptual diagram visualizing the analytical argument in Section 4.4 of the paper. The variance of the aggregate score decreases roughly in proportion to the per-criterion error variance divided by the number of effectively independent criteria, shown as a relative reduction trend against a baseline of the scalar judge at 1x. These are not experimentally measured figures.*
 
-## What it leaves for the company, society, and science
+## What this opens up for organizations whose data cannot leave
 
-From the company's perspective, this paper consolidates a binary-decomposed judge running on the company's own GPU scheduling infrastructure, a deterministic aggregation gate, and a sampling scheduler that satisfies per-tenant cost and latency caps into one complete design. It elevates an internal discipline that was already in operation into a product surface shared across multiple tenants. Socially, it opens a path for organizations in regulated industries, who could not use frontier API evaluation services because their data cannot leave the premises, to run pre-deployment safety and quality verification on their own hardware continuously, reproducibly, and auditably. That lowers the barrier to entry for trustworthy AI deployment. Scientifically, it establishes a framework for quantifying the relationship between judge reliability and cost when the idea of binary decomposition is combined with calibration, adversarial verification votes, deterministic aggregation, and cost-bounded sampling, and it presents, alongside that framework, a pre-registered protocol for validating that relationship empirically against literature from the past six months.
+Regulated-industry organizations that could not use frontier API evaluation services because their data cannot leave the premises now have a path. They can run pre-deployment safety and quality verification on their own hardware, continuously, reproducibly, and auditably. Evaluation moves from a barrier that raises the entry cost of trustworthy AI deployment into a routine procedure that runs on an on-prem cluster.
 
 ## Limitations
 

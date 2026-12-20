@@ -22,6 +22,9 @@ canonical_url: "https://thakicloud.com/tech-blog/en/research/attested-confidenti
 lang: en
 categories:
   - research
+audiobook: "https://drive.google.com/file/d/1Ag3_OGwfgYniO5sU-R5TyiNL0GwsoWO4/view"
+audiobook_label: "▶ Listen: 5-minute briefing"
+audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
 ## Who Should Read This
@@ -75,13 +78,11 @@ The paper argues its case against five requirements (attestation freshness, prov
 ![Security requirements versus adversary matrix]({{ '/assets/images/posts/research/attested-confidential-sovereign-inference/req-adversary-matrix.webp' | relative_url }})
 *A matrix mapping each of the five ACI requirements to the adversary types it addresses. The scheduler isolation requirement (R4) covers both the co-tenant and operator adversary types. This is a threat-model analysis result, not a measurement.*
 
-## Contribution to Company, Society, and Science
+## Trust the evidence, not the operator
 
-For ThakiCloud, the significance of this research is clear. The Keycloak-based tenant identity, Kueue GPU admission, and ArgoCD GitOps release we already run in production already function as isolation mechanisms. Rather than adding a new isolation layer on top of these existing assets, ACI adds a single cryptographic binding that turns the multi-tenant isolation we already have into evidence a regulator can verify. This connects directly to the security and self-hosting direction targeted by the second-half 2026 release, and to the network-separation and auditability requirements demanded in Korea's public sector and financial industry.
+An organization already running multi-tenant isolation does not need a new isolation layer. Keycloak-based tenant identity, Kueue GPU admission, and ArgoCD GitOps release already function as isolation mechanisms. ACI adds a single cryptographic binding on top that turns the multi-tenant isolation you already have into evidence a regulator can verify. That is where Korea's public sector and financial auditability requirements meet the security and self-hosting direction of the second-half 2026 release.
 
-Socially, the value of this binding lies in lowering the trust barrier. If organizations for which privacy is absolute, such as hospitals, government agencies, and the financial sector, can only use LLMs by "trusting the platform operator," adoption is bound to be slow. The fact that the attestation holds without depending on the operator's honesty substantially lowers that barrier.
-
-Scientifically, the fact that this paper does not claim a new cryptographic technique is itself the basis for an honest contribution. As far as we know, combining GPU TEE remote attestation with signed model provenance verification, enforced per request at multi-tenant scheduler admission time, is a position prior work has not addressed. Existing research has developed attestation and provenance separately, and Kubernetes governance research has operated only at the orchestration and telemetry layer, without being rooted in hardware attestation. ACI is the first to explicitly point to the seam between them.
+The value of this binding is that it lowers the trust barrier. If organizations for which privacy is absolute can only use LLMs by "trusting the platform operator," adoption is bound to be slow. Hospitals, government agencies, and the financial sector are exactly those cases. Attestation that holds without depending on the operator's honesty lowers that barrier substantially.
 
 ## Limitations: What This Paper Acknowledges About Itself
 

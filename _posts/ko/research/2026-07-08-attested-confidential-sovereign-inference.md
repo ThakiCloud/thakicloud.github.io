@@ -37,6 +37,8 @@ audiobook_note: "AI 로컬 합성 오디오북 (Qwen3-TTS)"
 
 이 두 문제는 각각 튼튼한 선행 연구를 갖고 있지만 서로 따로 발전해 왔습니다. NVIDIA Hopper와 Blackwell 세대의 GPU TEE는 하드웨어 신뢰 루트와 원격 증명을 제공해 첫 번째 주장을 뒷받침할 수 있고, 모델 프로버넌스와 공급망 증명에 관한 연구는 학습·릴리스 주장을 모델 아티팩트에 묶어 두 번째 주장을 뒷받침할 수 있습니다. 상용 TEE 위에서 기밀 LLM 서빙을 구현한 시스템도 이미 존재합니다. 그러나 우리가 아는 한 어떤 시스템도 증명 근거 체인을 서명된 모델 프로버넌스 레코드에 암호학적으로 묶어 멀티테넌트 GPU 스케줄러 내부에서 강제하지는 않습니다. 원격 증명은 계산이 어디서 일어났는지를 말해주고, 프로버넌스는 어떤 코드와 가중치가 릴리스되었는지를 말해주지만, 어느 쪽도 "이 요청에 대해 감사받은 그 가중치가 증명된 그 엔클레이브 안에서 돌았다"는 것을 규제기관에게 말해주지 못합니다. 바로 이 이음매가 비어 있습니다.
 
+![attested-confidential-sovereign-inference 슬라이드 1](/assets/images/attested-confidential-sovereign-inference-slide-01.webp)
+
 ## 핵심 기여: 증명과 프로버넌스를 요청 단위로 묶는 ACI 프로토콜
 
 ThakiCloud AI Research가 제안하는 **ACI(Attested Confidential Inference)**는 RATS 스타일의 원격 증명 근거를 서명된 모델 프로버넌스 레코드에 묶고, 그 결합을 Kubernetes job admission 경계에서 강제하는 프로토콜입니다. 핵심 아이디어는 다섯 개의 논리적 컴포넌트로 나뉩니다. 먼저 **프로버넌스 등록기(Provenance Registrar)**는 릴리스 시점에 감사받은 가중치의 다이제스트와 학습 계보, 빌드 환경, 스캔 결과 같은 릴리스 주장을 서명해 프로버넌스 레코드 $P$를 만듭니다. 다음으로 **증명 브로커(Attestation Broker)**는 RATS Verifier 역할을 맡습니다. 매 요청마다 신선한 nonce를 발급하고 GPU/CPU TEE로부터 증거를 받아 검증한 뒤, 엔클레이브 측정값을 담은 증명 결과 $A$를 만듭니다.
@@ -49,6 +51,8 @@ ThakiCloud AI Research가 제안하는 **ACI(Attested Confidential Inference)**�
 여기서 짚어야 할 정직한 지점이 있습니다. 실행 중인 다이제스트를 서명된 참조값과 비교하는 것 자체는 새로운 암호학적 기법이 아닙니다. measured boot나 DICE, TPM quote-vs-golden-value 같은 이미 확립된 measured-launch 패턴과 같은 종류이고, 서명된 릴리스 주장을 아티팩트에 묶는 일도 선행 연구가 이미 하고 있습니다. 이 논문이 정직하게 방어할 수 있는 기여는 새로운 암호 기법이 아니라 **합성(composition)**입니다. GPU TEE 원격 증명을 서명된 모델 프로버넌스 검증과 결합해, 멀티테넌트 Kubernetes+Kueue 시스템 안에서 스케줄러 admission 시점에 강제되는 요청 단위·규제기관 검증 가능 게이트로 만든 것은 우리가 아는 한 이 작업이 처음입니다.
 
 논문은 취약점 하나를 숨기지 않고 정면으로 다룹니다. 증거가 생성되는 시점(3단계)과 가중치가 로드되어 실제로 요청이 서빙되는 시점(4~6단계) 사이에는 없앨 수 없는 TOCTOU(time-of-check-to-time-of-use) 간극이 존재합니다. 논문은 로드와 다이제스트 검사를 증명 이후로 순서화하고 둘을 하나의 결합 $B$에 함께 묶어 이 창을 좁히지만 완전히 없애지는 못한다고 명시합니다. 이 게이트가 root 권한을 쥔 운영자 자체를 막을 수는 없다는 점도 정직하게 인정합니다. 운영자가 게이트를 우회해 그림자 요청을 처리하면 유효한 결합 $B$가 생성되지 않고, 그 결과 원장에 기록이 남지 않는다는 사실 자체가 규제기관이 이후 청구 로그나 API 게이트웨이 요청 수와 원장을 대조해 발견할 수 있는 증거가 됩니다. 즉 이 게이트는 악의적 운영자를 사전에 막는 예방(prevention)이 아니라, 우회 시 검증 가능한 공백을 남기는 탐지(detection) 메커니즘으로 설계되었습니다.
+
+![attested-confidential-sovereign-inference 슬라이드 2](/assets/images/attested-confidential-sovereign-inference-slide-02.webp)
 
 ## 오버헤드는 얼마나 되나: 실제 H200 클러스터에서 측정한 소프트웨어 비용
 
@@ -76,15 +80,16 @@ ThakiCloud AI Research가 제안하는 **ACI(Attested Confidential Inference)**�
 ![보안 요구사항 대 공격자 매트릭스]({{ '/assets/images/posts/research/attested-confidential-sovereign-inference/req-adversary-matrix.webp' | relative_url }})
 *다섯 가지 ACI 요구사항이 각각 어떤 공격자 유형에 대응하는지 정리한 매트릭스입니다. 스케줄러 격리 요구사항(R4)은 공동 테넌트와 운영자 두 유형 모두를 커버합니다. 실측이 아닌 위협 모델 분석 결과입니다.*
 
-## 회사·사회·과학에 대한 기여
+## 운영자를 믿는 대신 증거로 넘기는 방법
 
-ThakiCloud 입장에서 이 연구의 의미는 분명합니다. 지금 운영 중인 Keycloak 기반 테넌트 신원, Kueue GPU admission, ArgoCD GitOps 릴리스는 이미 격리 메커니즘으로 작동하고 있습니다. ACI는 이 기존 자산에 새로운 격리 장치를 더하는 대신 암호학적 결합 하나만 얹어, 지금 갖고 있는 멀티테넌트 격리를 규제기관이 검증 가능한 증거로 바꿉니다. 이는 2026년 하반기 릴리스가 겨냥하는 보안·셀프호스팅 방향, 그리고 국내 공공·금융 부문에서 요구되는 망분리·감사 가능성 요건과 정확히 맞닿아 있습니다.
+멀티테넌트 격리를 이미 굴리고 있는 조직이라면 새로운 격리 장치를 깔 필요가 없습니다. Keycloak 기반 테넌트 신원, Kueue GPU admission, ArgoCD GitOps 릴리스는 이미 격리 메커니즘으로 작동합니다. ACI는 그 위에 암호학적 결합 하나만 얹어, 지금 갖고 있는 멀티테넌트 격리를 규제기관이 검증 가능한 증거로 바꿉니다. 국내 공공·금융 부문이 요구하는 망분리·감사 가능성 요건과 2026년 하반기 보안·셀프호스팅 방향이 만나는 지점입니다.
 
-사회적으로 보면 이 결합의 가치는 신뢰 장벽을 낮추는 데 있습니다. 병원이나 정부기관, 금융권처럼 프라이버시가 절대적인 조직이 "플랫폼 운영자를 신뢰해야만" LLM을 쓸 수 있다면 채택은 늦어질 수밖에 없습니다. 증명이 운영자의 정직함에 의존하지 않고 성립한다는 사실은 그 장벽을 실질적으로 낮춥니다.
+이 결합의 가치는 신뢰 장벽을 낮춘다는 데 있습니다. 병원이나 정부기관, 금융권처럼 프라이버시가 절대적인 조직이 "플랫폼 운영자를 신뢰해야만" LLM을 쓸 수 있다면 채택은 늦어질 수밖에 없습니다. 증명이 운영자의 정직함에 의존하지 않고 성립한다는 사실은 그 장벽을 실질적으로 낮춥니다.
 
-과학적으로는 이 논문이 새로운 암호 기법을 주장하지 않는다는 점이 오히려 정직한 기여의 근거입니다. GPU TEE 원격 증명과 서명된 모델 프로버넌스 검증을 멀티테넌트 스케줄러 admission 시점에 요청 단위로 강제하는 조합은, 우리가 아는 한 선행 연구가 다루지 않은 자리입니다. 기존 연구들은 증명과 프로버넌스를 각각 따로 발전시켰고, Kubernetes 거버넌스 연구들도 하드웨어 증명에 뿌리를 두지 않은 채 오케스트레이션·텔레메트리 계층에서만 동작했습니다. ACI는 그 사이의 이음매를 처음으로 명시적으로 짚어 보여줍니다.
+![attested-confidential-sovereign-inference 슬라이드 3](/assets/images/attested-confidential-sovereign-inference-slide-03.webp)
 
 ## 한계: 이 논문이 스스로 인정하는 것들
+![attested-confidential-sovereign-inference 슬라이드 4](/assets/images/attested-confidential-sovereign-inference-slide-04.webp)
 
 이 논문은 어디까지 측정했고 어디부터는 여전히 인용인지를 감추지 않습니다. ACI가 새로 추가하는 소프트웨어 바인딩 경로, 즉 서명 원장 append와 요청당 프로버넌스 검증과 소프트웨어 attestation 흐름은 실제 H200 클러스터(tkai-prod-compute-h200)에서 측정했고, 요청당 약 0.01ms로 베이스라인 대비 무시할 수준임을 확인했습니다. 다만 이 클러스터는 CC 모드가 꺼져 있어 GPU 기밀 컴퓨팅 자체의 처리량 페널티($L_{\text{TEE}}$)와 하드웨어 증명 근거 생성만큼은 여전히 측정하지 못했습니다. Hopper/Blackwell CC 모드 위에서 이 두 항목을 직접 측정하는 일이 이후 과제로 남아 있으며, 이는 지금 가진 클러스터에서 CC 모드를 켤 수 없기 때문이라고 명시합니다.
 
