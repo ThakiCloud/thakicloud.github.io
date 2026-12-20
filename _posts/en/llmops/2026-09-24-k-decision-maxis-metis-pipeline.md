@@ -25,7 +25,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This post is for enterprise architects and product owners who need auditable decisions grounded in a regulation. The short version: a Korean decision model trained on a customer's own documents can be trained inside that customer's network with Maxis and served from a single GPU with Metis. The loop that makes this trustworthy runs through five stages, data, training, a sealed evaluation gate, serving, and an agent, and if any one of them is missing the other four cannot be trusted either.
+For enterprise architects and product owners who need auditable, regulation-grounded decisions, a Korean decision model can be trained on a customer's own documents inside that customer's network with Maxis. It can then be served from a single GPU with Metis. The loop that makes this trustworthy runs through five stages, data, training, a sealed evaluation gate, serving, and an agent, and if any one of them is missing the other four cannot be trusted either.
 
 How this model was trained in the first place, and what the contrast pairs actually changed, is covered in [Teaching a 4B Model to Judge Numbers in Korean Statutes](/tech-blog/en/research/k-decision-4b-numeric-contrast-pairs/). How accurately it performs, and where it wins or loses against TypeSafe Jev, is covered in the more recent post, [Why We Built a Korean Jev](/tech-blog/en/research/k-decision-jev-korean-comparison/). This post covers the pipeline that produces that model.
 

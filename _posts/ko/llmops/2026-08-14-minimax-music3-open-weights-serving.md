@@ -21,9 +21,12 @@ tags:
 categories:
   - llmops
 canonical_url: "https://thakicloud.com/tech-blog/ko/llmops/minimax-music3-open-weights-serving/"
+audiobook: "https://drive.google.com/file/d/1BXXJi1hYRQqFRCBKjby7Z91EMtd6jBh9/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
-오픈 웨이트 음악 생성 모델을 사내 GPU나 고객 온프렘 환경에 올릴지 판단해야 하는 인프라 엔지니어와 기술 의사결정자를 위한 글입니다. 이 글을 읽고 나면 MiniMax Music 3를 실제로 서빙할 때 필요한 자원이 모델 카드에 적힌 VRAM 숫자와 어떻게 다른지, 그리고 계약서에서 무엇을 먼저 확인해야 하는지 알게 됩니다.
+오픈 웨이트 음악 생성 모델을 사내 GPU나 고객 온프렘 환경에 올릴지 판단하는 인프라 엔지니어와 기술 의사결정자라면, 서빙에 필요한 자원은 모델 카드에 적힌 VRAM 숫자와 다릅니다. MiniMax Music 3를 그대로 올리려면 카드 한 장이 아니라 저장소 용량부터 계산해야 합니다.
 
 결론부터 말하겠습니다. 이 모델의 서빙 난이도를 결정하는 것은 VRAM이 아니라 저장소와 배포 파이프라인입니다. 모델 카드는 24GB VRAM 한 장이면 돌아간다고 안내하지만, 저장소를 그대로 받으면 가중치만 53.35GiB입니다. 아래에서는 Hugging Face 저장소 메타데이터를 직접 집계한 수치를 근거로 이 격차가 어디서 생기는지 설명하고, 온프렘 서빙 사업자가 준비해야 할 항목을 정리합니다.
 
@@ -37,6 +40,10 @@ MiniMax가 MiniMax Music 3의 가중치를 공개했습니다. 가사와 음악 
 음악 생성 모델은 그동안 상용 API 뒤에 숨어 있는 경우가 많았습니다. 짧은 클립을 만드는 오픈 모델은 있었지만 완곡 길이를 유지하면서 가사를 노래로 부르는 수준의 모델이 가중치째로 나온 적은 드뭅니다. 그래서 이 릴리스는 자체 GPU를 가진 조직에게 실질적인 선택지가 됩니다. 생성 요청 하나하나를 외부 API로 보내지 않아도 되고, 가사와 음원이 조직 밖으로 나가지 않는 구성을 만들 수 있습니다.
 
 다만 선택지가 생겼다는 것과 운영할 수 있다는 것은 다른 문제입니다. 음악 모델은 텍스트 모델과 자원 프로파일이 다릅니다. 출력이 오디오라 생성 시간이 길고, 파이프라인이 언어 모델 하나로 끝나지 않으며, 저장해야 할 컴포넌트가 여럿입니다. 그래서 이 글은 벤치마크 점수가 아니라 서빙 원가를 구성하는 항목을 봅니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/minimax-music3-open-weights-serving/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 이 모델은 무엇인가
 
@@ -172,6 +179,10 @@ MiniMax Music 3는 완곡 길이의 음악 생성을 자체 인프라에서 돌�
 *GPU 확보를 맨 앞에 두면 계약서와 스토리지에서 막힙니다.*
 
 다음 행동은 순서가 정해져 있습니다. 서빙 레이아웃을 diffusers와 raw 중 하나로 먼저 고르고, 그에 맞춰 부분 다운로드 목록을 만들어 내부 레지스트리에 올린 뒤, 법무 검토로 매출 구간과 안전장치 요건을 확인하고, 그다음에 GPU를 잡으십시오. 반대 순서로 진행하면 GPU를 확보한 뒤에 계약서 때문에 멈추게 됩니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/minimax-music3-open-weights-serving/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 출처
 

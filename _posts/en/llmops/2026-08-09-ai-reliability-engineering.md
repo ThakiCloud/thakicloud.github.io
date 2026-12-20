@@ -29,7 +29,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This is for backend engineers and product owners who are wiring AI features into a live product. By the end, you should be convinced that deciding what a user sees the moment a model is wrong, slow, or silent matters more than chasing one more percentage point of accuracy, and you should have a concrete set of patterns for building that decision into your system.
+For backend engineers and product owners wiring AI features into a live product, reliability is decided by what a user sees the moment a model is wrong, slow, or silent, rather than by chasing one more percentage point of accuracy.
 
 Here is the claim up front: the reliability of an AI system comes from how you designed its failure handling, not from the model's benchmark score. Chasing accuracy is an open-ended project, and no matter how far you push it, production will still produce wrong answers on a regular basis. Deciding in advance what the system shows when that happens is a bounded project, and once you do it properly, the system keeps serving users no matter what specific way the model breaks. What follows walks through why AI failure behaves differently from traditional software failure, and then works through the concrete practices that follow from that difference.
 
