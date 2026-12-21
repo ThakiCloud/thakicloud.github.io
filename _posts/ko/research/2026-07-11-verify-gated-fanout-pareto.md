@@ -49,7 +49,7 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/verify-gated-fanout
 
 ![verify-gated-fanout-pareto 슬라이드 2]({{ '/assets/images/verify-gated-fanout-pareto-slide-02.webp' | relative_url }})
 
-## 회사·사회·과학 기여
+## 남는 것: 검증 게이트 설정의 실측 Pareto, 저비용 감사 파이프라인, 검증 구성의 첫 정량화
 
 ThakiCloud는 "fan-out은 검증으로 닫는다"는 원칙을 이미 하우스룰로 운영해 왔습니다. 검증자 등급과 스켑틱 인원, 다수결 규칙의 최적 조합은 그동안 서술적인 원칙으로만 존재했지 실측된 적이 없었습니다. 이번 연구는 실제 프로덕션 하네스와 결정론적 집계 스크립트로 얻은 Pareto 곡선을 제공함으로써, 스킬 리뷰나 리서치 fan-out, 논문 파이프라인처럼 이미 운영 중인 멀티에이전트 워크플로의 검증 게이트 설정을 비용 대비 최적화할 근거를 마련합니다.
 

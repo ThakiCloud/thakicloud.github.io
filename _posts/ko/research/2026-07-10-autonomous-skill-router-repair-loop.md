@@ -19,6 +19,10 @@ audiobook_note: "AI 로컬 합성 오디오북 (Qwen3-TTS)"
 
 SkillWeaver로 대표되는 선행 연구는 compositional skill routing의 병목이 분해에 있다고 주장합니다. 표준 LLM 분해가 하위 작업 수준 카테고리 재현율 34.2%에 그치는 반면, 검색기 자체는 top-1 재현율 약 99.5%로 "거의 해결된" 문제로 취급됩니다. 그런데 이 논문의 직전 연구는 1,600개 이상의 스킬과 한국어·영어가 뒤섞인 실제 요청을 가진 프로덕션 하네스에서 같은 12개 케이스 벤치마크를 돌려 정반대 결론에 도달했습니다. 모든 하위 작업을 사람이 손으로 완벽하게 분해한 오라클(ORACLE) 조건조차 스텝 커버리지가 63.6%에 그쳤습니다. 완벽한 분해로도 필요한 스킬의 3분의 1가량을 놓친다는 뜻이고 원인은 스킬 메타데이터가 영어로만 작성된 반면 실제 요청은 한국어로 들어온다는 데 있었습니다. 검색기의 교차언어 어휘 다리(vocabulary bridge)가 분해와 함께 병목을 공유하는 공동 제약이라는 것이 직전 연구의 결론입니다. 문제는 그 진단이 나온 뒤 실제로 사전을 고친 손은 사람이었다는 데 있습니다.
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/autonomous-skill-router-repair-loop/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 핵심 기여: LLM 없이, 사람 없이, 벤치마크 통과 여부만으로 사전을 고치다
 
 이 논문은 그 직전 진단이 지목한 단 하나의 레버, 즉 검색기의 한국어→영어 동의어 사전을 사람 개입 없는 결정론적 루프가 고칠 수 있는지를 묻습니다. 루프는 언어모델을 전혀 호출하지 않는 단일 파이썬 프로세스로, 관찰(Observe)→학습(Learn)→행동(Act)→반복(Repeat)의 네 단계를 돕니다. 12개 케이스로 구성된 compositional 벤치마크에서 각 하위 작업을 개별 검색해 top-8 안에 정답 스킬이 없는 "미스"를 찾아내고(Learn), 미스가 난 하위 작업 문자열에서 가장 긴 한글 연속 구간을 뽑아 정답 스킬 이름(하이픈을 공백으로 바꾼 형태)으로 사전에 매핑을 추가합니다(Act). 보상과 수렴 판정은 오직 벤치마크의 top-8 멤버십 통과 여부라는 외부 신호로만 결정됩니다. 모델의 자기보고는 전혀 관여하지 않습니다.
@@ -38,12 +42,22 @@ SkillWeaver로 대표되는 선행 연구는 compositional skill routing의 병�
 ![Convergence Trace: Step Coverage Across Iterations]({{ '/assets/images/posts/research/autonomous-skill-router-repair-loop/convergence-trace.webp' | relative_url }})
 *반복 회차별 스텝 커버리지 변화를 보여주는 실측 수렴 궤적입니다. 개선은 전부 1회차에서 일어났고 2회차는 새 패치를 하나도 적용하지 못한 채 정지 조건으로 멈췄습니다.*
 
-## 회사·사회·과학에 대한 기여
+## 남는 것: 사람 없이 도는 사전 복구 루프, 열화되지 않는 생태계, 외부 신호 보상 패턴
 
 회사 관점에서 이 연구는 1,600개가 넘는 스킬 생태계를 유지보수할 때, 검색 벤치마크를 보상 신호로 삼는 야간 무인 루프가 사람의 수작업 튜닝 없이도 라우팅 정확도를 실제로 끌어올릴 수 있음을 재현 가능한 파이프라인으로 확인했다는 데 의미가 있습니다. 사회적으로는, 전담 유지보수 인력이 없어도 대규모 에이전트 스킬 생태계가 시간이 지나며 열화되지 않고 스스로 치유될 수 있다는 실증 패턴을 제시합니다. 이 루프 전체는 모델 호출 없이 두 번의 반복만으로 끝나는 단일 파이썬 프로세스입니다. 이는 소규모 팀이나 1인 운영자도 지속 가능한 AI 도구 생태계를 운영할 수 있다는 근거가 됩니다. 과학적으로는, 컴파일러나 테스트 스위트를 보상 신호로 삼아 수렴할 때까지 반복하는 "루프 엔지니어링" 패턴(Act→Observe→Learn→Repeat)을 소스코드 복구가 아니라 검색·라우팅 시스템에 적용한 사례를 제공합니다. 모델의 자기보고가 아니라 벤치마크의 통과/실패라는 완전히 외부적인 신호만을 보상으로 쓴다는 설계는, 검증 가능한 외부 신호가 리워드 해킹을 원천적으로 차단한다는 최근 연구 결과와도 맞닿아 있습니다.
 
+![autonomous-skill-router-repair-loop 슬라이드 1](/assets/images/autonomous-skill-router-repair-loop-slide-01.webp)
+
 ## 한계
+![autonomous-skill-router-repair-loop 슬라이드 2](/assets/images/autonomous-skill-router-repair-loop-slide-02.webp)
+
+![autonomous-skill-router-repair-loop 슬라이드 3](/assets/images/autonomous-skill-router-repair-loop-slide-03.webp)
 
 저자들은 이 결과를 스스로 "범위가 좁은 단일 레버 개념검증"이라고 규정합니다. 첫째, 모든 측정이 하나의 조직·하나의 코퍼스에서 나온 것이라 다른 스킬 라이브러리로의 일반화는 검증되지 않았습니다. 둘째, 루프는 한국어→영어 동의어 사전 하나만 편집할 뿐 BM25 스코어링 공식이나 인덱스, 임베딩(애초에 이 검색기는 임베딩을 쓰지 않습니다), 분해 전략, 스킬 본문 내용은 전혀 건드리지 않습니다. 셋째, 벤치마크 규모가 12건으로 작아 체인 완료율이 두 배가 됐다는 결과도 12건 중 6건에 의존하는 만큼 방향성 정도로 읽어야 합니다. 넷째, 패치 로직이 "가장 긴 한글 연속 구간을 정답 스킬명으로 매핑"이라는 고정 규칙이라, "논문"처럼 한 단어가 케이스 안에서 서로 다른 스킬을 가리켜야 하는 모호성은 해결하지 못합니다. 다섯째, 검색기가 이름·설명·프론트매터만 채점하고 스킬 본문은 보지 않는데, 관련 연구에 따르면 스킬 본문이 29~44포인트에 달하는 신호를 담고 있어 이 레버 바깥에 개선 여지가 남아 있습니다. 여섯째, 독립 회귀 벤치마크는 사후 보고용으로만 확인했을 뿐 배포를 막는 게이트로는 아직 쓰이지 않았습니다. 일곱째, "야간 무인" 프레이밍은 목표로 하는 배포 형태를 가리킬 뿐, 이번에 보고된 수치 자체는 실제 라이브 크론이 아니라 통제된 단일 로컬 측정에서 나온 것입니다. 마지막으로 이 연구는 한국어→영어 방향에 국한되며 더 정교한 실패 분류(의미적 실패 대 언어 선호 실패의 구분)는 다루지 않았습니다.
+![autonomous-skill-router-repair-loop 슬라이드 4](/assets/images/autonomous-skill-router-repair-loop-slide-04.webp)
 
 논문 상세 페이지: [https://huggingface.co/datasets/thaki-AI/daily-paper-2026-07-10-autonomous-skill-router-repair-loop](https://huggingface.co/datasets/thaki-AI/daily-paper-2026-07-10-autonomous-skill-router-repair-loop)
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/autonomous-skill-router-repair-loop/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*

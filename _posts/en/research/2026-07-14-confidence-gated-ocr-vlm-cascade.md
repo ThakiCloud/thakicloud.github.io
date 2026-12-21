@@ -26,7 +26,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This is for engineers who have put two differently sized VLMs into a document OCR pipeline and are wrestling with the question of when to call the expensive model. The short answer: a cascade that uses a single confidence threshold from the small model to escalate only the hard documents to the large model matched, or even slightly beat, the large model's character error rate on H200 measurements, at roughly 60 to 67 percent of its cost.
+The short answer: a cascade that uses a single confidence threshold from the small model to escalate only the hard documents to the large model matched, or even slightly beat, the large model's character error rate on H200 measurements, at roughly 60 to 67 percent of its cost.
 
 Here are the numbers behind that. The small model is the 250-million-parameter SmolVLM-256M-Instruct, the large model is the 2.2-billion-parameter Qwen2-VL-2B-Instruct, and the large model's compute cost is 8.61x the small one's. Using the small model alone gives an average CER (character error rate, lower is better) of 0.634, meaning it effectively fails to read about two-thirds of the documents; the large model alone drops CER to 0.045, but at 8.61x the cost. The cascade picks a tradeoff point between these two extremes with a single threshold tau: only documents where the small model's confidence falls below tau get escalated to the large model, so the escalation rate, expected cost, and expected error rate all become functions of tau.
 

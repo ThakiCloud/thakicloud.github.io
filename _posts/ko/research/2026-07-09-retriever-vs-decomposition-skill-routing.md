@@ -31,11 +31,17 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/retriever-vs-decomp
 
 이 논문이 묻는 것은 그 메커니즘이 다른 환경에서도 성립하느냐입니다. 검증 대상은 저자들이 실제로 운영하는 1898개 파일 기반 스킬의 단일 조직 프로덕션 하네스이며 라우터는 결정론적 BM25 계열 어휘 검색기이고 요청은 한국어와 영어가 뒤섞인 자연어입니다. 잘 정제된 영어 중심 벤치마크 대신 실제로 돌아가는 덜 정제된 다국어 코퍼스에서 같은 주장을 시험한 것입니다. 결론부터 말하면 SkillWeaver의 메커니즘은 이 환경으로 이전되지 않았고 병목은 분해와 검색 둘 다의 상류에 있었습니다.
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/retriever-vs-decomposition-skill-routing/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 핵심 기여: ceiling-gap 진단법
 
 논문의 중심 아이디어는 간단합니다. 완벽한 분해를 가정한 상한선(ORACLE)과 지금 운영 중인 단일 패스 검색(SINGLE)의 커버리지 차이, 즉 ceiling gap을 계산하는 것입니다. ORACLE은 사람이 미리 정성껏 쪼갠 정답 수준의 하위 작업들을 게이트 없이 검색기에 그대로 태워 얻으므로, 새 LLM 호출이나 배포용 분해 파이프라인이 전혀 필요 없습니다. 검증셋 몇 개만 손으로 준비하면 됩니다.
 
 이 진단이 읽어내는 것은 숫자 하나라기보다 두 숫자의 관계입니다. ORACLE 자체가 거의 100퍼센트에 가깝고 SINGLE과의 격차가 크다면, SkillWeaver가 측정한 레짐과 같으므로 분해에 투자하는 게 맞습니다. 반대로 ORACLE 자체가 100퍼센트에 한참 못 미친다면, 아무리 완벽하게 분해해도 남는 격차를 메울 수 없다는 뜻이므로 검색과 인덱스, 나아가 코퍼스 쪽을 먼저 봐야 합니다.
+
+![retriever-vs-decomposition-skill-routing 슬라이드 1](/assets/images/retriever-vs-decomposition-skill-routing-slide-01.webp)
 
 ## 실측: 어느 레버도 천장을 올리지 못했다
 
@@ -52,6 +58,8 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/retriever-vs-decomp
 
 결정적으로, 이 형제들은 임베딩 검색기로도 구분되지 않았습니다. dense 리트리버 역시 `deep-research`를 상위에 올리지 못하고 `competitive-analyst`를 33위에 두었는데, 형제 스킬들이 설명만으로는 gold와 사실상 구분 불가능하기 때문입니다. 어느 것이 "정본"인지는 의미의 문제가 아니라 이름의 문제입니다. 그래서 어떤 검색기도 임의의 정본을 1위로 올릴 수 없습니다. 실제로 46개의 환경별 완전 복제본을 물리적으로 병합해도(1898에서 1852개로) ORACLE은 63.6퍼센트로 변하지 않았고 gold의 근접 이웃을 대체 가능으로 인정해도(TF-IDF 코사인 0.6 이상, dense 코사인 0.7 이상) ORACLE은 최대 2포인트밖에 움직이지 않았습니다. 자동 유사도가 이 짧고 generic한 형제들을 묶지 못하기 때문입니다. 중복은 실재하고 병목이지만 기계로는 갈라지지 않으며 해소하려면 역량 수준의 사람 큐레이션이 필요합니다.
 
+![retriever-vs-decomposition-skill-routing 슬라이드 2](/assets/images/retriever-vs-decomposition-skill-routing-slide-02.webp)
+
 ## 리트리버 성능은 수작업 동의어 사전의 산물이었다
 
 라이브 라우터의 교차언어 능력은 전적으로 수작업 한국어-영어 동의어 사전에 얹혀 있습니다. 이 사전을 제거하자 ORACLE은 63.6퍼센트에서 20.8퍼센트로, SINGLE은 52.9퍼센트에서 18.8퍼센트로 무너졌습니다. 측정된 커버리지의 약 3분의 2가 검색 알고리즘이 아니라 손으로 유지하는 사전에서 나온 셈입니다.
@@ -61,14 +69,17 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/retriever-vs-decomp
 
 이 사실은 해석을 바꿉니다. 내부 로그를 보면 과거 스냅샷에서 분해 로직을 전혀 건드리지 않고 동의어 사전을 한 차례 확장한 것만으로 ORACLE 상한선이 42.5퍼센트에서 63.6퍼센트로 21.1포인트 뛰었습니다. 이것을 "분해가 아니라 리트리버 작업이 성과를 냈다"는 증거로 읽고 싶어집니다. 그러나 그 확장은 벤치마크 gold가 필요로 하는 바로 그 한국어 용어들(딥리서치, 팩트체크, 슬랙 등)을 추가한 것이었습니다. 그 미스가 확장을 유도했으니, 21.1포인트는 같은 사례에서 측정된 것, 즉 테스트셋에 학습한 결과입니다. 그래서 이 21.1포인트는 증거가 되지 못합니다. 교차언어 능력이 벤치마크에 맞춰 튜닝된 사전인 리트리버는 일반화되는 천장도, 일반화되는 개선도 주지 못합니다.
 
+![retriever-vs-decomposition-skill-routing 슬라이드 3](/assets/images/retriever-vs-decomposition-skill-routing-slide-03.webp)
+
 ## 분해의 진짜 쓸모: 실행 순서
+![retriever-vs-decomposition-skill-routing 슬라이드 4](/assets/images/retriever-vs-decomposition-skill-routing-slide-04.webp)
 
 step coverage는 분해가 실제로 제공하는 가치를 못 봅니다. 전략들이 gold 스킬을 내놓는 순서를 gold 실행 순서와 대조하면(커버된 쌍에 대한 Kendall τ), SAD-AGENT는 τ=1.0(커버 gold가 2개 이상인 4개 사례)으로 완벽한 순서를 회복한 반면, SINGLE의 점수 순서는 τ=-0.22(6개 사례)로 오히려 역상관이었습니다. 단일 검색은 실행 의미가 없는 관련도 뭉치를 돌려주지만 분해는 스킬이 실행돼야 하는 순서를 복원합니다. 즉 이 레짐에서 분해는 커버리지를 올리지는 못해도, 순서를 되살리는 유일한 전략입니다.
 
 ![Decomposition recovers execution ordering]({{ '/assets/images/posts/research/retriever-vs-decomposition-skill-routing/fig-ordering.webp' | relative_url }})
 *분해의 진짜 기여는 실행 순서 회복입니다(τ=1.0). 단일 랭킹 검색은 오히려 역순(τ=-0.22)이며 커버리지 지표로는 이 차이가 보이지 않습니다.*
 
-## 회사·사회·과학에 대한 기여
+## 남는 것: 레버 고르기 전 병목 진단, 코퍼스 위생, 일반화되는 ceiling-gap 절차
 
 기업 입장에서 이 진단법은 자사 하네스에 그대로 적용 가능한 거의 비용 없는 사전 투자 판단 절차입니다. 결론은 "리트리버에 투자하라"가 아니라 "레버를 고르기 전에 병목을 진단하라"입니다. ORACLE이 완전 커버리지에 한참 못 미치는데 그 원인이 코퍼스 중복이라면, 분해 계층을 새로 짜거나 검색 모델을 교체하는 대신 스킬 코퍼스를 통합하고 등가클래스로 평가하는 것이 정답입니다. "리트리버가 병목"이라는 성급한 판정 자체가 이 진단이 막으려는 실수, 즉 병목을 진단하기 전에 레버부터 고르는 일의 전형입니다.
 
@@ -85,4 +96,8 @@ step coverage는 분해가 실제로 제공하는 가치를 못 봅니다. 전�
 
 논문 상세 페이지는 여기에서 확인할 수 있습니다: [https://huggingface.co/datasets/thaki-AI/daily-paper-2026-07-09-retriever-vs-decomposition-skill-routing](https://huggingface.co/datasets/thaki-AI/daily-paper-2026-07-09-retriever-vs-decomposition-skill-routing)
 
-대조군으로 인용한 SkillWeaver의 99퍼센트는 검색 정확도가 아니라 컨텍스트 절감 수치입니다. 이 글은 그 구분을 반영해 대조 프레임을 잡았습니다.
+대조군으로 인용한 SkillWeaver의 99퍼센트는 검색 정확도가 아니라 컨텍스트 절감 수치입니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/retriever-vs-decomposition-skill-routing/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*

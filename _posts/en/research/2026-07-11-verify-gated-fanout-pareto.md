@@ -46,7 +46,7 @@ The most interesting finding was that increasing skeptic headcount is not always
 
 This result also reveals the importance of rule choice. "Unanimous" sounds like the most cautious rule by name, but in practice it was the most fragile rule, recording a hallucination survival rate of 0.167 at both N=3 and N=5 under the Opus tier. In contrast, the strict veto rule, which discards a finding immediately if even a single skeptic refutes it, was the only rule that achieved a hallucination survival rate of 0 across every tier and every headcount configuration. This rule was not without its own cost, however: at the low-cost Haiku tier, noise-driven skeptic misjudgments caused a small number of cases where a true finding was incorrectly discarded (true-finding survival rate of 0.833).
 
-## Contribution to the company, society, and science
+## What Is Left: A Measured Pareto for Verification-Gate Settings, a Low-Cost Audit Pipeline, and the First Quantification of the Verification Configuration
 
 ThakiCloud has already operated under the house rule that "fan-out closes with verification," but the optimal combination of verifier tier, skeptic headcount, and majority rule had only ever existed as a descriptive principle, never as something actually measured. This study provides a Pareto curve obtained from a real production harness and a deterministic aggregation script, giving a cost-based basis for optimizing the verification gate settings of multi-agent workflows already in operation, such as skill review, research fan-out, and the paper pipeline.
 
