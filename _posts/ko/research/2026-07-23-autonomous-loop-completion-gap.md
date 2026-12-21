@@ -23,6 +23,10 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/autonomous-loop-com
 
 ![autonomous-loop-completion-gap 슬라이드 1](/assets/images/autonomous-loop-completion-gap-slide-01.webp)
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/autonomous-loop-completion-gap/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 측정 방법: 실측이 아닌 통제된 시뮬레이션
 
 실제 LLM 기반 프로덕션 루프(`pge-loop`, Goal Mode의 `daemon_tick`)를 여덟 가지 메커니즘 조합으로 수천 번씩 재실행해 통계적으로 안정된 추정치를 얻기란 비용상 불가능합니다. 그래서 이 연구는 실제 프로덕션 코드의 판단 로직을 그대로 부호화한 CPU 전용 이산사건 시뮬레이션을 만들어 실행했습니다. 시뮬레이션이 주입하는 세 가지 결함은 각 메커니즘이 원래 막으려는 바로 그 실패 양상, 즉 조용한 퇴행과 성급하게 환각된 완료 자기보고, 진전 없는 정체입니다.
@@ -58,11 +62,15 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/autonomous-loop-com
 
 ![autonomous-loop-completion-gap 슬라이드 4](/assets/images/autonomous-loop-completion-gap-slide-04.webp)
 
-## 회사, 사회, 과학에 남기는 의미
+## 남는 것: 하네스 투자 순위표, 무인 루프의 낭비를 줄이는 메커니즘, 반증 가능한 애블레이션 근거
 
 ThakiCloud 입장에서 이 결과는 자사의 쿠버네티스·에이전트 플랫폼에서 하네스 투자를 어디부터 강화해야 하는지 보여주는 측정 기반 순위표입니다. 실측을 근거로 검증 게이트를 먼저, 체크포인트 롤백을 다음으로 강화하고 정체 에스컬레이션은 결함 분포가 실제로 정체 중심일 때만 우선순위에 올리라는 구체적 지침을 얻은 셈입니다. 이는 `jarvis`와 `pge-loop` 하네스를 다음에 어디부터 손볼지 결정하는 데 바로 쓰입니다.
 
 더 넓게 보면, 조용히 정체되거나 환각으로 표류하는 무인 루프를 실제로 멈추게 하는 메커니즘이 무엇인지 가려낼수록 낭비되는 GPU·컴퓨트 자원과 사람의 감시 부담이 줄어듭니다. 무인 자동화를 대규모로 배치하는 일이 그만큼 안전해지는 것입니다. 과학적으로는 "검증으로 루프를 닫아라"는 식의 포지션 페이퍼 주장 대신, 각 메커니즘의 개별 기여와 상호작용 기여를 통제된 애블레이션으로 분리해 반증 가능한 근거로 대체했다는 점이 이 연구의 방법론적 기여입니다.
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/autonomous-loop-completion-gap/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
 
 ## 한계
 

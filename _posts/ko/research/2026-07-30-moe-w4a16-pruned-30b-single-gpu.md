@@ -12,6 +12,7 @@ toc: true
 audiobook: "https://drive.google.com/file/d/1JSBYe-qrfkI0SNMTx1wogjUMw8rtRfm1/view"
 audiobook_label: "▶ 5분 브리핑으로 듣기"
 audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
+canonical_url: "https://thakicloud.com/tech-blog/ko/research/moe-w4a16-pruned-30b-single-gpu/"
 ---
 
 GPU 고대역폭 메모리보다 파드의 호스트 RAM이 먼저 바닥나는 상황을 겪어본 인프라 엔지니어라면, 이 논문이 정확히 그 지점을 다룬다는 걸 바로 알아볼 것입니다. ThakiCloud AI Research는 단일 NVIDIA H200 GPU와 32GiB 호스트 RAM만 있는 파드 위에서, 610억 파라미터급 체크포인트인 Qwen3-Coder-30B-A3B를 구조적으로 프루닝하고 4비트로 양자화한 실측 결과를 내놓았습니다. 대형 MoE(Mixture-of-Experts) 모델을 서빙 비용을 줄이려고 압축해야 하는데 정작 압축 작업 자체가 메모리 부족으로 막히는 경험을 해본 분이라면 이 글이 바로 그 해법을 다룹니다.
@@ -62,9 +63,15 @@ MoE 아키텍처는 각 토큰을 여러 전문가(expert) 서브네트워크 �
 
 이 결과의 진짜 핵심은 크기나 시간이 아니라 호스트 RAM이 32GiB를 넘지 않았다는 시스템적 사실 그 자체입니다. 논문은 전체 모델을 먼저 메모리에 올리는 방식이라면 61.0GB에 작업 사본 오버헤드까지 더해져 32GiB 한도 안에 애초에 들어갈 수 없다는 점을 분석적으로 짚습니다. 이 naive 방식을 실제로 돌려 비교하지는 않았으므로 OOM이 났을 것이라는 실측 주장은 아니지만 기반 모델 크기가 한도의 거의 두 배라는 사실만으로도 왜 샤드 스트리밍이 필요한지는 분명해집니다. 네 가지 변형 전부가 한도 아래에서 성공적으로 끝났다는 사실 자체가 이 설계가 실제로 작동한다는 경험적 증거입니다.
 
+![moe-w4a16-pruned-30b-single-gpu 슬라이드 1](/assets/images/moe-w4a16-pruned-30b-single-gpu-slide-01.webp)
+
 ## 품질과 압축의 줄다리기: 10~20% 프루닝이 방어 가능한 스위트스팟
+![moe-w4a16-pruned-30b-single-gpu 슬라이드 2](/assets/images/moe-w4a16-pruned-30b-single-gpu-slide-02.webp)
+
+![moe-w4a16-pruned-30b-single-gpu 슬라이드 3](/assets/images/moe-w4a16-pruned-30b-single-gpu-slide-03.webp)
 
 압축률만큼 중요한 건 품질 손실입니다. 네 변형의 WikiText-2 퍼플렉시티는 각각 +3.9%, +10.7%, +19.0%, +30.5%로, 프루닝 강도에 따라 단조롭게 나빠집니다. 그런데 그 나빠지는 속도가 일정하지 않다는 점이 눈에 띕니다. 프루닝 비율을 10.16%에서 20.31%로 두 배 늘리면 상대적 손실도 거의 두 배(+3.9%에서 +10.7%)가 되고 가장 공격적인 두 지점(+19.0%, +30.5%)에서는 손실이 오히려 가속하는 모습을 보입니다. 다시 말해 프루닝을 더 세게 걸수록 한계 품질 비용이 점점 더 비싸지는, 초선형적인 악화 곡선입니다.
+![moe-w4a16-pruned-30b-single-gpu 슬라이드 4](/assets/images/moe-w4a16-pruned-30b-single-gpu-slide-04.webp)
 
 이 곡선이 주는 실무적 함의는 명확합니다. 품질을 중시하는 사용자라면 전문가의 10~20%만 제거해서 3.6배에서 4.0배 작은 아티팩트를 얻고 퍼플렉시티는 +3.9%에서 +10.7%만 감수하면 됩니다. 반대로 저장·메모리 예산이 더 급한 사용자라면 29.69%나 37.50%까지 밀어붙여 4.4배에서 4.8배 압축을 얻는 대신, 훨씬 큰 +19.0%에서 +30.5%의 품질 손실을 받아들여야 합니다.
 
@@ -73,7 +80,7 @@ MoE 아키텍처는 각 토큰을 여러 전문가(expert) 서브네트워크 �
 ![WikiText-2 Perplexity vs. Compression Factor](/assets/images/posts/research/moe-w4a16-pruned-30b-single-gpu/fig-ppl-vs-compression.webp)
 *압축 배율이 커질수록 퍼플렉시티 악화는 초선형적으로 커집니다. 10~20% 프루닝 구간은 거의 손실이 없거나 완만하게만 나빠지는 방어 가능한 스위트스팟입니다.*
 
-## 이 결과가 남기는 것: 회사, 사회, 과학 세 층위
+## 남는 것: 한 대의 H200으로 30B MoE를 압축한 근거, 독점 도구를 쓰지 않은 재현 레시피, 소규모 호스트 RAM 상한을 통과시킨 스트리밍
 
 회사 관점에서는 ThakiCloud가 단일 H200, 32GiB 호스트 파드라는 평범한 자원만으로 30B급 MoE 모델(Qwen3-Coder-30B-A3B)을 12.7GB에서 16.9GB로 압축할 수 있다는 게 확인됐다는 점이 큽니다. 서빙에 필요한 메모리와 GPU 자원을 실제로 줄일 수 있는 근거가 생긴 셈입니다.
 

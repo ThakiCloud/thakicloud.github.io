@@ -55,7 +55,7 @@ The effect of turning checkpoint rollback on by itself is only 10.1 percentage p
 
 Stall escalation's contribution, by contrast, was only 0.64 percentage points. This is the result in the paper that most contradicts conventional wisdom. Stall and infinite-loop detection is a topic the loop-engineering community has taken seriously for a long time, but in the fault combination this experiment constructed, the dominant failure causes were hallucinated completion and silent regression, not literal infinite stalling, so escalation had almost no effect. This should not be read as a general claim that stall detection is useless. In a different fault distribution with a much higher rate of chronic stalling, escalation could become far more important, and this experimental methodology is precisely designed to answer that kind of question. In other words, this result is a scope-limited conclusion for this specific fault combination.
 
-## What This Means for the Company, Society, and Science
+## What Is Left: A Measurement-Based Harness Investment Ranking, a Mechanism That Cuts Unattended-Loop Waste, and Falsifiable Ablation Evidence
 
 For ThakiCloud, this result is a measurement-based ranking that shows where to strengthen harness investment first on our own Kubernetes and agent platform. We now have a concrete instruction, grounded in measurement rather than belief: strengthen the verification gate first, checkpoint rollback next, and prioritize stall escalation only when the fault distribution is actually stall-dominated. This is used directly to decide where to work on the `jarvis` and `pge-loop` harnesses next.
 

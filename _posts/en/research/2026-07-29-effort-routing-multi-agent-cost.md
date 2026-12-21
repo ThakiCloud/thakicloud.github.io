@@ -63,7 +63,7 @@ Six policy arms are laid out for comparison: a naive baseline that always fixes 
 
 Here is the fact the paper itself emphasizes most, and it needs to be stated plainly. This protocol has not been run. No execution script exists in the repository, no classifier has been implemented, and nowhere in this paper does a savings rate, an accuracy number, or a dollar figure appear. Proposition 1 is an accounting identity that holds inside the cost model as defined. It is not a finding confirmed by experiment.
 
-## What it leaves for the company, society, and science
+## What Is Left: A Cost Axis Orthogonal to Tier Routing, a Testable Claim That the Same Quality Costs Fewer Thinking Tokens, and a Contribution Scoped Narrowly to Subtasks
 
 From a company standpoint, if this formalization is eventually measured, it gives us grounds to add a new cost-savings axis, fully orthogonal to model-tier routing, to the jarvis Workflow pipeline. Since our pipeline and parallel stages already accept a per-call `effort` override, the integration cost of bolting on a classifier is low. Socially, if a policy that reaches the same quality with fewer thinking tokens is confirmed, it adds empirical weight to efforts to curb the inference cost and energy burden that grow as AI automation spreads. Scientifically, the authors themselves acknowledge that prior work such as RADAR already separated model size and reasoning budget into two axes, and they scope this paper's remaining contribution narrowly to three things: granularity at the level of subtasks inside a decomposed workflow rather than a single query, a rule-based classifier cheap enough to sit on the dispatch hot path, and instrumentation that measures tier cost curves on an actual production harness.
 

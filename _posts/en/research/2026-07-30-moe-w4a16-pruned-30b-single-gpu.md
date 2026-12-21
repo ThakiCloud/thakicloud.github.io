@@ -71,7 +71,7 @@ That said, this perplexity is strictly a language-modeling quality signal, not c
 ![WikiText-2 Perplexity vs. Compression Factor](/assets/images/posts/research/moe-w4a16-pruned-30b-single-gpu/fig-ppl-vs-compression.webp)
 *As the compression ratio grows, perplexity degradation grows superlinearly. The 10-20% pruning range is a defensible sweet spot with little to only moderate loss.*
 
-## What this result leaves behind: company, society, and science
+## What This Result Leaves Behind: Grounds for Compressing a 30B MoE on a Single H200, a Reproduction Recipe Built Without Proprietary Tools, and Streaming Past a Small Host-RAM Ceiling
 
 From a company standpoint, it matters that ThakiCloud confirmed a 30B-class MoE model (Qwen3-Coder-30B-A3B) can be compressed down to 12.7GB to 16.9GB using nothing more than an ordinary single H200, 32GiB host pod. This gives concrete grounds for actually cutting the memory and GPU resources needed for serving.
 

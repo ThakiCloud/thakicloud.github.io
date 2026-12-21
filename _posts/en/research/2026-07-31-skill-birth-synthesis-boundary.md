@@ -74,7 +74,7 @@ The first axis is repeatability: has the same gap been seen twice or more? A one
 
 The research team is explicit that this policy has not yet been wired into a real router and validated. In an earlier paper they trained routing weights using an online reward signal alone, the reward metric went up, but a native-query hallucination rate the reward function could not see quietly rose along with it. Taking that lesson to heart, this policy is presented not as a validated intervention but as a hypothesis grounded in retrospective data.
 
-## What This Means for Company, Society, and Science
+## What Is Left: Measured Triggers for the Return on a Nightly Skill-Generation Pipeline, a Basis for Turning "Let's Just Write a Skill" Into an Auditable Policy, and the Survival Curve From Birth to Reuse
 
 The implications split into three layers. For the company, ThakiCloud's self-evolving agent harness gains measured triggers and guardrails for judging the return on investment of its nightly skill-generation pipeline. The signal that the autonomous synthesis channel deserves more confidence rather than less is something operational policy can act on directly. Socially, this gives companies without a dedicated skill-engineering organization a basis for turning the impulse of "let's just write a new skill" into an auditable policy. Scientifically, this is the first study to characterize the synthesis-versus-reuse decision boundary and the survival curve from birth to reuse for autonomously synthesized skills in a self-evolving agent ecosystem using real production data. Prior work on skill routing, retirement, and rollout all assumed the skill already existed; this paper asks how that skill should have been born in the first place.
 
