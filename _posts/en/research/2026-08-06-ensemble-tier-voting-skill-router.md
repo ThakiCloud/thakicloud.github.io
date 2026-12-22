@@ -9,7 +9,7 @@ categories: [research]
 author_profile: true
 toc: true
 lang: en
-canonical_url: https://thakicloud.com/tech-blog/en/research/ensemble-tier-voting-skill-router/
+canonical_url: "https://thakicloud.com/tech-blog/en/research/ensemble-tier-voting-skill-router/"
 ---
 
 If you run an agent harness that has to pick one skill out of many, and you have been looking for a way to make that router smarter, this post is for you, especially if you have already had the thought that adding one more model to vote might raise accuracy. This research is an analysis that builds the cost model and the pre-registered evaluation procedure before actually implementing that intuition. To state the result up front: this paper did not run an experiment. Instead, it built a calculator for deciding whether running one is worth it, and that calculator already produces an interesting answer.
@@ -61,7 +61,7 @@ This paper takes that objection head-on but answers it narrowly. The mechanism t
 
 The paper is honest, however, that this answer is still an untested hypothesis. How much the error sets of the retrieval voter and the model voters actually overlap has never been measured, and it flags measuring this as the single most valuable number future empirical work could return. If the error sets turn out to overlap heavily, the co-failure ceiling applies as-is, and the paper itself states that the right response would be to discard the proposal, not tune it. There is a real chance of that, given that LLM voters only ever see the candidates retrieval has already selected.
 
-## What This Contributes to the Company, Society, and Science: Why This Calculation Needed to Happen Now
+## What Is Left: The Cost-Benefit of Adding One More Cheap Voter, the Conditions for Saving Compute Without Scaling the Model, and an Aggregation Rule That Lets Two Literatures Sit Side by Side
 
 From the company's perspective, this paper aims directly at an actual production system that gates skill routing on every turn. It builds a basis, grounded in measured numbers rather than intuition, for revisiting the earlier decision to hold heterogeneous model-candidate aggregation for a new build. Whether adding one cheap voter turns out to be worth it or whether the current setup is already right, either conclusion substantially lowers the cost of deciding the next execution step.
 

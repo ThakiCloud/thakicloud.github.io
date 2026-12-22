@@ -10,9 +10,10 @@ tags:
   - advertising
   - wan2
 author_profile: true
+canonical_url: "https://thakicloud.com/tech-blog/en/research/character-ad-film-a/"
 ---
 
-This post is for anyone wondering whether character-consistency video tech survives contact with actual ad production. We took the reference-conditioned LoRA measured in our previous post, cast the synthetic persona as the ambassador of a fictitious coffee brand, and produced a complete 43-second commercial end to end on internal GPUs. What you get here: the finished film, the full production pipeline, and the practical lessons learned along the way.
+We took the reference-conditioned LoRA measured in our previous post, cast the synthetic persona as the ambassador of a fictitious coffee brand, and produced a complete 43-second commercial end to end on internal GPUs. What you get here: the finished film, the full production pipeline, and the practical lessons learned along the way.
 
 ## The result first
 

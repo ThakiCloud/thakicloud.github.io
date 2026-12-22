@@ -28,7 +28,7 @@ ebook_pages: 29
 
 ![AI Interpretability Engineering]({{ '/assets/images/ai-interpretability-engineering-hero.webp' | relative_url }})
 
-You've probably run into this before: a production model gives strange answers to one particular user segment, and all the log has left behind is a single final probability value. This post is for engineers who want to trace "why it turned out that way" directly inside the model when that happens. Whether the goal is regulatory compliance or plain bug reproduction, it covers what to open up when the outcome log alone can't give you the answer.
+You've probably run into this before: a production model gives strange answers to one particular user segment, and all the log has left behind is a single final probability value. Whether the goal is regulatory compliance or plain bug reproduction, this post covers what to open up when the outcome log alone can't give you the answer.
 
 Ordinary software debugging starts by reading a stack trace and checking variable values. In a transformer, though, the input is a point in a high-dimensional vector space, and that point gets transformed by nonlinear functions at every layer it passes through. There's nowhere obvious to set a breakpoint. Worse, the same input can produce subtly different output depending on batch size or floating-point rounding, so it's often hard even to tell whether the anomaly you're looking at is a real bug or just noise. This is exactly why regulations like the EU AI Act require an explanation of decisions in high-stakes domains such as finance, healthcare, and hiring. The fact that a model got the right answer isn't enough on its own; you need to be able to trace the grounds on which it arrived there.
 
