@@ -23,7 +23,7 @@ categories:
 canonical_url: "https://thakicloud.com/tech-blog/en/research/agent-memory-survey-2026/"
 ---
 
-This post is for engineers adding memory to agents and for technical decision makers who have to pick which memory approach goes into a product. By the end you will know where agent memory research actually concentrates, where it is empty, and what that distribution implies for a system you design today.
+Deciding to add memory to an agent leaves a next question: which approach goes into the product. Answering it starts with where the research actually piles up and where it is empty.
 
 Here is the conclusion up front. Agent memory looks like a broad research area, but the actual distribution of papers is heavily skewed. Putting 199 papers from a public list onto the taxonomy grid, 72 percent piled into one cell called token-level, while another cell held exactly one paper. Below I explain the axes the surveys propose, then argue from that tally what the skew means.
 

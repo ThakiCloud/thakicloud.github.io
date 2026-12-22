@@ -19,10 +19,10 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This post is for anyone curious what an ad campaign built around a mascot actually looks like when
-it ships. The method is written up in [the previous post](/tech-blog/en/research/mascot-ad-stills-vs-storyboard/),
-and here we lay out the finished results as they are: one brand film and seven per-product ads,
-with no per-character training.
+We shipped an ad campaign built around a mascot. It is one brand film and seven per-product ads,
+made from four character stills and one gray cutout video written in Python, with no per-character
+training. The method is written up in [the previous post](/tech-blog/en/research/mascot-ad-stills-vs-storyboard/),
+and here we lay out the finished results as they are.
 
 ![Illustration of the core idea of Seven mascot ads: the films we actually shipped](/assets/images/seven-mascot-ads-shipped-hero.webp)
 *A visual metaphor for the article's key idea.*

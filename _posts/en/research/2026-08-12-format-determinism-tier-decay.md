@@ -16,7 +16,7 @@ categories:
 author_profile: true
 toc: true
 lang: en
-canonical_url: https://thakicloud.com/tech-blog/en/research/format-determinism-tier-decay/
+canonical_url: "https://thakicloud.com/tech-blog/en/research/format-determinism-tier-decay/"
 ---
 
 If you have a batch pipeline that hands structured output to a low-cost model tier, watched the output format keep drifting, and settled on escalating to a higher tier as your default fix, this paper is going to make you reconsider that call. Its core claim is simple: before concluding that format drift comes from insufficient model grade, you first have to separate whether the failure comes from too many rules, or from handing the format itself to the model in the first place. If it is the latter, letting code own the format structurally beats escalating to a pricier tier on cost.
@@ -54,9 +54,11 @@ The paper also explicitly rules out a tempting third option: escalating to a hig
 
 The third contribution is an experimental protocol for testing all of these claims. Holding rule count fixed at three to five, similar to the incident, the design crosses three model tiers with three format-freedom conditions to make nine cells, and repeats each cell at least 30 times, varying prompts and model checkpoints. There are five measurement metrics: shape entropy, which tracks how many forms the same field scatters into; the one-line contract violation rate; the parse failure rate for hand-written JSON; content correctness measured independently of format; and realized cost per successful item, in units of what actually gets billed. The fourth metric in particular must be secured with pre-determined ground truth or human grading, and must not be replaced by an LLM judge, because that is precisely where self-favoring bias would contaminate the comparison. What this design is meant to confirm is whether the format-freedom axis actually produces a meaningful difference even when rule count is held fixed, and whether the cost model's dominance condition matches measured data. The authors leave open the possibility of a separate follow-up experiment that also varies rule count, noting that fully separating the incident's two competing interpretations, output-space freedom versus rule conflict, would require exactly that.
 
-## What This Leaves for the Company, Society, and Science
+## What It Leaves: Not an Answer, a Form of Judgment
 
-Where this paper is most practically useful is in attaching a quantitative basis to our internal skill-design rules. Which batch skills need a code validation gate and which are fine with prompting alone used to rest only on incident-driven rules of thumb; now it can be judged against two variables, the tier cost multiple and the baseline compliance rate. More broadly, the logic that adding a single code-validation layer, even at a cheap model tier, can get you output reliability on par with a pricier model reads as a basis for lowering the operating cost of automated services that demand precise formats, narrowing accessibility gaps for that kind of service. Scientifically, what is new is setting up an axis, how freely the format is left to the model, orthogonal to the single axis, how many rules there are, that instruction-following-degradation research has mostly measured along until now. Naming a degradation axis that does not overlap with existing rule-count research clarifies, by itself, what future experiments should control for and what they should vary.
+Whether to promote the tier or add a code validation gate now has two variables to decide it against: the tier cost multiple and the baseline format compliance rate. A rule of thumb drawn from a single incident no longer carries that call.
+
+The scholarly contribution sits beside it. Instruction-following-degradation research has measured degradation along one axis, how many rules there are. An orthogonal one, how freely the format is left to the model, splits what the next experiment controls for from what it varies.
 
 ## What This Paper Does Not Do
 
