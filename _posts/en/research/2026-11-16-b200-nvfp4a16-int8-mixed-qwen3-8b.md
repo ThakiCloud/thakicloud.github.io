@@ -125,6 +125,8 @@ The A81 checkpoint we are releasing was saved separately, then reloaded and veri
 
 Numeric accuracy was 2.20 points below BF16, with a 95% confidence interval of −4.13 to −0.27 points. We could not statistically rule out a loss larger than the −3 point limit, so numeric accuracy needs its own validation before any commercial use.
 
+**Correction (2026-12-24):** The numeric scorer we used read only the first line after "Final answer:", so correct answers written as a math block on the next lines were counted as wrong. After rescoring the stored outputs with a fixed scorer, the difference from BF16 is −1.21 points (95% CI −2.95 to +0.52). The lower bound now sits just above the −3 point limit. This is an after-the-fact rescoring and does not replace the preregistered test. No gate verdict changed. The paragraph above keeps the values as first published.
+
 This is a research-release verification of one saved checkpoint. Passing the preregistered gates is not commercial service approval, and it does not guarantee performance on other hardware or operating environments.
 
 ## Closing

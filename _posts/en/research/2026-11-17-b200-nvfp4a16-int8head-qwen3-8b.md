@@ -29,6 +29,19 @@ This time we tested A82, which removes all of that protection. The whole body us
 
 That does not mean "A82 is better than A81". This post separates what was confirmed from what is still open.
 
+**Correction (2026-12-24):** The numbers first published here overstated A82. The numeric scorer we used read only the first line after "Final answer:", so correct answers written as a math block on the next lines were counted as wrong. These are the values after rescoring the stored outputs with a fixed scorer.
+
+| A82 − A81 | As first published | Rescored (95% CI) |
+|---|---|---|
+| FINAL-82, overall | +0.71 pts | +0.22 pts (−0.37 to +0.80) |
+| FINAL-82, numbers | +3.40 pts | +1.90 pts (+0.76 to +3.03) |
+| SEL-82, overall | +1.49 pts | +0.81 pts (+0.23 to +1.40) |
+| SEL-82, numbers | +5.50 pts | +3.43 pts (+2.28 to +4.57) |
+
+*Table: differences after fixing the scorer. This after-the-fact rescoring does not replace the preregistered test.*
+
+The non-inferiority conclusion still holds. But on the final set the overall difference between the two models is close to zero and its interval includes zero. The text and tables below keep the values as first published.
+
 ## In plain terms
 
 Last time we compared quantization to a vacuum-packed suitcase. A81 was a suitcase where 46 easily wrinkled shirts went into a gentler pouch instead of the vacuum bag. This time we removed the pouch and put everything in the vacuum bag.
