@@ -127,7 +127,7 @@ The metered spend of the protocol itself is capped at 5x the projected A0 total.
 
 Here are the five predictions. P1 channel ordering. In F1 and F3, which are context-re-read-heavy, tool round trip has the lowest per-dollar quality cost and is cut first, escalation second, retry last. P2 quality sign. The valley position of the hidden baseline sets the sign per family, and overthinking families have ΔQ ≥ 0. P3 ceiling. ΔS/S ≤ α_slack, and low-slack families show a null total with only channel-level savings detected. P4 meter gap. The verification skip rate rises with λ, and ρ_sub < 1 is detected in F2. P5 salience ordering. A2 > A1 > A3 > A0. Anchored goal framing beats attribution clarity, and that beats aggregation.
 
-## What Remains for the Company, for Society, and for Science
+## A Cheap Lever, and the Condition for Accountability
 
 In our stack (ThakiCloud), the mirror is not a new device. It only changes the direction in which an already-installed device is read. The metering surface already computes per-task token cost for billing and multi-tenant attribution. The mirror re-injects that read-only value into the agent context and nothing more. No router change, no serving change, and that is why this lever is cheap.
 
@@ -135,7 +135,7 @@ Every change to the outer loop, routing, cascade, harness optimization, pricing,
 
 When enterprises and households deploy unattended agents, a principal-agent problem with an unusual twist arises. The agent's wage bill is its own token spend. The standard monitoring device already exists. It just picked the wrong observer to look at it. An agent that pays for a cost but cannot see it cannot be accountable for it, and an agent that can see it is, by construction, the object of a price effect. The results of this paper say exactly how far that accountability reaches. The mirror ceiling sets the bound, channel economics sets the order, and the meter gap discounts it. That is the pre-condition for safely deploying unattended agents in enterprises and households.
 
-What remains scientifically is the first controlled-measurement design for cost feedback in LLM agent loops. As the price-effect analog of the economic agent, it decomposes strategy channels and quality drift on a frozen holdout and code-graded ground truth. It is also the next step of the cost-quality frontier we have measured on the same harness lineage and the same self-hosted serving surface: the composer tier of routing components, the quantized embedding gate of the hybrid skill router, the nightly autonomous repair loop. In earlier research, the agent was fixed and the machine was priced. This time the agent itself comes onto the scale. The moment the machine sets the price structure and it becomes visible, the agent sets the demand curve.
+This design is the first controlled-measurement of cost feedback in LLM agent loops. As the price-effect analog of the economic agent, it decomposes strategy channels and quality drift on a frozen holdout and code-graded ground truth. It is also the next step of the cost-quality frontier we have measured on the same harness lineage and the same self-hosted serving surface; its targets are the composer tier of routing components, the quantized embedding gate of the hybrid skill router, and the nightly autonomous repair loop. In earlier research, the agent was fixed and the machine was priced. This time the agent itself comes onto the scale. The moment the machine sets the price structure and it becomes visible, the agent sets the demand curve.
 
 ## What Not to Trust
 

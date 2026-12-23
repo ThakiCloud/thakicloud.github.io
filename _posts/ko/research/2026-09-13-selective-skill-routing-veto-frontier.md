@@ -89,13 +89,13 @@ RRF 마진은 유한한 순위 격자 위의 값이라 도달 가능한 범위�
 
 ![selective-skill-routing-veto-frontier 슬라이드 1](/assets/images/selective-skill-routing-veto-frontier-slide-01.webp)
 
-## 회사에, 사회에, 과학에 남는 것
+## 모른다는 것을 말하는 라우터
 
-회사 쪽으로는 두 가지가 남습니다. 첫째, 거부 레이어가 ThakiCloud 자체의 2,000개 스킬 레지스트리에서 틀린 라우팅으로 통째로 날아가는 실행을 줄여냅니다. 심판 호출은 그 이관이 비용을 갚는 지점에서만 쓰입니다. Metis의 작업당 비용과 무인 자동화 신뢰성에 직접 닿는 레버입니다. 둘째, 인증 임계값이 embedding 쪽의 양자화 채택 조건을 크게 이완시킵니다. 라우터가 더 낮은 비트 폭에서 top-1을 지킬 수 있게 되면, 라우팅의 추론 비용도 함께 내려갑니다.
+거부 레이어는 ThakiCloud 자체의 2,000개 스킬 레지스트리에서 틀린 라우팅으로 통째로 날아가는 실행을 줄여냅니다. 심판 호출은 그 이관이 비용을 갚는 지점에서만 쓰입니다. Metis의 작업당 비용과 무인 자동화 신뢰성에 직접 닿는 레버입니다. 인증 임계값도 embedding 쪽의 양자화 채택 조건을 크게 이완시킵니다. 라우터가 더 낮은 비트 폭에서 top-1을 지킬 수 있게 되면, 라우팅의 추론 비용도 함께 내려갑니다.
 
-사회 쪽으로는 '자기 모른 것을 아는' 에이전트가 남습니다. 무인 에이전트의 예산은 실행과 의심, 두 가지에 쓰입니다. 정확도 중심의 프로그램은 전자를 최적화하고 후자를 무료인 것처럼 다룹니다. 이 논문은 둘을 하나의 상수 p*에서 교환한다고 보여줍니다. 2,000개 스킬 레지스트리가 무기한으로 돌 때, 자주 맞는 라우터와 틀려도 되는 라우터의 차이는 그 상수의 교정에서 나옵니다. 고비용의, 또는 환각적인 스킬 실행이 줄어듭니다. 무인 업무 자동화의 토큰과 에너지 footprint도 함께 낮아집니다.
+'자기 모른 것을 아는' 에이전트가 이 분석의 결과입니다. 무인 에이전트의 예산은 실행과 의심, 두 가지에 쓰입니다. 정확도 중심의 프로그램은 전자를 최적화하고 후자를 무료인 것처럼 다룹니다. 이 논문은 둘을 하나의 상수 p*에서 교환한다고 보여줍니다. 2,000개 스킬 레지스트리가 무기한으로 돌 때, 자주 맞는 라우터와 틀려도 되는 라우터의 차이는 그 상수의 교정에서 나옵니다. 고비용의, 또는 환각적인 스킬 실행이 줄어듭니다. 무인 업무 자동화의 토큰과 에너지 footprint도 함께 낮아집니다.
 
-과학 쪽으로는 비대칭 손실 아래 LLM 에이전트 스킬 라우팅의 첫 calibration과 selective prediction 분석입니다. 기존 learning-to-defer와 cascade 라우팅 연구는 모델 tier 사이에서 답을 이관합니다. 싼 tier가 실패해도 답이 degraded 될 뿐입니다. 스킬 라우터가 실패하면 실행 자체가 통째로 날아갑니다. 손실의 비대칭은 크기에서 오지 않습니다. 종류에서 옵니다. 그래서 break-even과 regret은 commit/doubt, 즉 확신과 의심이라는 행위 쌍에 대해 유도됩니다. cascade 연구가 쓰는 route/escalate 쌍과는 행위 자체가 다릅니다. RRF 마진의 calibration 오차(ECE, expected calibration error), coverage-risk 곡선, break-even abstention 임계값은 정확도 중심 라우팅 연구가 한 번도 재지 않은 축이고 이 논문은 그 축을 정형화합니다.
+기존 learning-to-defer와 cascade 라우팅 연구는 모델 tier 사이에서 답을 이관합니다. 싼 tier가 실패해도 답이 degraded 될 뿐입니다. 스킬 라우터가 실패하면 실행 자체가 통째로 날아갑니다. 손실의 비대칭은 크기에서 오지 않습니다. 종류에서 옵니다. 그래서 break-even과 regret은 commit/doubt, 즉 확신과 의심이라는 행위 쌍에 대해 유도됩니다. cascade 연구가 쓰는 route/escalate 쌍과는 행위 자체가 다릅니다. RRF 마진의 calibration 오차(ECE, expected calibration error), coverage-risk 곡선, break-even abstention 임계값은 정확도 중심 라우팅 연구가 한 번도 재지 않은 축입니다. 비대칭 손실 아래 LLM 에이전트 스킬 라우팅의 첫 calibration과 selective prediction 분석이고, 이 논문은 그 축을 정형화합니다.
 
 ![selective-skill-routing-veto-frontier 슬라이드 2](/assets/images/selective-skill-routing-veto-frontier-slide-02.webp)
 

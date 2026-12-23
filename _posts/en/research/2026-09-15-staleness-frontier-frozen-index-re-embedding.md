@@ -88,13 +88,13 @@ The paper also evaluates a threshold policy that re-embeds once cumulative loss 
 
 The operating recipe is short. Measure C_re once, measure c_q over a week of real traffic, compute ρ, read off the cadence, and schedule the re-embeddings. ρ must be recomputed every month. κ flows with the evolution loop, and the more descriptions get rewritten, the shorter the optimum becomes. In library terms, if the librarian reshelves the stacks often, the catalog has to be rewritten often.
 
-## What Remains for the Company, for Society, and for Science
+## A Budget for When to Re-embed
 
-For the company, a concrete re-embedding budget remains. Instead of re-embedding the 2,000-skill registry every night unconditionally, or never, the fleet re-embeds only when the measured accuracy decay cost exceeds the measured index rewrite cost. That protects the recorded routing metrics from the quiet decay created by the evolution loop's own churn.
+Instead of re-embedding the 2,000-skill registry every night unconditionally, or never, the fleet re-embeds only when the measured accuracy decay cost exceeds the measured index rewrite cost. A concrete re-embedding budget is settled here. That protects the recorded routing metrics from the quiet decay created by the evolution loop's own churn.
 
-For society, a budget that self-evolving agents were missing remains. Self-improving agent systems are spreading, but without a freshness budget, the autonomous skill evolution those systems depend on quietly rots the router that allocates the work. A published accuracy decay law and break-even cadence rule lower the compute and energy cost of trustworthy self-evolution automation for any team running an agent harness.
+Self-evolving agents were missing a freshness budget. Self-improving agent systems are spreading, but without that budget the autonomous skill evolution those systems depend on quietly rots the router that allocates the work. A published accuracy decay law and break-even cadence rule lower the compute and energy cost of trustworthy self-evolution automation for any team running an agent harness.
 
-For science, the time axis that static benchmarks cannot see remains. This paper makes index age the variable for a hybrid retrieval index under controlled registry churn and derives the accuracy decay law and the cost-optimal re-embedding cadence. It extends the static registry size scaling law onto the time axis. When the two studies are combined, the accuracy surface A(N, t; κ) spanning size and time is complete. The paper pre-registers a measurement protocol to re-anchor the terminal parameters in a 30-day frozen arm and to falsify the decay law under controlled churn injection and numeric criteria.
+The time axis that static benchmarks cannot see is this paper's variable. It makes index age the variable for a hybrid retrieval index under controlled registry churn and derives the accuracy decay law and the cost-optimal re-embedding cadence. It extends the static registry size scaling law onto the time axis. When the two studies are combined, the accuracy surface A(N, t; κ) spanning size and time is complete. The paper pre-registers a measurement protocol to re-anchor the terminal parameters in a 30-day frozen arm and to falsify the decay law under controlled churn injection and numeric criteria.
 
 <!-- nlm-visual -->
 ![Key-concept summary infographic 2](/assets/images/posts/news/staleness-frontier-frozen-index-re-embedding/en/nlm-infographic-2.webp)

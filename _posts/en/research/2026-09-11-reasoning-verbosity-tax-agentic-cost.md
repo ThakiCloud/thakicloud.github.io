@@ -125,13 +125,13 @@ The price of compact is monitorability. Short chains are hard to monitor, and a 
 
 Translated into carbon, reducing the compounding tax is reducing the re-send prefill compute per task. It is the p_in term of the lemma. A dial that cuts energy without touching the accuracy of turns that did not need it, and that runs without any training.
 
-## What Remains for the Company, for Society, and for Science
+## From a Handle to a Budget
 
-For the company, what remains is the tax the ledger sees. Our token factory prices text tokens, but unattended agent loops re-emit reasoning every turn. The BFCL baseline of the 27B teacher was measured with the thinking state implicitly set. This paper turns the enable_thinking/no_think handles already attached to the repo into measured per-turn verbosity cost and quality-per-dollar break-even. Metis can now set thinking on/off and budget per workload class on H200, and instead of continuing to pay an invisible compounding tax, it watches the tax and trims the budget.
+The ledger sees the price of a text token. Our token factory prices text tokens, but unattended agent loops re-emit reasoning every turn. The BFCL baseline of the 27B teacher was measured with the thinking state implicitly set. This paper turns the enable_thinking/no_think handles already attached to the repo into measured per-turn verbosity cost and quality-per-dollar break-even. Metis can now set thinking on/off and budget per workload class on H200, and instead of continuing to pay an invisible compounding tax, it watches the tax and trims the budget.
 
-For society, what remains is the dial. Reasoning tokens are a large and fast-growing share of inference spend and energy. Making the explicit-versus-compact frontier reproducible on open weights (the Qwen3 family) with our harness keeps agent AI in the cheap price band. What is left for the operator is a measured dial that cuts cost and carbon without giving up tool-calling and routing reliability.
+Reasoning tokens are a large and fast-growing share of inference spend and energy. Making the explicit-versus-compact frontier reproducible on open weights (the Qwen3 family) with our harness keeps agent AI in the cheap price band. What the operator gets is a measured dial that cuts cost and carbon without giving up tool-calling and routing reliability.
 
-For science, what remains is the first compounding formalization. BDH-CQ's latent reasoning efficiency claim is converted into a per-turn cost-quality frontier of agentic serving. The format/density axis is orthogonal to the effort axis (our 07-29 Effort-Routing study) and to the model size axis (distillation). This paper is the first to show how the per-turn verbosity tax compounds in a multi-turn agent loop on H200.
+What this paper contributes is the formalization of compounding. BDH-CQ's latent reasoning efficiency claim is converted into a per-turn cost-quality frontier of agentic serving. The format/density axis is orthogonal to the effort axis (our 07-29 Effort-Routing study) and to the model size axis (distillation). This paper is the first to show how the per-turn verbosity tax compounds in a multi-turn agent loop on H200.
 
 <!-- nlm-visual -->
 ![Key-concept summary infographic 2](/assets/images/posts/news/reasoning-verbosity-tax-agentic-cost/en/nlm-infographic-2.webp)

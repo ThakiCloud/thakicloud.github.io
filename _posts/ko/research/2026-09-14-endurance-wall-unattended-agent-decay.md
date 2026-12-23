@@ -90,13 +90,13 @@ baseline 터미널 실패 세분화에서 두 가지 구조적 사실이 보입�
 
 ![endurance-wall-unattended-agent-decay 슬라이드 4](/assets/images/endurance-wall-unattended-agent-decay-slide-04.webp)
 
-## 회사에, 사회에, 과학에 남는 것
+## 사람 checkpoint 없이 얼마나 돌 수 있는가
 
-회사(ThakiCloud) 쪽으로는, 이미 밤사이 무인 루프(skill evolution, paper pipeline, research lab)를 돌리고 work automation을 파는 입장에서, endurance decay 곡선과 horizon별 실패 세분화가 '사람 checkpoint 없이 얼마나 많은 연속 가동을 신뢰할 수 있는가'에 대한 증거 기반 숫자를 줍니다. 그리고 어떤 개입을 먼저 배포할지를 랭킹하는 것입니다. compaction이 먼저, veto escalation이 둘째, checkpoint는 독립 검증이 루프 안에 있는 경우에만. 무인 신뢰성이 희망에서 운영 다이얼로 넘어옵니다.
+이미 밤사이 무인 루프(skill evolution, paper pipeline, research lab)를 돌리고 work automation을 파는 ThakiCloud에게, endurance decay 곡선과 horizon별 실패 세분화는 '사람 checkpoint 없이 얼마나 많은 연속 가동을 신뢰할 수 있는가'에 대한 증거 기반 숫자를 줍니다. 어떤 개입을 먼저 배포할지도 랭킹합니다. compaction이 먼저, veto escalation이 둘째, checkpoint는 독립 검증이 루프 안에 있는 경우에만. 무인 신뢰성이 희망에서 운영 다이얼로 넘어옵니다.
 
-사회 쪽으로는, 완전한 업무 자동화의 약속은 무인 운영 위에 서 있기 때문. 그런데 시간에서 날까지 연속 에이전트 루프가 언제, 왜 조용히 degradation하는지에 대한 공개 측정은 존재하지 않았습니다. endurance wall과 가장 싼 고칠 것을 정량화하는 것은 엔터프라이즈에 무인 AI를 안전하게 배포하기의 전제인 셈입니다. 실패 cascade가 증폭되어 들어가는 헛된 토큰과 에너지도 함께 줄입니다.
+완전한 업무 자동화의 약속은 무인 운영 위에 서 있습니다. 그런데 시간에서 날까지 연속 에이전트 루프가 언제, 왜 조용히 degradation하는지에 대한 공개 측정은 존재하지 않았습니다. endurance wall과 가장 싼 고칠 것을 정량화하는 것은 엔터프라이즈에 무인 AI를 안전하게 배포하기의 전제입니다. 실패 cascade가 증폭되어 들어가는 헛된 토큰과 에너지도 함께 줄어듭니다.
 
-과학 쪽으로는, 지금까지의 에이전트 신뢰성 연구는 짧은 벤치마크에서 작업별 성공률을 측정하는 것입니다. 이 논문은 경과 무인 시간을 1급 실패 축으로 도입합니다. survival curve, horizon별 실패 세분화, 개입 ablation. 측정 대상이 개선과 overfit인 overnight evolution 연구(train/holdout Goodhart shift, scaffold self-tuning)와 반대 동학이고 end-to-end 성공률만 보고 언제 왜 루프가 죽는지 분해하지 않는 long-horizon 에이전트 작업의 한 단계 업그레이드입니다.
+에이전트 신뢰성 연구는 지금까지 짧은 벤치마크에서 작업별 성공률을 측정하는 데 머물러 있었습니다. 이 논문은 경과 무인 시간을 1급 실패 축으로 도입합니다. survival curve, horizon별 실패 세분화, 개입 ablation. 측정 대상이 개선과 overfit인 overnight evolution 연구(train/holdout Goodhart shift, scaffold self-tuning)와 반대 동학이고, end-to-end 성공률만 보고 언제 왜 루프가 죽는지 분해하지 않는 long-horizon 에이전트 작업보다 한 단계 업그레이드입니다.
 
 ## 아직 못 믿을 부분
 

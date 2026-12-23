@@ -133,7 +133,7 @@ power analysis는 실측 agentic-coding 분산의 run-to-run CV 0.35와 cross-ar
 
 ![cost-mirror-agent-cost-feedback 슬라이드 3](/assets/images/cost-mirror-agent-cost-feedback-slide-03.webp)
 
-## 회사에, 사회에, 과학에 남는 것
+## 싼 레버와 책임의 조건
 
 우리 stack(ThakiCloud)에서는 mirror가 새 장치가 아니라, 이미 달린 장치를 읽는 방향만 바꿉니다. metering surface은 billing과 multi-tenant attribution용으로 작업당 토큰 비용을 이미 계산하고 있습니다. mirror는 그 read-only 값을 에이전트 컨텍스트에 re-inject할 뿐입니다. router 변경도 serving 변경도 필요하지 않고 그게 이 레버가 싼 이유입니다.
 
@@ -141,7 +141,7 @@ power analysis는 실측 agentic-coding 분산의 run-to-run CV 0.35와 cross-ar
 
 기업과 가정이 unattended agent를 배포하면, 특이한 twist를 가진 principal-agent 문제가 생깁니다. 에이전트의 임금 bill은 자기 토큰 지출입니다. 표준 monitoring device는 이미 존재하지만, 바라보는 관찰자를 잘못 골랐습니다. 비용을 지지만 볼 수 없는 에이전트는 그 비용에 대해 책임질 수 없고 볼 수 있는 에이전트는 구성상 price effect의 대상이 됩니다. 이 논문의 결과들은 그 accountability가 어디까지 미치기를 정확히 말합니다. mirror ceiling으로 상한이 정해지고 채널 경제학으로 순서가 정해지고 meter gap으로 할인됩니다. 이것이 unattended agent의 안전한 기업·가정 배포를 위한 pre-condition입니다.
 
-과학적으로 남는 것은 cost feedback의 LLM agent loop에 대한 첫 controlled measurement 설계입니다. economic agent의 price effect analog로서, 전략 채널과 quality drift를 frozen holdout과 code-graded ground truth 위에서 분해하는 것. 그리고 같은 harness lineage, 같은 self-hosted serving surface에서 저희가 측정한 cost-quality frontier의 다음 단계입니다. routing component의 composer tier, hybrid skill router의 quantized embedding gate, nightly autonomous repair loop. 그전 연구에서는 에이전트가 고정되고 기계가 priced였습니다. 이번에는 에이전트 자체가 scale 위에 오릅니다. 기계가 가격 구조를 정하고 보이는 순간 에이전트가 수요 곡선을 정합니다.
+이 설계는 cost feedback의 LLM agent loop에 대한 첫 controlled measurement입니다. economic agent의 price effect analog로서, 전략 채널과 quality drift를 frozen holdout과 code-graded ground truth 위에서 분해합니다. 같은 harness lineage, 같은 self-hosted serving surface에서 저희가 측정한 cost-quality frontier의 다음 단계이기도 합니다. 대상은 routing component의 composer tier, hybrid skill router의 quantized embedding gate, nightly autonomous repair loop입니다. 그전 연구에서는 에이전트가 고정되고 기계가 priced였습니다. 이번에는 에이전트 자체가 scale 위에 오릅니다. 기계가 가격 구조를 정하고 보이는 순간 에이전트가 수요 곡선을 정합니다.
 
 ![cost-mirror-agent-cost-feedback 슬라이드 4](/assets/images/cost-mirror-agent-cost-feedback-slide-04.webp)
 

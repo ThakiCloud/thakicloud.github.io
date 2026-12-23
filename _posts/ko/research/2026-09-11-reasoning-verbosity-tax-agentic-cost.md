@@ -133,13 +133,13 @@ carbon으로 번역하면, compounding 세를 줄이는 것은 작업당 재전�
 
 ![reasoning-verbosity-tax-agentic-cost 슬라이드 4](/assets/images/reasoning-verbosity-tax-agentic-cost-slide-04.webp)
 
-## 회사에, 사회에, 과학에 남는 것
+## 손잡이에서 예산으로
 
-회사에 남는 것은 장부가 보는 세다. 저희 token factory는 text 토큰에 가격을 매기지만 unattended 에이전트 루프는 매 턴 reasoning을 다시 뿜는다. 27B teacher의 BFCL baseline은 thinking state가 암묵적으로 놓인 채로 잰 것이었다. 이 논문은 repo에 이미 달린 enable_thinking/no_think 손잡이를 measured per-turn verbosity cost와 quality-per-dollar break-even으로 바꾼다. Metis는 이제 H200에서 워크로드 클래스별로 thinking on/off budget을 설정할 수 있고 보이지 않는 compounding 세를 계속 치는 대신 그 세를 보며 budget을 줄인다.
+장부가 보는 것은 text 토큰 단가입니다. 저희 token factory는 text 토큰에 가격을 매기지만 unattended 에이전트 루프는 매 턴 reasoning을 다시 뿜습니다. 27B teacher의 BFCL baseline은 thinking state가 암묵적으로 놓인 채로 잰 것이었습니다. 이 논문은 repo에 이미 달린 enable_thinking/no_think 손잡이를 measured per-turn verbosity cost와 quality-per-dollar break-even으로 바꿉니다. Metis는 이제 H200에서 워크로드 클래스별로 thinking on/off budget을 설정할 수 있고, 보이지 않는 compounding 세를 계속 치는 대신 그 세를 보며 budget을 줄입니다.
 
-사회에 남는 것은 dial이다. reasoning 토큰은 inference 지출과 에너지의 크고 빠르게 자라는 비중이다. explicit 대 compact frontier를 open weights(Qwen3 가문)와 저희 harness로 재현 가능하게 만들면, 에이전트 AI가 싼 가격대에서 유지된다. tool-call과 routing reliability를 잃지 않으면서 cost와 carbon을 줄이는, 측정된 dial이 운영자에게 남는다.
+reasoning 토큰은 inference 지출과 에너지에서 비중이 빠르게 커지는 항목입니다. explicit 대 compact frontier를 open weights(Qwen3 가문)와 저희 harness로 재현 가능하게 만들면 에이전트 AI가 싼 가격대에서 유지됩니다. tool-call과 routing reliability를 잃지 않으면서 cost와 carbon을 줄이는, 측정된 dial이 운영자에게 남습니다.
 
-과학에 남는 것은 첫 compounding 정형화다. BDH-CQ의 latent reasoning 효율 claim이 agentic serving의 per-turn cost-quality frontier로 변환된다. 형식/밀도 축은 effort 축(저희 07-29 Effort-Routing 연구)과 model size 축(distillation)과 직교한다. H200의 멀티턴 에이전트 루프에서 per-turn 과잉세가 어떻게 compounding하는지를 처음 보여 주는 것이 이 논문이다.
+이 논문이 남기는 기여는 compounding의 정형화입니다. BDH-CQ의 latent reasoning 효율 claim이 agentic serving의 per-turn cost-quality frontier로 변환되고, 형식/밀도 축은 effort 축(저희 07-29 Effort-Routing 연구)과 model size 축(distillation)과 직교합니다. H200의 멀티턴 에이전트 루프에서 per-turn 과잉세가 어떻게 compounding하는지를 처음 보여 주는 것이 이 논문입니다.
 
 ## 못 믿을 부분
 
