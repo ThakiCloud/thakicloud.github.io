@@ -26,7 +26,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This post is for engineering leads at Korean enterprises in finance, public sector, and insurance who are evaluating decision APIs. The short version: TypeSafe's Jev created the decision model category, a model that takes state and a typed question and returns calibrated probabilities instead of text, and ThakiCloud built a Korean, on-prem counterpart that exposes the same API shape so we could run the same questions through both. Some sets we win, some we lose, and one decisive comparison is still missing.
+If you are an engineering lead evaluating decision APIs at a Korean enterprise in finance, public sector, or insurance, the short version is this: TypeSafe's Jev created the decision model category, a model that takes state and a typed question and returns calibrated probabilities instead of text, and ThakiCloud built a Korean, on-prem counterpart that exposes the same API shape so we could run the same questions through both. Some sets we win, some we lose, and one decisive comparison is still missing.
 
 How this model was trained and what the contrast pairs actually changed is covered in the earlier post, [Teaching a 4B Model to Judge Numbers in Korean Statutes](/tech-blog/en/research/k-decision-4b-numeric-contrast-pairs/). This post puts that model next to Jev.
 

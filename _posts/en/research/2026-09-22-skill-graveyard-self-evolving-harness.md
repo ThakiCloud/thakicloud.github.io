@@ -97,7 +97,7 @@ The paper also fixes a pre-registered measurement protocol. Cohorts are assemble
 
 There are three falsification thresholds. If the upper end of the 95 percent bootstrap confidence interval for the counterfactual ΔRecall@5 is at or below 0.02, the net-capability story is empty: the loop is stamping out skills that do not carry the score. If the visible-sealed pass-rate gap is within noise, Proposition 3 is practically empty: the gate is effectively sealed. If the upper end of the 95 percent confidence interval for the graveyard tax τ is below 0.001 per routing event per dead skill, Proposition 5 and the retirement-design implication collapse.
 
-## What Remains for the Company, for Society, and for Science
+## What Is Left: A Survivor-Rate Budget, a Safety Pattern for Unattended Self-Modification, and Harness Lifecycle Economics
 
 For the company, what remains is the survivor-rate budget. In a harness with more than 2,000 skills, this budget quantifies how far the overnight self-evolution loop grows net capability beyond merely avoiding regressions. Measured across the full lifecycle, generation, holdout pass, real use, and retirement, it gives skill generation and retirement policy, and loop operation, explicit operating metrics and a cost basis.
 

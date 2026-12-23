@@ -72,7 +72,7 @@ The judge lever is dominated. Q_J(k)=β(1-(1-q)^k), and as long as β is at or b
 ![Cost-Quality Frontier of the Sampling Levers](/assets/images/posts/research/validator-dividend-tool-call-consensus/fig_cost_quality_frontier.webp)
 *Quality and expected cost of the six arms (A0 k=1, VTR-2, tier r=2 q'=0.95, MAJ-3, gate+MAJ-3, MAJ-5). Values computed with the closed-form expressions of the q=0.9, p_d=0.07, p_s=0.03 interpretation model; not measured. The dashed line is the baseline quality-per-dollar q/c.*
 
-## What It Leaves for the Company, Society, and Science
+## What Is Left: Four Sampling-Policy Rules, Large-Model-Grade Tool-Calling on Cheap Quantized Inference, and a Quality-per-Dollar Frontier
 
 The analysis compresses the sampling policy for unattended agent loops into four rules. First, always gate with n_max=2. It is the cheapest lever, with a margin cost of c/q per quality unit, and it ends on a single sample with probability 1-p_d. Second, add consensus once you pass the gate ceiling. If the target exceeds q/(1-p_d), add MAJ-3; in the single-silent-argument regime, add ARG-3. Third, upgrade tiers only at the crossover, namely when (r-1)·d_k>2(q'-q) no longer holds: when the remaining silent mass passes the target, or when the consensus MCD exceeds the tier MCD. Fourth, do not use the judge lever while a deterministic validator exists. It is a dominated lever, reserved for validator-free regimes.
 

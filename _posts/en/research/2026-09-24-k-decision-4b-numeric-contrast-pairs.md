@@ -23,7 +23,7 @@ toc_label: "Table of Contents"
 canonical_url: "https://thakicloud.com/tech-blog/en/research/k-decision-4b-numeric-contrast-pairs/"
 ---
 
-This post is for engineers who train domain decision models on small GPUs, especially teams that need to get numbers right inside Korean statutes or administrative excerpts. The short version: adding 6,000 contrast pairs whose gold answers are computed by code, not labeled by a human or another model, raised accuracy on a sealed evaluation set by 13.8 percentage points, and nearly all of that gain landed inside one question type that asks the model to reason about a number.
+If you train domain decision models on small GPUs and need to get numbers right inside Korean statutes or administrative excerpts, adding 6,000 contrast pairs whose gold answers are computed by code, not labeled by a human or another model, raised accuracy on a sealed evaluation set by 13.8 percentage points, and nearly all of that gain landed inside one question type that asks the model to reason about a number.
 
 ThakiCloud released this model under the name K-Decision. It is a 4B Korean typed-decision model that takes a statute clause or an administrative excerpt together with a typed question and outputs calibrated probabilities instead of generating a sentence. The weights are on Hugging Face at `ThakiCloud/kd-4b-ko-v0` (https://huggingface.co/ThakiCloud/kd-4b-ko-v0), and the recommended adapter is `kotdaihubv2num2-s1`. The base model carries an Apache 2.0 license; only the weights are released, and several of the training datasets are not redistributed. This post covers how the model was trained, what the contrast pairs actually changed, and where they did not.
 

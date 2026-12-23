@@ -22,7 +22,7 @@ toc_label: "Table of Contents"
 canonical_url: "https://thakicloud.com/tech-blog/en/research/human-ko-enterprise-policy-action-model/"
 ---
 
-This post is for AI adoption leads and engineering leads at financial, public-sector, and service companies who want to automate customer support or internal work with agents in Korean. By the end you should be able to judge where and how to plug in a Korean model that decides, within company rules, whether to execute, ask a follow-up, get confirmation, hand off to a person, or refuse.
+If you automate customer support or internal work with agents at a financial, public-sector, or service company, you have to decide where and how to plug in a Korean model that chooses, within company rules, whether to execute, ask a follow-up, get confirmation, hand off to a person, or refuse.
 
 The genuinely hard part of an enterprise agent is not knowing the right answer to a question. It is choosing what to do with this request, right now, inside the company's rules and their exception clauses. A wrong answer can be corrected later. A payment executed without confirmation, or an account setting changed outside someone's authority, is an incident the moment it happens.
 
