@@ -91,7 +91,7 @@ The falsification conditions are four. R1: if a structural-match adjacent pair i
 
 The thresholds are fixed before the paid sweep runs. The protocol's outputs are three: a gate-safety certificate at gate level 0.85 under structural matching, a confounded-pair list for judge escalation, and an estimate of the grade tax ρ for the evaluation budget.
 
-## So what changes: company, society, science
+## So what changes
 
 What stays at the company is the grader-audit protocol for the overnight research loop. It quantifies when a paid LLM verdict is strictly needed and when free deterministic grading preserves the rankings, cutting evaluation cost. Arm promotion and tier routing are decisions that reach production. This protocol removes the quiet error source in which rankings flip silently when the grader is swapped, out of those decisions.
 

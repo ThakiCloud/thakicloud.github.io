@@ -77,7 +77,7 @@ The quality side is inactive from start to finish. Since the SLO of 0.85 is belo
 
 Under the premise that tokens are time, each compiled run at ρ ≈ 0.06 gives back about 8 seconds of decode. If the fleet execution share φ_c belongs to the families that pass the rule, the ρ 0.03 to 0.10 band, the total token budget shrinks by that share times 13 to 25%. At φ_c = 0.3, that is a 4 to 7% savings of the total token budget with no new hardware. There are side benefits that are not a budget line. The compiled path makes per-task cost almost deterministic. On the replay-dominated path, only fallback and recompilation vary. It suppresses the run-to-run variance in which the same task consumes an order of magnitude or more in tokens between executions, and capacity planning returns to an average-rate problem.
 
-## So What Changes: Company, Society, Science
+## So What Changes
 
 What remains for the company is a compilation policy for the unattended loop. The overnight autonomous loop of the ThakiCloud AI platform now carries a quantitative break-even rule that judges which repeated task to compile into a skill routine. The token and time spend of recurring tasks is amortized along the time axis. It can be measured directly with the Metis token counter. Every input of the frontier, recurrence λ, churn μ, per-slot drift ρ, and operating window τ, is read from the logs the production harness already uses. The measurement protocol stands these inputs on BFCL-style parameterized function-call families and deterministic success checks.
 

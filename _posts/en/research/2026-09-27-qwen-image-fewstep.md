@@ -1,6 +1,6 @@
 ---
 title: "Qwen-Image-2.1 in 5 Steps: One LoRA, One Fifth the Cost"
-excerpt: "For teams running image generation in production and watching the GPU bill climb: dropping a single LoRA adapter onto Qwen-Image-2.1 takes 40 sampling steps down to 8, or even 5, and quality comes out ahead of the original rather than behind it."
+excerpt: "Serving an image model means paying for 40 sampling steps on every picture. Dropping a single LoRA adapter onto Qwen-Image-2.1 takes those 40 steps down to 8, or even 5, and quality comes out ahead of the original rather than behind it."
 seo_title: "Qwen-Image-2.1 in 5 Steps: One LoRA, One Fifth the Cost"
 seo_description: "ThakiCloud releases Qwen-Image-2.1 FewStep LoRA adapters. An in-house DMD2 trainer delivers up to 8.2x faster inference with quality that matches or beats the 40-step base model."
 date: 2026-09-27
@@ -26,7 +26,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-For teams running image generation in production and watching the GPU bill climb, here is the short version: dropping a single LoRA adapter onto Qwen-Image-2.1 takes 40 sampling steps down to 8, or even 5, and quality comes out ahead of the original rather than behind it. We released both adapters on [Hugging Face](https://huggingface.co/ThakiCloud/Qwen-Image-2.1-FewStep-v0.1), with supporting material in the [collection](https://huggingface.co/collections/ThakiCloud/qwen-image-21-few-step-distillation-6ab84f9aeaeed75d3a78e38a).
+Serving an image model means paying for 40 sampling steps on every single picture. Dropping a single LoRA adapter onto Qwen-Image-2.1 takes those 40 steps down to 8, or even 5, and quality comes out ahead of the original rather than behind it. We released both adapters on [Hugging Face](https://huggingface.co/ThakiCloud/Qwen-Image-2.1-FewStep-v0.1), with supporting material in the [collection](https://huggingface.co/collections/ThakiCloud/qwen-image-21-few-step-distillation-6ab84f9aeaeed75d3a78e38a).
 
 ![A cascade of small tiles converging into a single glowing block: 40 steps compressed to 5](/assets/images/qwen-image-fewstep-hero.webp)
 

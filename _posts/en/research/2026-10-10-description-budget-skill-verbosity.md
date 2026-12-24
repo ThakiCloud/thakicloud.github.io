@@ -21,6 +21,7 @@ author_profile: true
 toc: true
 canonical_url: "https://thakicloud.com/tech-blog/en/research/description-budget-skill-verbosity/"
 ---
+
 If you run a retrieval-based agent harness with a skill registry, or you own a system that injects skill descriptions into the per-request prompt, this article is for you. In that architecture, the description is the point where retrieval precision and per-request token cost are traded at the same time. This paper amounts to a closed-form answer to that trade. ThakiCloud's latest paper, **"The Description Budget: Measuring the Retrieval-Precision versus Prompt-Inflation Frontier of Skill-Description Verbosity Across Registry Sizes in a 2,200-Skill Agent Harness"**, formalizes the dual role of a skill description, index signal and prompt payload, as a description-budget problem. It answers two questions: how much description text each skill needs, and how the precision-per-prompt-token frontier moves as the registry grows from about 500 to 2,200 skills. It is an analytical paper: it derives the frontier in closed form and pre-registers a measurement protocol that tests it.
 
 ## The Problem: The Same Description Is Both an Index Signal and a Prompt Payload
@@ -68,7 +69,7 @@ If the rewrite depth ΔP stops just below the threshold, only the tail tokens ar
 
 On top of that, Proposition 5 composes the three levers. The corpus-side budget b = L*, the retriever-side quantization distortion ε and fusion weight w, and the compute-side router thinking allocation t. In the local regime, end-to-end task quality decomposes as Q = Q̄ (1+η_c)(1+η_s)(1+η_r), and the levers compose additively in log space to first order. The shape of the frontier is preserved and only its position moves. The economically correct order of application is amortization. b comes first, because its one-shot cost RN is repaid across all future requests. Then ε, which is applied offline at each retriever rebuild. Then t, the lever that costs per task. The description budget is the most heavily amortized lever, and it adds a corpus-side axis to the retriever-side and compute-side results of the earlier reports.
 
-## What This Leaves for the Company, Society, and Science
+## What this leaves behind
 
 The first thing it leaves is for ThakiCloud. The autonomous repair loop of the unattended agent loop rewrites skill descriptions every night, and there was no length policy. On 2026-10-03, the collateral routing drift caused by unbounded rewriting was measured. The budget rule is a standing constraint that gives the repair loop a measurable length ceiling, per skill and per registry size. It stabilizes SRA routing and lowers the structural token cost of the unattended loop.
 

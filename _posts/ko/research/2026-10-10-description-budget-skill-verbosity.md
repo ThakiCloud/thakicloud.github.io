@@ -75,7 +75,7 @@ rewrite depth ΔP가 임계 바로 아래에서 멈추면 제거되는 것은 ta
 
 ![description-budget-skill-verbosity 슬라이드 3](/assets/images/description-budget-skill-verbosity-slide-03.webp)
 
-## 회사, 사회, 과학에 남는 것
+## 무엇이 남는가
 
 회사에 가장 먼저 남는 것은 ThakiCloud입니다. 무인 agent loop의 자율 repair loop가 스킬 description을 밤마다 재작성하는데, 길이 정책은 없었습니다. 2026-10-03에 무한정 재작성이 일으킨 collateral routing drift가 실측되었습니다. 버짓 규칙은 스킬별, registry size별로 measurable한 길이 상한을 repair loop에 부여하는 상시 constraint입니다. SRA 라우팅을 안정화하고 무인 loop의 구조적 토큰 비용을 낮춘다는 것입니다.
 

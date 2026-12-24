@@ -1,6 +1,6 @@
 ---
 title: "Qwen-Image-2.1 5스텝: LoRA 하나로 비용 5분의 1"
-excerpt: "이미지 생성 모델을 서비스에 올려놓고 GPU 비용을 걱정하는 팀을 위한 글입니다. Qwen-Image-2.1에 LoRA 어댑터 하나만 얹으면 40스텝을 8스텝, 심지어 5스텝까지 줄이면서도 품질은 원본보다 오히려 나아집니다."
+excerpt: "이미지 생성 모델을 서비스에 올리면 그림 한 장마다 40스텝어치 GPU가 나갑니다. Qwen-Image-2.1에 LoRA 어댑터 하나만 얹으면 40스텝을 8스텝, 심지어 5스텝까지 줄이면서도 품질은 원본보다 오히려 나아집니다."
 seo_title: "Qwen-Image-2.1 5스텝: LoRA 하나로 비용 5분의 1"
 seo_description: "ThakiCloud가 공개한 Qwen-Image-2.1 FewStep LoRA. DMD2 기반 자체 학습으로 40스텝 대비 최대 8.2배 빠른 추론과 더 높은 품질을 동시에 달성했습니다."
 date: 2026-09-27
@@ -26,7 +26,7 @@ audiobook_label: "▶ 5분 브리핑으로 듣기"
 audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
-이미지 생성 모델을 서비스에 올려놓고 GPU 비용을 걱정하는 팀을 위한 글입니다. Qwen-Image-2.1에 LoRA 어댑터 하나만 얹으면 40스텝을 8스텝, 심지어 5스텝까지 줄이면서도 품질은 원본보다 오히려 나아집니다. 저희는 이 어댑터 두 종(8스텝, 5스텝)을 [Hugging Face](https://huggingface.co/ThakiCloud/Qwen-Image-2.1-FewStep-v0.1)에 공개했습니다. 관련 자료는 [컬렉션](https://huggingface.co/collections/ThakiCloud/qwen-image-21-few-step-distillation-6ab84f9aeaeed75d3a78e38a)에 함께 정리해 두었습니다.
+이미지 생성 모델을 서비스에 올리면 그림 한 장마다 40스텝어치 GPU가 나갑니다. Qwen-Image-2.1에 LoRA 어댑터 하나만 얹으면 40스텝을 8스텝, 심지어 5스텝까지 줄이면서도 품질은 원본보다 오히려 나아집니다. 저희는 이 어댑터 두 종(8스텝, 5스텝)을 [Hugging Face](https://huggingface.co/ThakiCloud/Qwen-Image-2.1-FewStep-v0.1)에 공개했습니다. 관련 자료는 [컬렉션](https://huggingface.co/collections/ThakiCloud/qwen-image-21-few-step-distillation-6ab84f9aeaeed75d3a78e38a)에 함께 정리해 두었습니다.
 
 ![40스텝을 5스텝으로 압축한다는 글의 핵심 개념을 형상화한 이미지](/assets/images/qwen-image-fewstep-hero.webp)
 *글의 핵심 개념을 형상화했습니다.*
