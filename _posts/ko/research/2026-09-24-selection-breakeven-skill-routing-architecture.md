@@ -94,7 +94,7 @@ N이 N_qual을 넘으면 δ는 μ에 대해 증가합니다. μ가 클수록 N*�
 ![SRA benchmark case allocation across near-duplicate-density strata](/assets/images/posts/research/selection-breakeven-skill-routing-architecture/fig3-sra-strata.webp)
 *63건 Selection-Retrieval 감사의 근접 복제 밀도 층별 건 수 배분. 3층(낮음/중간/높음) 각 21건이 디스트랙터 질량과 리랭 타이 질량 항을 시험하는 설계입니다. 해석 모델의 설계 다이어그램이며 실측이 아닙니다.*
 
-## 회사와 사회, 과학에 남는 것
+## 남는 것: 배포 기준 한 줄, 인덱스를 안 만들어도 되는 구간, 검색 평가의 한 단계
 
 ThakiCloud에게는 이 규칙이 바로 배포 기준이 됩니다. 2,029 스킬 레지스트리는 2단 라우팅 구간으로 예상되며 마진은 오루트 페널티와 함께 자라고 리랭킹은 잔여-k 조건에서만 켭니다. 토큰 팩토리 라우터 구성의 의사결정 규칙은 한 줄로 압축됩니다. N* 이하면 단일 LLM 호출, N* 이상이면 2단 라우팅, 리랭킹은 타이 질량이 임계값을 넘을 때만입니다.
 

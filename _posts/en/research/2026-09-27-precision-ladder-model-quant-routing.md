@@ -95,7 +95,7 @@ Three falsifiable predictions. P1, non-degeneracy of the ladder: two or more of 
 
 Falsification criteria R1-R4 close the other side. R1: if the per-category quality of 8B BF16 exceeds 27B NVFP4 quality x throughput ratio in every category, the headline crossover is invalid in every category. R2: if the BF16 row dominates in every category, that means the precision axis itself is redundant under the gate. R3: if the 8-bit to 4-bit tax jump does not exceed the 16-bit to 8-bit increment, the superlinear cliff prediction is refuted and the ladder threshold is re-derived under linear cliffs. R4: if H200 measurements deviate from the H100 NVL model by more than 20%, the hardware transfer theorem is refuted.
 
-## What the Company, Society, and Science Get
+## What Is Left: A Per-Category Routing Table, a Lower Bill per Task, and a Jump from One Axis to Two
 
 What remains for the company is a deployable routing table. One per category: the (model x precision) combination that maximizes E while holding the gate g=0.85. Since the only low-bit point with a current cited anchor is 27B NVFP4, the first rung of the ladder is pinned to that point. Categories where the crossover test holds against the BF16 incumbent take 27B NVFP4, and categories where it does not hold keep the FrugalGPT-style BF16 row.
 

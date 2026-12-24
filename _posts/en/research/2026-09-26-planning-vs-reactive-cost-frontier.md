@@ -86,7 +86,7 @@ The two mistakes are not symmetric. The mistake of turning on a plan that is not
 
 The paper even writes down how to check whether this calculation is wrong. It is an experiment that compares the three arms by toggling only the planning call, under the same model, the same harness, and the same temperature. If the break-even of 13.8 falls outside the predicted band, or ReAct comes out as the cheapest in two or more step ranges under the retry mode, the model is falsified.
 
-## What the Company, Society, and Science Gain
+## What Is Left: A Step-13 Operating Rule, Cheaper Long-Distance Automation, and a First Frontier on the Planning Axis
 
 For ThakiCloud, this is an operating rule. In a production unattended agent loop, turn on the planning call for tasks that exceed step 13. A criterion that cuts token spend while holding reliability: no longer a rule of thumb, but backed by computation.
 

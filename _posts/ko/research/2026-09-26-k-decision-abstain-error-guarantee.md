@@ -24,7 +24,7 @@ toc_label: "목차"
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/k-decision-abstain-error-guarantee/"
 ---
 
-규칙 기반 판정에 LLM을 붙이려는 한국 금융·공공 기업의 엔지니어와 PM을 위한 글입니다. 결론부터 말하면, "정확도 95%"라는 문장은 감사 앞에서 쓸모가 없습니다. 대신 이렇게 말해야 합니다. "이 모델은 답한 질문 안에서 오류율이 목표 α를 넘지 않는다는 것을 90% 신뢰로 보증하고, 그 보증을 지키기 위해 질문의 X%는 스스로 판단을 유보해 사람이나 더 큰 모델에 넘깁니다." ThakiCloud의 K-Decision에 이 방식을 실제로 붙여 본 결과를 숫자로 보여드립니다.
+규칙 기반 판정에 LLM을 붙이려는 한국 금융·공공 기업의 엔지니어와 PM이라면, "정확도 95%"라는 문장은 감사 앞에서 쓸모가 없습니다. 대신 이렇게 말해야 합니다. "이 모델은 답한 질문 안에서 오류율이 목표 α를 넘지 않는다는 것을 90% 신뢰로 보증하고, 그 보증을 지키기 위해 질문의 X%는 스스로 판단을 유보해 사람이나 더 큰 모델에 넘깁니다." ThakiCloud의 K-Decision에 이 방식을 실제로 붙여 본 결과를 숫자로 보여드립니다.
 
 이 모델이 어떻게 학습됐고 Jev와 비교하면 어디서 이기고 지는지는 이전 두 글, [4B 모델에게 법령 속 숫자 판단을 가르친 방법](/tech-blog/ko/research/k-decision-4b-numeric-contrast-pairs/)과 [Jev 한국판을 만든 이유](/tech-blog/ko/research/k-decision-jev-korean-comparison/)에서 다뤘습니다. 이 글은 그 모델의 확률 출력을 감사 가능한 보증으로 바꾸는 계층 하나를 얹은 결과입니다.
 

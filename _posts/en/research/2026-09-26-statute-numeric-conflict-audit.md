@@ -25,7 +25,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-This post is for engineers and legal or compliance teams who want to check automatically whether the deadline in one clause agrees with the deadline in another, across internal rules, terms of service, or a stack of contracts. We ran that check against the most carefully maintained document set we could find: every public statute in Korea. The result fits in two sentences. Among clauses that explicitly cite each other, three model families never all agreed that the current texts contradict each other on a numeric threshold. The mismatches that did exist came from **amendment lag**, where a law changed first and its enforcement decree had not yet caught up.
+Engineers and legal or compliance teams want to check automatically whether the deadline in one clause agrees with the deadline in another. The check covers internal rules, terms of service, or a stack of contracts. We ran that check on the most carefully maintained document set we could find: every public statute in Korea. The result fits in two sentences. Among clauses that explicitly cite each other, three model families never all agreed that the current texts contradict each other on a numeric threshold. The mismatches that did exist came from **amendment lag**, where a law changed first and its enforcement decree had not yet caught up.
 
 ![Illustration of the core idea of We Searched All of Korea's Statutes for Numeric Contradictions: Zero Confirmed, and the Gaps Were in Amendment Lag](/assets/images/statute-numeric-conflict-audit-hero.webp)
 *A visual metaphor for the article's key idea.*

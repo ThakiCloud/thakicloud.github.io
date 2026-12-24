@@ -94,7 +94,7 @@ ReAct는 21,932토큰을 쓰지만 PTE는 6,003토큰이면 됩니다. 3.7배 �
 
 ![planning-vs-reactive-cost-frontier 슬라이드 4](/assets/images/planning-vs-reactive-cost-frontier-slide-04.webp)
 
-## 회사가, 사회가, 과학이 얻는 것
+## 남는 것: 단계 13 운영 기준, 더 싼 장거리 자동화, 계획 축의 첫 프런티어
 
 ThakiCloud에 이건 운영 규칙입니다. 생산 무감시 에이전트 루프에서 단계 13을 넘는 과제에는 계획 호출을 켜면 됩니다. 신뢰도를 지키면서 토큰 지출을 줄이는, 이제 경험칙이 아니라 계산으로 뒷받침된 기준입니다.
 

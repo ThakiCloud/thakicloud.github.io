@@ -90,7 +90,7 @@ The three analytic claims are tied one-to-one to pre-registered falsification pr
 ![SRA benchmark case allocation across near-duplicate-density strata](/assets/images/posts/research/selection-breakeven-skill-routing-architecture/fig3-sra-strata.webp)
 *Case allocation across near-duplicate-density strata for the 63-case Selection-Retrieval audit. Three strata (low/medium/high) of 21 cases each, a design that tests the distractor-mass and rerank tie-mass terms. A design diagram of the interpretation model, not a measurement.*
 
-## What Remains for the Company, for Society, and for Science
+## What Is Left: A One-Line Deployment Rule, a Range Where the Index Is Unnecessary, and One Step Up for Retrieval Evaluation
 
 For ThakiCloud, this rule is directly the deployment criterion. The 2,029-skill registry is expected to sit in the two-stage routing regime, the margin grows with the off-route penalty, and reranking turns on only under the residual-k condition. The decision rule for the token factory router configuration compresses to one line: at or below N*, a single LLM call; above N*, two-stage routing; reranking only when tie mass crosses the threshold.
 

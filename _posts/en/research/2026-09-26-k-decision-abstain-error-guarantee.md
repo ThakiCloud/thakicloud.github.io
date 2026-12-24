@@ -24,7 +24,7 @@ toc_label: "Table of Contents"
 canonical_url: "https://thakicloud.com/tech-blog/en/research/k-decision-abstain-error-guarantee/"
 ---
 
-This post is for engineers and PMs at Korean enterprises in finance and the public sector who want to attach an LLM to a rule-based decision. The short version: "95% accurate" is not a sentence you can defend to an auditor. What you can defend is this: "with 90% confidence, the error rate on the questions this model actually answers stays under a target α, and to keep that promise it abstains on X% of questions and routes them to a person or a larger model." We put this on top of ThakiCloud's K-Decision and report what actually happened.
+If you are an engineer or PM at a Korean enterprise in finance or the public sector and you want to attach an LLM to a rule-based decision, "95% accurate" is not a sentence you can defend to an auditor. What you can defend is this: "with 90% confidence, the error rate on the questions this model actually answers stays under a target α, and to keep that promise it abstains on X% of questions and routes them to a person or a larger model." We put this on top of ThakiCloud's K-Decision and report what actually happened.
 
 How this model was trained and how it compares to Jev is covered in two earlier posts, [Teaching a 4B Model to Judge Numbers in Korean Statutes](/tech-blog/en/research/k-decision-4b-numeric-contrast-pairs/) and [Why We Built a Korean Jev](/tech-blog/en/research/k-decision-jev-korean-comparison/). This post adds a layer that turns that model's probability output into an auditable guarantee.
 
