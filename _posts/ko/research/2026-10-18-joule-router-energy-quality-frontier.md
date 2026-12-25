@@ -92,7 +92,7 @@ falsification도 결과별로 등록됩니다. calibrated (P0, η, R, t, W)에�
 
 ![joule-router-energy-quality-frontier 슬라이드 4](/assets/images/joule-router-energy-quality-frontier-slide-04.webp)
 
-## 의미: 회사, 사회, 과학에 남는 것
+## 의미: TCO의 숨은 slice인 에너지와 감사 가능한 숫자 τ_E(B)
 
 ThakiCloud의 always-on agent platform에서, energy는 TCO의 숨겨진 slice입니다. router는 모든 요청 위에서 돕니다. load class별로 측정 가능한 에너지 최적 구성은 전기, 열, downstream capex를 실제로 줄여 줍니다. "비용 최적 routing이 언제 에너지-비효율인가"라는 구체적 결정이 token cost와 함께 보고되는 감사 가능한 숫자 τ_E(B)가 됩니다. 이 논문은 self-hosted agentic serving의 cost-quality frontier를 일 년째 가격 매겨 온 시리즈의 네 번째 축입니다. gatekeeper가 compression을, thinking router가 reasoning budget을, concurrency tax가 serving load를 가격 매겼다면, 이 논문은 routing stage 자체의 physical energy를 명시적 objective로 만듭니다.
 

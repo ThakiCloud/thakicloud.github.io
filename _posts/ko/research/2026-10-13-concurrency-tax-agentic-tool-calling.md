@@ -86,7 +86,7 @@ routing implication이 시리즈 게이트를 부하를 아는 3차원 조건으
 
 ![concurrency-tax-agentic-tool-calling 슬라이드 4](/assets/images/concurrency-tax-agentic-tool-calling-slide-04.webp)
 
-## 의미: 회사, 사회, 과학에 남는 것
+## 의미: cost-per-accuracy sizing과 utilization 축이 완성한 cliff 시리즈
 
 ThakiCloud의 H200 token factory에는 워크로드 클래스별(agentic tool-calling 대 free-form) 실측 accuracy-tax curve가 남습니다. "run at max GPU utilization"이 cost-per-accuracy sizing 결정으로 바뀌고 safe concurrency ceiling이 BFCL-validated 27B NVFP4 router baseline을 silent load-induced drift로부터 지킵니다. 시리즈의 세 레버가 이제 하나의 surface를 index합니다. precision ladder가 gate 아래 카테고리별 (model, precision)을 고르고 validator's dividend가 (category, load)별 sampling policy를 고르며 이 논문이 워크로드 클래스별 operating utilization을 고릅니다. 결합 조건은 3차원 게이트 Q(m,q,u) >= g이고 routing table은 (model, precision, load) triple입니다.
 

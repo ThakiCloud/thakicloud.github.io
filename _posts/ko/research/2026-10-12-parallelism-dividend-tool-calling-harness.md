@@ -84,7 +84,7 @@ nominal 레짐에서 g_T^*는 0.74pp(n = 2)에서 2.34pp(n = 6)를 거쳐 2.81pp
 
 ![parallelism-dividend-tool-calling-harness 슬라이드 4](/assets/images/parallelism-dividend-tool-calling-harness-slide-04.webp)
 
-## 의미: 회사·사회·과학에 남는 것
+## 의미: 추가 추론 없이 얻는 배당과, 모든 closed form을 재는 프로토콜
 
 ThakiCloud의 agent platform에는 zero-extra-inference post-processor가 남습니다. H200에서 loop wall time과 중복 prefix 토큰을 줄이고 model-side native 병렬성과 harness-side call flattening 중 무엇을 쓸지 고르는 비용/지연-정확도 frontiers를 제공합니다. 고정 정확도에서 busy 상태의 단일 H200 wall time은 선언된 750 W로 energy로 환산됩니다. n = 6에서 F dividend는 4.66 × 750 ≈ 3.5 kJ/window이며 선언된 w = 2에서 task당 ≈ 1.9 Wh입니다. task마다 작고 fleet-hour마다 material이며 window에 대해 super-linear입니다.
 

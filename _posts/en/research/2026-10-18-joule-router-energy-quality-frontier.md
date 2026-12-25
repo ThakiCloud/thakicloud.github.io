@@ -84,7 +84,7 @@ The deployment rule operates per load class. The protocol outputs, for each B, t
 
 Falsification is registered per result as well. If the sign of τ_E under the calibrated (P0, η, R, t, W) differs from the condition, the energy tax theorem is falsified. If the knee does not cross B* while traversing the four load classes, the load lemma is falsified. If no quantization step within the margin passes the (ΔE < 0, Δ$ ≈ 0, ΔQ ≈ 0) triple, the precision corollary is void.
 
-## The Meaning: What Stays for the Company, Society, and Science
+## The Meaning: Energy as the Hidden Slice of TCO, and the Auditable Number τ_E(B)
 
 On ThakiCloud's always-on agent platform, energy is the hidden slice of TCO. The router rides above every request. A measurable energy-optimal configuration per load class actually reduces electricity, heat, and downstream capex. The concrete decision of "when is cost-optimal routing energy-inefficient" becomes an auditable number τ_E(B) reported alongside token cost. This paper is the fourth axis of a series that has priced the cost-quality frontier of self-hosted agentic serving for a year. The gatekeeper priced compression, the thinking router priced the reasoning budget, and the concurrency tax priced serving load; this paper makes the physical energy of the routing stage itself an explicit objective.
 

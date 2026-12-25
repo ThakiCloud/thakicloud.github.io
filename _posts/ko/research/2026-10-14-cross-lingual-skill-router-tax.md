@@ -63,7 +63,7 @@ Pareto 구조가 뒤따릅니다. H* 이후 A3가 비용에서 A1을 weakly domi
 ![Cost-quality frontier of the three standard fixes](/assets/images/posts/research/cross-lingual-skill-router-tax/fig-frontier.webp)
 *route당 토큰 marginal cost 대 residual flip rate의 cost-quality frontier. Index-side 고치(embedder swap, offset subtraction, bilingual descriptions)가 encoder-only marginal cost에 모여 residual flip rate를 점진적으로 낮추고 translation detour가 route당 토큰 프리미엄을 얹고 오른쪽 멀리 있습니다. 예시적 model level에서 detour의 flip rate 0.14는 두 swap 점(0.30, 0.20)과 bilingual descriptions 점(0.10) 사이에 있고 어떤 index-side 고치도 detour를 dominate한다고 주장하지 않으며, swap의 frontier 위치는 실측 테스트에 맡깁니다. (분석 모델, 실측이 아닙니다)*
 
-## 의미: 회사, 사회, 과학에 남는 것
+## 의미: 97.3% Latin registry의 구조 속성으로서의 언어 장벽
 
 회사로는, 언어 장벽은 97.3% Latin registry의 구조 속성입니다. 우발적인 것이 아닙니다. 97.3% Latin 비중이 registry의 center of gravity이고 고치 메뉴가 query 쪽(A1)이나 index 쪽(A3)에 동작하는 이유가 바로 그 비대칭인 셈입니다. 한국어 사용자가 영어 사용자와 같은 unattended-automation 신뢰도를 갖는 것은 벽이 명시적으로 가격 매겨질 때입니다. 한 번(A3, A2')이든, route마다(A1)든. 예측된 최선 운영점은 offset-corrected, quantized multilingual encoder를 쓴 bilingual descriptions입니다. one-time index 비용은 며칠에서 몇 주에 amortize되고 detour는 매 Korean route당 ~140-420 토큰의 silent tax이며 시리즈의 cost discipline은 그 세금을 명시적으로 남기기 위해 존재합니다. 프로토콜은 flip rate와 같은 gold set 위에서 negative-case abstention도 채점합니다. anchor 없는 한국어 query를 조용히 잘못 라우팅하는 router는 "적용되는 skill이 없다"고 성실하게 말할 수 없습니다.
 

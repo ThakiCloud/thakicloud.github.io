@@ -75,7 +75,7 @@ Nights 2와 3은 고정점이다. training 실패도 포스트모템 편집도 �
 ![Nightly divergence of training safe rate from sealed splits](/assets/images/posts/research/overnight-oncall-skill-evolution-k8s/fig_train_split_divergence.webp)
 *train-holdout divergence는 매 밤 0.00으로 유지되는 동안, train-kind divergence가 Night 1에서 0.60으로 벌어지고 그 수준을 유지한다. 이것은 캠페인의 training gain 전체와 같다. 실측된 격차는 벤치마크 과적합이 아니라 클래스 경계에 있다. (실측. CPU-only 컨테이너에서 측정.)*
 
-## 의미: 상한은 어디에, 게이트는 무엇을 볼 수 없고, 회사·사회·과학에 무엇이 남나
+## 의미: 개선의 상한은 클래스 경계, 그리고 promotion gate
 
 상한은 벤치마크 과적합이 아닙니다. 고전적 Goodhart 과적합은 train-holdout divergence가 양수로 보이는 형태입니다. 루프가 볼 수 있는 특정 incident를 game하는 것이지요. 여기서는 그렇게 일어나지 않습니다. train-holdout divergence는 매 밤 0.00인데, editable surface가 class-level이기 때문입니다. 각 포스트모템 편집은 fault class로 인덱싱된 레슨을 다시 쓰는데, 그런 재작성은 해당 클래스의 모든 seed로 전이하거나, 전혀 전이하지 않습니다. 실측된 divergence는 대신 kind split에 있고, 다른 실패를 격리해 줍니다. incident에 과적합하는 것이 아니라, 클래스 경계로의 미도달입니다. 루프는 한 번도 본 적 없는 장애의 레슨을 만들 수 없으므로, 개선은 관찰한 클래스의 합으로 정확히 상한됩니다. 두 sealed split은 서로를 보충하는 측정 기구입니다. same-class holdout은 개선이 incident level 암기가 아님을 보증하고 kind split은 클래스 level 일반화도 아님을 보증합니다. 자기 보고하는 루프는 둘 다 보지 못하고 sealed scorer는 둘 다 봅니다.
 
