@@ -55,6 +55,20 @@ The fourth path is the one you create, and it is the most destructive. A backfil
 
 None of these four requires a bug in your code. All four are what a distributed system does when working. Treating duplicates as exception handling is a category error, because an exception is supposed to be rare and here the exception is the normal case. The question is not whether duplicates will arrive. It is whether your target can tell them apart.
 
+```mermaid
+flowchart TB
+    A[Retry<br/>driven by the sender policy] --> K{Same key?}
+    B[Re-run after partial failure] --> K
+    C[Retransmission<br/>same file, corrections] --> K
+    D[Backfill, key change, reprocessing] --> K
+    K -->|no| X[Both pass through<br/>indistinguishable in the target]
+    K -->|yes| Y[Upsert<br/>winner decided by version or event time]
+    Y --> Z[Deletes go to a deleted_at column]
+    Y --> W[Primary key and UNIQUE on the target]
+```
+
+*All four paths converge on the same question. Only rows with the same key can be told apart.*
+
 ## Without a key, nothing is deduplicated
 
 To filter a duplicate you first have to decide that the two arrivals are the same thing. That decision is the key. If the keys differ, identical content becomes two rows and both pass through. No amount of careful deduplication logic helps when the key is wrong.
@@ -129,3 +143,9 @@ Idempotency buys something beyond correctness: the ability to run it again. A ba
 The freedom you give up by chasing exactly once comes back, larger, when you make repeated delivery harmless. That trade is worth making before the first backfill, not after the first incident.
 
 Duplicates cannot be eliminated. The transport layer can resend at any time, and there is usually no device that tells you it did. What you can do is make them harmless instead of making them impossible. That is the practical definition of idempotency, and it is the line between a pipeline you can repair and one for which you can only apologize.
+
+## Sources
+
+- [Two Generals' Problem](https://en.wikipedia.org/wiki/Two_Generals%27_problem) · the classic result that an acknowledgement can be lost exactly as easily as the message it confirms, so no algorithm can guarantee agreement over an unreliable path. Referenced by "Why exactly once cannot be promised".
+- [Two-phase commit protocol](https://en.wikipedia.org/wiki/Two-phase_commit_protocol) · the atomic commitment protocol that coordinates all participants of a distributed transaction on whether to commit or roll back. Referenced by the paragraph on two-phase commit.
+- [Apache Flink docs, Stateful Stream Processing](https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/) · "A streaming dataflow can be resumed from a checkpoint while maintaining consistency (exactly-once processing semantics) by restoring the state of the operators and replaying the records from the point of the checkpoint." Referenced by the paragraph on stream engines that claim exactly once.

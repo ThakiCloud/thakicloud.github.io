@@ -41,6 +41,21 @@ Backups collide with deletion structurally. Restore from last night's backup and
 
 If you have not written that procedure down, you will write it in a hurry, and in a hurry you leave out two things: the change log needed to identify where a revived row came from, and preserving the original deletion timestamp. Without that one paragraph a request ends up marked handled while the data is still present. That surfaces when the user asks to see their data again.
 
+```mermaid
+flowchart TB
+    R[Delete request] --> L1[Log line with the request body]
+    R --> L2[Retry queue payload]
+    R --> L3[Cache of read results]
+    R --> L4[Search index built from the source]
+    R --> L5[The backup from last night]
+    L2 --> A2[Store a reference instead of the whole payload]
+    L3 --> A3[Invalidate the key at deletion time]
+    L4 --> A4[Publish a deletion event and reindex]
+    L5 --> A5[Compare against the change log and delete revived rows]
+```
+
+*Deletion is not complete while any one of the five still holds the value.*
+
 ## The Expiry Timestamp Is Computed at Write Time
 
 The first point where a written retention period becomes real is deciding where the expiry calculation lives. Working out whether a row is 90 or 900 days old means reading the signup time, the account state, and the legal basis. Leave that to the write path and one call site will skip it. Instead, add a column that computes the expiry once at insert time, and index it.
