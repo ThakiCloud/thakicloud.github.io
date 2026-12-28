@@ -84,7 +84,7 @@ The second is the visibility bonus of the menu. If the router does not commit to
 
 Moving the fusion weight is one step below that. If the attacker family is known, taking w away from that channel shrinks the surface. If the family is unknown, at any w ∈ (0,1) at least one channel stays alive. The gates are the first-order lever, and w is defense in depth behind them. One additional result: with multiple parasites, the document frequency of the shared cluster terms rises and idf falls, so the lift per parasite drops (0.8× at m=2). The hijack market is congested, and the first parasite takes the largest slice. From the defender's side, the same density stabilizes the registry profile that AGREE scores against, so the self-evolving 2,200-skill registry is also the regime where the statistical gates separate best.
 
-## Where It Touches the Company, Society, and Science
+## An attack benchmarks cannot see, and a description-integrity gate you can measure
 
 For the company, the paper attaches one measurable security property to ThakiCloud's nightly self-evolving harness: a description integrity gate that plugs into the skill promotion flow the platform already runs. It is not assumed robustness but a property priced in the form of per-stage (BM25 versus embedding) hijack attribution over SRA flips. The CAP+AGREE niche fits inside 0.05% of the nightly step execution budget, and the recall floor holds across the whole frontier. Following the router series' pricing of scoring, presentation, and tiebreak, the input stage is now filled in. All four stages of the routing surface carry both a price and a security property.
 

@@ -99,7 +99,7 @@ There are seven estimands: static versus oracle detection rate (δ, η_ox), the 
 
 The cost is a declared upper bound. The worst case is 27.5 c_S per task (20 small-model samples + 3 teacher samples converted at ρ = 2.5), and with declared c_S ≤ 1 mUSD/sample, the full 40 tasks cost at most $1.10. That works out to about $0.60 at the expected bill of 15.33 c_S per task. The protocol is preregistered in this paper and was not executed in it.
 
-## Where It Touches: Company, Society, Science
+## The verifier-gated retry cost rule: lower per-task spend, quality above teacher one-shot
 
 What the company gets is an execution-stage cost policy for the ThakiCloud token factory. The per-task bill drops from teacher-only 2.50 c_S to the blended policy's 1.21 c_S, while quality at 0.9788 exceeds teacher one-shot (0.90). Because break-even B* is in closed form, whenever the detection rate δ, the informative share σ, or the headroom φ changes, B* is recomputed. It is a concrete cost rule that lowers the per-task cost of the unattended agent loop at fixed quality.
 

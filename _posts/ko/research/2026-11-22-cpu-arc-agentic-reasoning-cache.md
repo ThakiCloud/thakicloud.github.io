@@ -19,9 +19,12 @@ author_profile: true
 toc: true
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/cpu-arc-agentic-reasoning-cache/"
 permalink: /ko/research/cpu-arc-agentic-reasoning-cache/
+audiobook: "https://drive.google.com/file/d/1pSG6vDvAYFB5bZvgB2y8vR3ziP7fliw_/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
-매일 같은 계열의 일을 반복하는 에이전트를 돌리는 분을 대상으로 쓴 글입니다. 같은 모양의 문의를 분류하고 같은 필드를 보고서에서 빼고 매번 숫자만 다른 계산 문제를 푸는 에이전트. NVIDIA의 28페이지 기술 보고서 CPU-ARC가 답하는 질문은 여기에서 생깁니다. 같은 문제 계열의 새 인스턴스를 풀 때, 추론을 처음부터 다시 사고하는 것 대신 풀이 과정을 코드 실행으로 대체할 수 있느냐. 답은 가능이고, 가격 차이는 큽니다. 추론 흔적을 CPU에서 도는 시맨틱 함수 네트웍으로 컴파일하면, 새 인스턴스를 푸는 데 드는 비용은 소스 모델 재추론의 16분의 1에서 291분의 1입니다. 정확도는 8개 벤치마크 중 7개에서 소스 모델에 못지않았고, AIME 2025에서는 10점 높았습니다.
+매일 같은 계열의 일을 반복하는 에이전트를 돌립니다. 같은 모양의 문의를 분류하고 같은 필드를 보고서에서 빼고 매번 숫자만 다른 계산 문제를 푸는 에이전트입니다. NVIDIA의 28페이지 기술 보고서 CPU-ARC가 답하는 질문은 여기에서 생깁니다. 같은 문제 계열의 새 인스턴스를 풀 때, 추론을 처음부터 다시 사고하는 것 대신 풀이 과정을 코드 실행으로 대체할 수 있느냐. 답은 가능이고, 가격 차이는 큽니다. 추론 흔적을 CPU에서 도는 시맨틱 함수 네트웍으로 컴파일하면, 새 인스턴스를 푸는 데 드는 비용은 소스 모델 재추론의 16분의 1에서 291분의 1입니다. 정확도는 8개 벤치마크 중 7개에서 소스 모델에 못지않았고, AIME 2025에서는 10점 높았습니다.
 
 이 글은 CPU-ARC(arXiv 2611.09891)가 무엇을 만들고, 그 숫자가 어떤 가격 전제로 나왔고, 적용 전에 알아둘 한계가 어디인지 다룹니다. ARC의 Python 함수 네트웍 구조, 빌드와 호출의 역할 분업, 바꿔 말한 입력에 대한 견고성 테스트, 브레이크이븐 계산까지. 본문에 새 실측은 없습니다. 모든 수치는 논문 Table 2와 부록에 실린 값입니다.
 
@@ -40,6 +43,10 @@ permalink: /ko/research/cpu-arc-agentic-reasoning-cache/
 
 서가에 없는 메뉴가 들어오면 어떻게 되나. 게이트가 미스로 판정하면 그 주문은 다시 헤드 셰프에게 갑니다. 논문의 gated serving 구조 그대로입니다. 캐시 실패는 원래 경로로 돌아가는 신호에 불과합니다.
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/cpu-arc-agentic-reasoning-cache/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 조리서의 실체는 Python 함수 네트웍
 
 ![빌드, 호출, 호출 비용의 세 역할](/assets/images/cpu-arc-agentic-reasoning-cache-fig-io.webp)
@@ -53,6 +60,8 @@ ARC는 '시맨틱 함수'의 네트웍입니다. 각 함수는 Context 객체를
 
 항목의 크기는 작습니다. 논문의 예시인 SciBench 이상 기체 항목은 시맨틱 함수 3개, 컴파일 후 약 57줄입니다. 본문 코드가 '간결을 위해' 축약돼 실제 항목은 더 크지만, 문제 하나당 수십 줄이라는 크기감은 그대로입니다.
 
+![cpu-arc-agentic-reasoning-cache 슬라이드 1](/assets/images/cpu-arc-agentic-reasoning-cache-slide-01.webp)
+
 ## 빌드는 비싸고, 실행은 거의 무료다
 
 ![다시 푸는 두 가지 길](/assets/images/cpu-arc-agentic-reasoning-cache-fig-arch.webp)
@@ -64,6 +73,8 @@ ARC는 '시맨틱 함수'의 네트웍입니다. 각 함수는 Context 객체를
 
 브레이크이븐은 B/(S−C) 호출 수입니다. AIME 계열은 약 13회, GSM8K는 약 90회. 문제 계열이 열두 번쯤 불리면 비싼 소스를 쓰던 AIME 계열은 이미 빌드 비용을 회수합니다. 그 뒤 각 호출은 $0.0004에서 $0.0019입니다.
 
+![cpu-arc-agentic-reasoning-cache 슬라이드 2](/assets/images/cpu-arc-agentic-reasoning-cache-slide-02.webp)
+
 ## 16에서 291배, 절감은 소스 가격의 함수다
 
 ![벤치마크별 호출 비용 절감](/assets/images/cpu-arc-agentic-reasoning-cache-fig-bars.webp)
@@ -74,6 +85,8 @@ Savings×는 호출마다의 소스 비용 대 캐시 비용 비율입니다. �
 절감이 벤치마크마다 다른 이유가 여기 있습니다. AIME은 소스 호출 자체가 샘플당 $0.11에서 $0.12라, 캐시 $0.0004가 262에서 291배가 됩니다. GSM8K는 소스가 $0.01이라 16배입니다. 이 숫자의 성질은 가격 비율입니다. Opus 가격이 내리면 291배도 같이 내려갑니다.
 
 정확도 쪽이 더 흥미롭습니다. 캐시가 소스 모델에 동급 이상인 벤치마크는 8개 중 7개입니다. AIME 2025는 캐시 93.3%, 소스 83.3%로 10점 우위입니다. 논문의 설명은 결정론 코드 실행이 소스 모델의 마지막 단계 슬립을 회피한다는 것이지요. GSM8K만 캐시가 뒤지고 격차는 0.5점(98.0 대 98.5)입니다. 사고를 코드로 바꾸는 것이 얻는 것은 비용 절감만이 아니라 결정론이고, 결정론은 마지막 단계가 많은 AIME에서는 품질이기도 합니다.
+
+![cpu-arc-agentic-reasoning-cache 슬라이드 3](/assets/images/cpu-arc-agentic-reasoning-cache-slide-03.webp)
 
 ## 바꿔 말해도, 값을 바꿔도
 
@@ -106,6 +119,8 @@ flowchart TB
   IS4 --> R
 ```
 
+![cpu-arc-agentic-reasoning-cache 슬라이드 4](/assets/images/cpu-arc-agentic-reasoning-cache-slide-04.webp)
+
 ## ThakiCloud 제품에서는
 
 Paxis의 스킬 축은 이미 '작동한 코드 + SKILL.md'를 저장하는 구조입니다. CPU-ARC는 그 구조에 가격 모델을 줍니다. 반복되는 스킬은 두 번째 출현부터 모델 호출이 아니라 빌드 + 코드 실행입니다. 브레이크이븐 선은 문제 계열에 따라 열두 번에서 아흔 번입니다. 하루에 열두 번 불리는 스킬은 빌드 비용을 이미 회수했고, 마진 실행 비용은 CPU 코드 + 1B 모델에 가깝습니다. P3 티어, 곧 비싼 프런티어 모델의 반복 태스크가 두 번째 출현부터 P0 티어, 곧 CPU + 소형 모델의 경제로 내려앉는 것이지요. 이것은 실측이 아니라, 논문의 브레이크이븐 구조를 Paxis 스킬 원장에 적용한 시사입니다.
@@ -137,3 +152,7 @@ ai-platform 렌즈에서는 CPU-ARC가 서빙 티어 사이의 CPU 실행 계층
 - 논문: [CPU-ARC: Agentic Reasoning Caching for on-CPU Reasoning Reuse (arXiv 2611.09891)](https://arxiv.org/abs/2611.09891)
 - [DAIR Academy 논문 요약](https://academy.dair.ai/papers/cpu-arc-agentic-reasoning-caching-for-on-cpu-reasoning-reuse-2611.09891)
 - 출처 트윗: [hjguyhan](https://x.com/hjguyhan/status/2124287085981131185)
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/cpu-arc-agentic-reasoning-cache/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
