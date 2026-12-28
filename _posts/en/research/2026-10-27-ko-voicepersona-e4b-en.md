@@ -1,8 +1,8 @@
 ---
 title: "KO-VoicePersona-E4B: A Korean Voice Persona That Checks Facts"
-excerpt: "For teams building a Korean voice assistant or mascot. KO-VoicePersona-E4B, a LoRA on Nemotron 3.5 Bolt E4B, reaches 0.78 tool-call accuracy and 0.88 persona retention on a hand-written independent set of 58 dialogs. The limits are reported alongside."
+excerpt: "Voice assistant models lose their tone and their role as a conversation runs long. KO-VoicePersona-E4B, a LoRA on Nemotron 3.5 Bolt E4B, reaches 0.78 tool-call accuracy and 0.88 persona retention on a hand-written independent set of 58 dialogs."
 seo_title: "KO-VoicePersona-E4B: A Korean Voice Persona That Checks Facts"
-seo_description: "For teams building a Korean voice assistant or mascot. KO-VoicePersona-E4B, a LoRA on Nemotron 3.5 Bolt E4B, reaches 0.78 tool-call accuracy and 0.88 persona retention on 58 independent dialogs."
+seo_description: "Voice assistant models lose their tone and their role as a conversation runs long. KO-VoicePersona-E4B, a LoRA on Nemotron 3.5 Bolt E4B, reaches 0.78 tool-call accuracy and 0.88 persona retention on 58 independent dialogs."
 date: 2026-10-27
 published: true
 categories:
@@ -23,7 +23,7 @@ permalink: /en/research/ko-voicepersona-e4b/
 canonical_url: "https://thakicloud.com/tech-blog/en/research/ko-voicepersona-e4b-en/"
 ---
 
-This is for teams building a Korean voice assistant or mascot. This post introduces a short-speaking Korean voice persona model. The model answers in speakable Korean of 90 characters or fewer, calls a tool instead of inventing unknown facts, and scored 0.78 tool-call accuracy and 0.88 persona retention on a hand-written independent set of 58 dialogs. It also keeps the rule of one or two sentences, spelling out numbers and English the way they sound. However, 36% of its replies repeat the same stock phrases, and the real speech recognition and synthesis loop has not been evaluated yet. The limits are reported alongside.
+Voice assistant models lose their tone and their role as a conversation runs long. The Nemotron 3.5 Bolt base model started from 0.13 persona-role retention and 0.34 tool-call accuracy on a hand-written independent set of 58 dialogs. KO-VoicePersona-E4B adds a LoRA on top so the model answers in speakable Korean of 90 characters or fewer and calls a tool instead of inventing unknown facts. On the same evaluation it scored 0.78 tool-call accuracy and 0.88 persona retention, and it keeps the rule of one or two sentences, spelling out numbers and English the way they sound. However, 36% of its replies repeat the same stock phrases, and the real speech recognition and synthesis loop has not been evaluated yet.
 
 ![Illustration of the core idea of KO-VoicePersona-E4B: A Korean Voice Persona Model That Speaks Short and Checks Facts With Tools](/assets/images/ko-voicepersona-e4b-en-hero.webp)
 *A visual metaphor for the article's key idea.*

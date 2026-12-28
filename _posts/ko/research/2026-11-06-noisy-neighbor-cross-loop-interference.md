@@ -78,7 +78,7 @@ canonical_url: "https://thakicloud.com/tech-blog/ko/research/noisy-neighbor-cros
 ![Integrated bystander quality loss per sweep, relative to the SEQUENTIAL arm](/assets/images/posts/research/noisy-neighbor-cross-loop-interference/fig2-quality-loss-frontier.webp)
 하나의 동일 편집 스크립트에서 일차 스윕당 방관자 품질 청구서의 크기를 비교한 개념도입니다. 레지스트리 잠금인 STAGED가 가장 싸고 라이브 원자적 변형은 반 스윕 윈도우만큼 크레딧을 받고 방관자를 대기시키는 FREEZE-QUEUE는 순차 청구서 위에 지연 페널티를 얹습니다. 비용-품질 프론티어의 니는 STAGED에 있습니다. 분석 모델의 그림이며 실측 데이터가 아닙니다.*
 
-## 회사와 사회, 과학에 주는 것
+## 이 논문이 더하는 것
 
 회사에 주는 것은, 이미 돌고 있는 두 루프 사이의 간섭을 정가하는 첫 체계화와, 그 정가를 실행하는 야간 스케줄 정책입니다. 플랫폼은 이미 셀프호스트드 H200 클러스터 위에서, 단일 공유 2,200스킬 레지스트리를 향해 야간 스킬-진화 루프와 무인 태스크-라우팅 루프를 동시에 돌립니다. 이 논문은 측정 가능한 간섭 계수와, 표류 시간 곡선과, 프리즈 윈도우/registry-lock 정책을 줍니다. 기존 커레이터 스윕과 sra_bench와 Metis 토큰 미터링 위에 붙일 수 있는 비용-품질 가드레일입니다. 야간 진화가 더 이상 라우팅 품질을 조용히 깎지 못하고 토큰 청구서를 부풀리지 못합니다. 스케줄링이 추측이 아니라 브레이크이븐이 있는 정책이 됩니다.
 

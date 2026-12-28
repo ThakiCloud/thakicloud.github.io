@@ -1,8 +1,8 @@
 ---
 title: "KO-VoicePersona-E4B: 짧게 말하고 도구로 확인하는 음성 모델"
-excerpt: "한국어 음성 비서나 마스코트를 만드는 팀을 위한 글입니다. Nemotron 3.5 Bolt E4B에 LoRA를 얹은 KO-VoicePersona-E4B는 직접 쓴 독립 평가 58개 대화에서 도구 호출 정확도 0.78, 페르소나 유지 0.88을 냈습니다. 한계도 같이 적습니다."
+excerpt: "음성 비서 모델은 대화가 길어지면 말투와 역할을 잃습니다. Nemotron 3.5 Bolt E4B에 LoRA를 얹은 KO-VoicePersona-E4B는 직접 쓴 독립 평가 58개 대화에서 도구 호출 정확도 0.78, 페르소나 유지 0.88을 냈습니다."
 seo_title: "KO-VoicePersona-E4B: 짧게 말하고 도구로 확인하는 음성 모델"
-seo_description: "한국어 음성 비서나 마스코트를 만드는 팀을 위한 글입니다. Nemotron 3.5 Bolt E4B에 LoRA를 얹은 KO-VoicePersona-E4B는 독립 평가 58개 대화에서 도구 호출 정확도 0.78, 페르소나 유지 0.88을 냈습니다."
+seo_description: "음성 비서 모델은 대화가 길어지면 말투와 역할을 잃습니다. Nemotron 3.5 Bolt E4B에 LoRA를 얹은 KO-VoicePersona-E4B는 독립 평가 58개 대화에서 도구 호출 정확도 0.78, 페르소나 유지 0.88을 냈습니다."
 date: 2026-10-27
 published: true
 categories:
@@ -23,7 +23,7 @@ permalink: /ko/research/ko-voicepersona-e4b/
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/ko-voicepersona-e4b-ko/"
 ---
 
-한국어 음성 비서나 마스코트를 만드는 팀을 위한 글입니다. 이 글은 짧게 말하는 한국어 음성 페르소나 모델을 소개합니다. 모델은 90자 이내의 말하기 좋은 한국어로 답하고, 모르는 사실은 지어내지 않고 도구를 부르며, 사람이 직접 쓴 독립 평가 58개 대화에서 도구 호출 정확도 0.78과 페르소나 유지 0.88을 냈습니다. 답변은 한두 문장, 숫자와 영어는 소리 나는 대로 풀어 쓰는 규칙도 지킵니다. 다만 답변의 36%는 같은 상투 문구를 반복하고, 실제 음성 인식과 합성 루프는 아직 평가하지 못했습니다. 한계도 함께 적습니다.
+음성 비서 모델은 대화가 길어지면 말투와 역할을 잃습니다. Nemotron 3.5 Bolt 본체는 사람이 직접 쓴 독립 평가 58개 대화에서 페르소나 역할 유지 0.13, 도구 호출 정확도 0.34로 출발했습니다. KO-VoicePersona-E4B는 여기에 LoRA를 얹어 90자 이내의 말하기 좋은 한국어로 답하고, 모르는 사실은 지어내지 않고 도구를 부르도록 만든 모델입니다. 같은 평가에서 도구 호출 정확도 0.78과 페르소나 유지 0.88을 냈고, 답변은 한두 문장, 숫자와 영어는 소리 나는 대로 풀어 쓰는 규칙도 지킵니다. 다만 답변의 36%는 같은 상투 문구를 반복하고, 실제 음성 인식과 합성 루프는 아직 평가하지 못했습니다.
 
 ![KO-VoicePersona-E4B: 짧게 말하고 도구로 확인하는 한국어 음성 페르소나 모델 개념을 형상화한 이미지](/assets/images/ko-voicepersona-e4b-ko-hero.webp)
 *글의 핵심 개념을 형상화했습니다.*

@@ -75,7 +75,7 @@ The accounting is observable by construction. Token metering turns the churning 
 ![Integrated bystander quality loss per sweep, relative to the SEQUENTIAL arm](/assets/images/posts/research/noisy-neighbor-cross-loop-interference/fig2-quality-loss-frontier.webp)
 A conceptual drawing comparing the size of the first-order bystander quality bill per sweep under one and the same edit script. STAGED, the registry-locked regime, is the cheapest. Live atomic mutation gets a credit of a half-sweep window, and FREEZE-QUEUE, which holds the bystander, piles a delay penalty on top of the sequential bill. The knee of the cost-quality frontier is at STAGED. A drawing of the analytical model, not measured data.*
 
-## What this gives to the company, to society, and to science
+## What this paper adds
 
 For the company, it is the first systematization of pricing the interference between two loops that are already running, plus the nightly schedule policy that executes that pricing. The platform already runs, on a self-hosted H200 cluster, a nightly skill-evolution loop and an unattended task-routing loop at the same time, both aimed at a single shared 2,200-skill registry. This paper gives a measurable interference coefficient, a drift-over-time curve, and a freeze-window/registry-lock policy. A cost-quality guardrail that plugs onto the existing curator sweep, sra_bench, and Metis token metering. Nightly evolution can no longer quietly erode routing quality or inflate the token bill. Scheduling becomes a policy with break-even points instead of a guess.
 

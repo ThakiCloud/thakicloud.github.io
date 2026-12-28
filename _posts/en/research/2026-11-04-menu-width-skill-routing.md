@@ -26,7 +26,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-If you run an unattended agent harness on your own GPU, this post is for you. The last stage of a skill router comes in two forms. The router pays for a model call and decides the answer itself, or it hands a candidate list to the agent and lets the agent pick. This paper shows the second is always cheaper under self-hosting. And the best list length is five cards.
+In an unattended agent harness, picking the skill sets the cost of every call. That last stage comes in two forms. The router pays for a model call and decides the answer itself, or it hands a candidate list to the agent and lets the agent pick. This paper shows the second is always cheaper under self-hosting. And the best list length is five cards.
 
 The object of measurement is a frozen 2,029-skill registry and a self-hosted H200. The variables the paper prices are two that had never been priced together. How many cards the list has, and who holds the final choice.
 

@@ -19,6 +19,9 @@ categories: [research]
 author_profile: true
 toc: true
 canonical_url: "https://thakicloud.com/tech-blog/ko/research/night-shift-k8s-capacity-agent/"
+audiobook: "https://drive.google.com/file/d/12Sus_fNT194Vh5Xop-67_TzswdrE22IZ/view"
+audiobook_label: "▶ 5분 브리핑으로 듣기"
+audiobook_note: "NotebookLM 오디오 개요 (AI 생성)"
 ---
 
 무인 에이전트를 밤사이 돌려 셀프호스트 K8s 클러스터의 GPU를 쓰는 사람, Kueue 큐와 노드 증감 정책의 비용을 직접 짊어지는 국내 클라우드/AI 엔지니어라면 이 글을 읽어야 합니다. 밤엔 사람이 큐를 보지 않기 때문에, 정적 Kueue 쿼터와 낮 기준으로 튜닝한 오토스케일러가 GPU 용량을 결정합니다. 이 결정이 한 밤에 달러로 얼마를 쓰는지, LLM 에이전트가 그 자리를 대신할 때 어디서부터 이익이 나는지는 아직 잴 수 있는 틀이 없었습니다. ThakiCloud의 논문 The Night Shift는 이 틀을 세웁니다. 정적 쿼터, 교정된 임계 휴리스틱, LLM 에이전트 컨트롤러라는 세 팔(arm)을 같은 밤의 수요에 대놓고, 완성 단위당 provisioned GPU 비용을 마감 신뢰도의 함수로 비교하는 프론티어와 그 위의 손익분점을 도출합니다.
@@ -37,6 +40,10 @@ ThakiCloud의 자체 H200/H100 플릿에서도 이 압력은 실제로 보입니
 
 이 측정들은 모두 인시던트가 터진 뒤의 이야기이거나 고정된 용량 안에서만 움직이는 셈입니다. 큐 접근 쿼터와 노드 수 자체를 레버로 삼아 선제적으로 비용을 움직이는 축은 아직 열려 있습니다. 마감 신뢰도 ρ를 고정했을 때 에이전트 컨트롤러가 완성한 일 단위당 얼마를 쓰는지, 그 비용이 정적 정책과 잘 교정된 휴리스틱에 비해 어디서 손익분점을 넘는가. The Night Shift는 이 선제적 경제 축을 처음 형식화하는 것이다.
 
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 1](/assets/images/posts/news/night-shift-k8s-capacity-agent/nlm-infographic-1.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*
+
 ## 세 팔이 같은 밤을 비교합니다
 
 논문은 이 문제를 시간 불균일 MDP로 세웁니다. 상태는 큐 깊이, 켜져 있는 노드 수, Kueue LocalQueue 쿼터 벡터, forecast 잔차입니다. 행동은 보류, 노드 증감 1, 쿼터 벡터 설정으로 제한합니다. 8시간 밤을 끝낼 때의 비용은 켜져 있는 GPU 시간의 provisioned 비용, 마감 초과 작업의 페널티, 에이전트 팔에만 붙는 결정 비용(decision bill) 세 항입니다.
@@ -51,6 +58,8 @@ P3은 LLM 에이전트 컨트롤러입니다. 180초마다 로컬 vLLM으로 서
 *밤사이 에이전트 수요가 Kueue가 관리하는 GPU 큐로 들어오고, 세 컨트롤러 팔(P1 정적 쿼터, P2 교정된 임계 휴리스틱, P3 LLM 에이전트)이 상태와 forecast 잔차를 읽어서 쿼터 벡터와 프로비저닝된 노드 수를 움직이며, provisioned 비용과 마감 신뢰도가 프론티어 점으로 집계되는 구조입니다. 개념 예시(정성적 구조)이며 정량적 주장을 담지 않습니다.*
 
 비교 프로토콜은 선언된 수요와 시드로 재현되도록 고정한다. overnight 수요는 합성 포아송 과정으로 선언한다. 일주기 기반 2.0 + 2.5sin(π(t - 0.5)/7.5) 작업/시간 위에 버스트 세 개를 얹는다. 초과 6/8/5 작업/시간, 지속 35/40/30분, 시작 2.3/4.8/6.5시간, 시드 20261031이다. 이 형태는 프로덕션 trace 재현이 아니다. 팀의 overnight 플릿에서 실제로 보이는 운영 양상(낮 기반, manifest 기반 배치 런치, 모델 폴백 서지)에 맞춰 선언한 것이다. 실행은 총 14회이며 설정마다 시드 두 개씩이다. P1은 8개 GPU 풀 위에서 쿼터 3/5/8 스윕, P2는 단일 설정, P3은 리스크 타겟 3개 스윕이다. P3의 결정은 실제 LLM 호출이고 호출 지연과 토큰 청구와 파싱 결과를 호출마다 미터링해 결정 비용에 포함한다. 실행 한 번당 기록하는 지표는 마감 신뢰도 ρ, admission 지연 p50/p95, 시간 평균과 정점 utilization이다. provisioned GPU 시간과 그 $, 에이전트 결정 비용, 완성한 일 작업당 달러도 함께 기록한다.
+
+![night-shift-k8s-capacity-agent 슬라이드 1](/assets/images/night-shift-k8s-capacity-agent-slide-01.webp)
 
 ## 손익분점은 버스트당 0.906분의 forecast 선지입니다
 
@@ -71,7 +80,9 @@ P3은 LLM 에이전트 컨트롤러입니다. 180초마다 로컬 vLLM으로 서
 
 프론티어의 shape과 상한도 함께 나옵니다. 절감 S(ρ)는 모든 팔에서 ρ가 오르면 내려갑니다. 에이전트의 상대 이익은 낮은 ρ에서는 음수이며 자기 청구액만 남기 때문입니다. 높은 ρ에서는 모든 팔이 마지막 신뢰도 점을 초선형 비용으로 사기 때문에 소멸합니다. 상대 이익이 가장 큰 곳은 보험 용량이 청구액을 지배하는 중간에서 높은 ρ 구간입니다. 에이전트는 프론티어 위의 운영점을 움직입니다. 프론티어의 모양은 바뀌지 않습니다. 그리고 에이전트의 총 이익은 forecast 선지 가치에 큐 간 유휴 오버랩 항을 더한 값으로 위에서 막혀 있습니다. 이 두 항은 telemetry만으로 계산되므로 프론티어에는 점검 가능한 상한이 붙습니다. 실측 절감이 이 상한을 넘으면 미터링 오류가 있다는 뜻입니다.
 
-## 회사가 먼저 얻는 것과 사회와 과학에 남는 것
+![night-shift-k8s-capacity-agent 슬라이드 2](/assets/images/night-shift-k8s-capacity-agent-slide-02.webp)
+
+## 어디에 쓰이고 무엇이 남나
 
 ThakiCloud는 이 문제를 남의 사례로 세우지 않습니다. 자체 H200/H100 플릿에서 overnight 용량 압력이 실제로 나타납니다. 2026년 9월 1일 b200 큐가 8/8로 가득 차 h100 폴백을 강제하는 밤이 있었고 Kueue 쿼터와 blocked 큐 상태는 팀의 자체 gpu_queue.py에서 그대로 보입니다. Metis 토큰 미터와 데모 클러스터는 이 프로토콜을 돌릴 수 있는 계측 환경을 이미 갖추고 있습니다. 후속 실측은 에이전트 컨트롤러의 admit/scale/idle 정책을 확인합니다. GPU 시간과 완성 단위당 달러를 줄이고 만 큐를 정리하던 SRE의 overnight 트리아지를 루프에서 빼내는지 보는 것입니다.
 
@@ -81,7 +92,10 @@ ThakiCloud는 이 문제를 남의 사례로 세우지 않습니다. 자체 H200
 
 에이전트에 용량 이동 권한을 주는 것은 안전 문제이기도 합니다. 프로토콜은 세 갈래로 권한을 묶습니다. 행동 세트는 구조화되어 있고 쿼터는 풀 안에서, 증감은 ±1로 제한됩니다. 긴급 scale-down은 결정론 guard가 거부하며 큐가 활성인 동안 provisioned 용량에는 하드 바닥이 놓입니다. 모든 행동은 telemetry 컨텍스트와 함께 로그에 남습니다.
 
+![night-shift-k8s-capacity-agent 슬라이드 3](/assets/images/night-shift-k8s-capacity-agent-slide-03.webp)
+
 ## 이 논문이 주장하지 않는 것과 한계
+![night-shift-k8s-capacity-agent 슬라이드 4](/assets/images/night-shift-k8s-capacity-agent-slide-04.webp)
 
 이 논문은 에이전트 팔이 이긴다는 주장은 하지 않습니다. 이 질문에 점검 가능한 달러 답이 존재한다는 것만 주장합니다. 기준선은 P2(교정된 휴리스틱), 선지 통계는 L, 손익분점은 L*=0.906분, 상한은 telemetry로 계산 가능한 절감 상한이며 네 이름이 모두 정해져 있습니다.
 
@@ -94,3 +108,7 @@ ThakiCloud는 이 문제를 남의 사례로 세우지 않습니다. 자체 H200
 논문 상세 페이지와 수반 자료는 여기에서 볼 수 있습니다: [The Night Shift](https://huggingface.co/datasets/thaki-AI/daily-paper-2026-10-31-night-shift-k8s-capacity-agent)
 
 *이 논문은 분석 논문입니다. 본문의 모든 값은 선언된 프로토콜 상수, 그 상수에 대한 정확한 산술, 인용된 범위이며 실측이 아닙니다. 실측 프론티어는 같은 팀의 후속 연구에서 계측된 셀프호스트 클러스터 위 세 팔 비교 프로토콜의 실행 결과로 나옵니다.*
+
+<!-- nlm-visual -->
+![핵심 개념 요약 인포그래픽 2](/assets/images/posts/news/night-shift-k8s-capacity-agent/nlm-infographic-2.webp)
+*NotebookLM이 소스를 종합해 생성한 인포그래픽입니다.*

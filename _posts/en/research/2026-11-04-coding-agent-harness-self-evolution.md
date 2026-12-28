@@ -25,7 +25,7 @@ audiobook_label: "▶ Listen: 5-minute briefing"
 audiobook_note: "NotebookLM audio overview (AI-generated)"
 ---
 
-If you operate an agent harness and have accepted an agent's post-session promise to "fix it for next time," this post is for you. The conclusion first: the self-evolution narrative ends at the proposal stage. Of 12 implemented changes, only 2 eliminated the targeted behavior; the rest changed nothing or added work to unrelated tasks.
+Harnesses that close a session by promising to "fix it for next time" are common. What matters is what happens after the promise. Of 12 implemented changes, only 2 eliminated the targeted behavior; the rest changed nothing or added work to unrelated tasks. The self-evolution narrative ends at the proposal stage.
 
 > 📄 **Full deep review (DOCX)**: [Download the detailed peer review on Google Drive](https://drive.google.com/file/d/1Pw0Q8C7Wkda1KKafmqeo9PMOqGz4jjD2/view).
 
